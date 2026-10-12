@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "lifecycle": "INTENT",
+    "source_hash": "82489aa8b3831f62c24b6e3e5558c111e7ace2e76528e8116408ee179a905daf",
+    "topology_family": "RadialHubTopology",
+    "project_name": "10ft-yellow-cedar-gazebo-cedar-roof",
+    "revision_id": "0e891a79-4f52-4fe1-8982-b7e8f885da52",
+    "revision_hash": "12e18545dd23cc97df80f8a5af47dfe7792715a587ecf741b71b5c8ae5d49cac",
+    "updated_at": "2026-10-12T20:06:43.916082+00:00"
+  },
+  "intent": {
+    "jurisdiction": "BC_SAANICH",
+    "material_preference": "Yellow Cedar",
+    "joinery_style": "traditional_timber_frame",
+    "requested_roof_diameter_in": 120,
+    "requested_roof_base_height_ft": 8.5,
+    "requested_peak_height_ft": 11.5,
+    "height_datum": "finished_paver_surface",
+    "site": {
+      "circle_outer_diameter_in": 98,
+      "left_fence_to_nearest_paving_in": 43,
+      "top_fence_to_nearest_paving_in": 43,
+      "top_fence_description": "south-facing side",
+      "original_sketch_corner_diagonal_in": 74,
+      "original_sketch_left_fence_to_main_patio_edge_in": 80,
+      "original_sketch_top_fence_to_main_patio_edge_in": 98,
+      "main_patio": "continuous paved area to lower right of circle",
+      "soil_description": "soil and rocks, hard ground, user observed",
+      "soil_bearing_capacity_verified": false,
+      "planned_posts_off_paving": 4,
+      "planned_posts_through_main_patio": 2,
+      "confirmed_diagram": "/Users/richardfremmerlid/Projects/garden-structure-designer/inputs/design-ideas/measurements-layout/dimensions-updated.png"
+    },
+    "alternate_requested": {
+      "roof_covering": "metal",
+      "separate_output_folder": true,
+      "after_cedar_version": true
+    },
+    "authorization": "User requests completion using recommendations; existing projects must remain untouched.",
+    "design_recommendations": {
+      "timber_stock": "full-dimension rough-sawn; confirm supplier sizes before fabrication",
+      "post_radius_in": 55,
+      "post_radius_reason": "place chunky posts outside the central 98-inch paving circle",
+      "roof_pitch": "solver must reconcile roof-edge and peak targets; provisional 8:12 is not approved fabrication geometry",
+      "footings": "six Sonotube piers with elevated anchored bases; 16-inch diameter and 36-inch embedment are provisional geometry only, not verified bearing/uplift design"
+    },
+    "unresolved": {
+      "site_specific_snow_wind": "Victoria-region reference only; exact site station/exposure/elevation unverified",
+      "foundation_design": "bearing, uplift, frost/embedment and reinforcement not verified",
+      "roof_geometry": "actual solid roof-edge bounds and peak must match requested targets",
+      "zoning": "fence face distances recorded; property-line location and zone not verified"
+    }
+  },
+  "materials": {
+    "primary": "Yellow Cedar",
+    "secondary": "Yellow Cedar"
+  },
+  "structure": {
+    "type": "gazebo",
+    "shape": "hexagon",
+    "sides": 6
+  },
+  "layout": {
+    "shape": "regular_polygon",
+    "post_count": 6,
+    "inscribed_radius_ft": 4.583333333333333,
+    "post_spacing_ft": 4.583333333333333,
+    "site_alignment": "two patio posts / four bed posts; determine rotation from verified geometry"
+  },
+  "members": {
+    "posts": {
+      "nominal_size": "8x8 full-dimension",
+      "actual_width_in": 8,
+      "actual_depth_in": 8,
+      "cut_length_ft": 8.5
+    },
+    "beams": {
+      "nominal_size": "8x8 full-dimension",
+      "actual_width_in": 8,
+      "actual_depth_in": 8,
+      "cut_length_ft": 4.583333333333333
+    }
+  },
+  "roof": {
+    "type": "hexagonal_hip",
+    "pitch": "8:12",
+    "pitch_defaulted": false,
+    "covering": "cedar_shingles",
+    "primary_rafters": {
+      "count": 6,
+      "nominal_size": "4x6 full-dimension",
+      "actual_width_in": 4,
+      "actual_depth_in": 6,
+      "overhang_ft": 0.4166666666666667
+    },
+    "secondary_rafters": {
+      "enabled": false,
+      "count_per_side": 0
+    },
+    "engineering_status": "UNVERIFIED_ROOF_DECK_SUPPORT"
+  },
+  "hub": {
+    "type": "hexagonal_prism",
+    "radius_ft": 0.75,
+    "radius_min_ft": 0.75,
+    "height_ratio_to_rafter": 1,
+    "clearance_ft": 0.1,
+    "face_alignment": "mid_angle"
+  },
+  "bracing": {
+    "enabled": true,
+    "layout": "paired_per_post",
+    "brace": {
+      "nominal_size": "4x6 full-dimension",
+      "actual_width_in": 4,
+      "actual_depth_in": 6,
+      "count_per_post": 2,
+      "constraints": {
+        "start_surface": "post_face",
+        "end_surface": "beam_soffit",
+        "run_ft": 1.25
+      }
+    }
+  },
+  "footings": {
+    "type": "sonotube",
+    "diameter_in": 16,
+    "depth_in": 36,
+    "sizing_status": "PROVISIONAL_NOT_FOR_CONSTRUCTION",
+    "soil_bearing_verified": false,
+    "post_base": "elevated anchored metal shoe; timber not buried"
+  },
+  "joinery": {
+    "beam_seat_style": "traditional_timber_frame",
+    "rafter_tail": "square_cut",
+    "rafter_seat_style": "birds_mouth"
+  },
+  "presentation": {
+    "view_mode": "presentation",
+    "roof_style": "cedar_shingles",
+    "labeling": {
+      "show_member_ids": true
+    },
+    "palette": "cedar_warm"
+  },
+  "code": {
+    "edition": "BCBC_2024",
+    "municipality": "Saanich",
+    "region": "BC_SAANICH",
+    "design_scope": "screening_only",
+    "reference_station": "Victoria (Mt Tolmie), not confirmed site station",
+    "reference_Ss_kpa": 2.1,
+    "reference_Sr_kpa": 0.3,
+    "reference_q_1_50_kpa": 0.57,
+    "reference_source": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/construction-industry/building-codes-and-standards/revisions-and-mo/bcbc_2024.pdf",
+    "reference_table": "C-2",
+    "reference_only": true,
+    "no_open_pergola_snow_reduction": true,
+    "load_design_verified": false
+  },
+  "cad": {
+    "units": "feet",
+    "coordinate_system": "right_handed_z_up",
+    "precision": 0.001
+  }
+}

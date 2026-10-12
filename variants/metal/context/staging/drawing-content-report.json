@@ -1,0 +1,170 @@
+{
+  "schema": "garden-structure-designer/drawing-content-report/1.0",
+  "generated": "2026-10-12T23:43:38.836720+00:00",
+  "status": "PASS",
+  "files": [
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/blueprint-component-isolation.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 371,
+      "semantic_total": 376,
+      "semantic_counts": {
+        "post": 68,
+        "beam": 48,
+        "rafter": 66,
+        "brace": 65,
+        "footing": 61,
+        "dimension": 10,
+        "component": 8,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 0
+      },
+      "text_label_count": 105
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/blueprint-elevation.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 196,
+      "semantic_total": 213,
+      "semantic_counts": {
+        "post": 36,
+        "beam": 13,
+        "rafter": 34,
+        "brace": 55,
+        "footing": 22,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 0
+      },
+      "text_label_count": 67
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/blueprint-isometric.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 297,
+      "semantic_total": 318,
+      "semantic_counts": {
+        "post": 59,
+        "beam": 39,
+        "rafter": 57,
+        "brace": 56,
+        "footing": 54,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 0
+      },
+      "text_label_count": 62
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/blueprint-plan.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 157,
+      "semantic_total": 177,
+      "semantic_counts": {
+        "post": 18,
+        "beam": 18,
+        "rafter": 42,
+        "brace": 12,
+        "footing": 34,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 0
+      },
+      "text_label_count": 63
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/drawing-elevation-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 62,
+      "semantic_total": 90,
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 6,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 1
+      },
+      "text_label_count": 65
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/drawing-isometric-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 55,
+      "semantic_total": 90,
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 6,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 1
+      },
+      "text_label_count": 60
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/drawing-perspective-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 55,
+      "semantic_total": 90,
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 6,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 1
+      },
+      "text_label_count": 60
+    },
+    {
+      "file": "outputs/10ft-yellow-cedar-gazebo-metal-roof/drawing-plan-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "total_elements": 57,
+      "semantic_total": 90,
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 6,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1,
+        "label": 49,
+        "presentation-canvas": 1
+      },
+      "text_label_count": 61
+    }
+  ],
+  "source_hash": "f19fb02b33250219e51029eaf6950c406efc175c1115f9b4f38fcb656216c20d",
+  "revision_id": "668fecec-3c2e-40e0-bdb3-9279b818f2cb",
+  "revision_hash": "e2e0f539281009a2cf07c63c0ccabc6f426f281a5f503960196cb3f1901a0638"
+}

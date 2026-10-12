@@ -24,7 +24,8 @@ Key Functions:
     generate_svg(filename, structure, output_path) -> None
     main() -> None
     render_generic_view(structure, filename, proj_func, view_type) -> list[str]
-    render_component_isolation_view(structure, filename) -> list[str]
+    render_component_isolation_view(structure, filename, assembly=None) -> list[str]
+    render_all_sheets(structure, out_dir) -> None (authoritative HLR/WebGL pipeline)
     project_iso / project_plan / project_elev(x, y, z, scale, cx, cy) -> tuple[float, float]
     get_label_style(role, view) -> dict            draw_title_block / draw_leader / draw_validator_anchors / draw_dimension
     _get_palette(s, bp) -> dict
@@ -43,6 +44,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import textwrap
 from pathlib import Path
 from typing import Any, Callable
 
@@ -89,10 +91,11 @@ def get_label_style(role: str, view: str) -> dict:
 
 # --- Standard Drafting Helpers ---
 
-def draw_title_block(svg_list: list[str], structure: dict, dwg_name: str, is_blueprint: bool) -> None:
+def draw_title_block(svg_list: list[str], structure: dict, dwg_name: str, is_blueprint: bool,
+                     right_margin_px: int = 20) -> None:
     """Title block group (drawing name, structure type, jurisdiction, source hash, revision) in the lower right corner."""
     coords = structure["geometry"]["svg_coordinates"]
-    x = coords["width_px"] - TITLE_BLOCK_W - 20; y = coords["height_px"] - TITLE_BLOCK_H - 20
+    x = coords["width_px"] - TITLE_BLOCK_W - right_margin_px; y = coords["height_px"] - TITLE_BLOCK_H - 20
     sh = structure["meta"]["source_hash"][:8]; st = structure["structure"]["type"].upper()
     jur = structure["intent"]["jurisdiction"]
     revision_id = structure["meta"].get("revision_id")
@@ -196,6 +199,8 @@ _ROLE_BIASES = {
     "hub": 0.05,
     "rafter": 0.08,
     "purlin": 0.09,
+    "roof_deck": 0.10,
+    "roof_covering": 0.11,
 }
 
 
@@ -211,7 +216,7 @@ def _depth_sorted_faces(scene: Any, cam: tuple, should_suppress: Callable[[Any],
             c_solid = (solid.p1[0], solid.p1[1], 0.165 if is_3d else -0.5)
         else:
             c_solid = vcent([solid.p0, solid.p1])
-        s_depth = vdot(c_solid, cam) + _ROLE_BIASES.get(solid.role, 0.0)
+        s_depth = vdot(c_solid, cam) + _ROLE_BIASES[solid.role]
 
         visible_faces = []
         for face in solid.faces:
@@ -355,89 +360,169 @@ def _brace_angle_deg(structure: dict) -> float:
     return abs(math.degrees(math.atan2(dz, math.hypot(dx, dy))))
 
 
-def render_component_isolation_view(structure: dict, filename: str) -> list[str]:
-    """Blueprint sheet of one detail panel per member role; all text and ids come from structure.json."""
-    svg_list = ["  <!-- TOPOLOGY_SKIP -->"]
-    is_blueprint = True
-    palette = _get_palette(structure, is_blueprint)
+def _length_text(feet: float) -> str:
+    """Format a solved member-axis length to the nearest eighth inch."""
+    eighths = round(feet * 96)
+    total_inches, fraction_eighths = divmod(eighths, 8)
+    feet_part, inches_part = divmod(total_inches, 12)
+    fraction = {1: "1/8", 2: "1/4", 3: "3/8", 4: "1/2", 5: "5/8", 6: "3/4", 7: "7/8"}.get(fraction_eighths, "")
+    return f"{feet_part}'-{inches_part}{(' ' + fraction) if fraction else ''}\""
 
-    posts, beams = structure["members"]["posts"], structure["members"]["beams"]
-    post_h, post_size, post_w_in = posts["cut_length_ft"], posts["nominal_size"], posts["actual_width_in"]
-    beam_miter = structure["geometry"]["beam_ring"]["beam_miter_deg"]
-    rafter_len = structure["geometry"]["rafter"]["total_with_overhang_ft"]
-    miter_deg = structure["geometry"]["compound_cut"]["miter_deg"]
-    pitch = structure["roof"]["pitch"]
-    species = structure["materials"]["primary"]
-    sides = structure["structure"]["sides"]
-    layout_xy = structure["geometry"]["joints"]["layout"]["post_xy"]
-    beam_span_ft = structure["layout"]["post_spacing_ft"] if "post_spacing_ft" in structure["layout"] else math.dist(layout_xy[0], layout_xy[1])
-    has_hub = structure.get("hub", {}).get("type") not in ("none", "", None)
-    has_braces = bool(structure.get("bracing", {}).get("enabled", True))
-    roles_needed = ["post", "beam", "rafter", "footing"]
-    if has_braces:
-        roles_needed.append("brace")
-    ids = {role: _first_member_id(structure, role) for role in roles_needed}
 
-    panels = [
-        ("post", "POST P1 DETAIL", f"{post_size} {species} ({post_h} FT)", "post", ids["post"], 60, 120, 260, 420),
-        ("beam", "BEAM B1 DETAIL", f"{beams['nominal_size']} {species} ({beam_span_ft:.2f} FT, Miter {beam_miter:.2f}°)", "beam", ids["beam"], 360, 120, 260, 420),
-        ("rafter", "RAFTER R1 DETAIL", f"{structure['roof']['primary_rafters']['nominal_size']} {species} ({rafter_len:.2f} FT, Pitch {pitch})", "rafter", ids["rafter"], 660, 120, 260, 420),
-    ]
-    if has_braces and "brace" in ids:
-        brace = structure["bracing"]["brace"]
-        panels.append(
-            ("brace", "KNEE BRACE K1A DETAIL", f"{brace['nominal_size']} {species} ({_brace_angle_deg(structure):.2f}° Miter)", "brace", ids["brace"], 960, 120, 260, 420)
-        )
-    if has_hub:
-        panels.append(("hub", "HUB ASSEMBLY DETAIL", "Polygonal Crown Block", "hub", "HUB", 1260, 120, 260, 420))
+def _component_notes(structure: dict, member: Any) -> list[str]:
+    """Build shop-oriented local stock and connection notes from solved member data."""
+    role = member.role
+    records = structure.get("geometry", {}).get("joints", {}).get("resolved_model", {}).get("members", [])
+    record = next((item for item in records if item.get("id") == member.member_id), {})
+    data = structure.get("members", {})
+    profile = None
+    section = None
+    if role == "post":
+        profile = data.get("posts", {})
+    elif role == "beam":
+        profile = data.get("beams", {})
+    elif role == "rafter":
+        profile = structure.get("roof", {}).get("primary_rafters", {})
+    elif role == "brace":
+        profile = structure.get("bracing", {}).get("brace", {})
+    if profile:
+        width = profile.get("actual_width_in")
+        depth = profile.get("actual_depth_in")
+        section = f"{width:g}×{depth:g} IN ACTUAL" if width and depth else profile.get("nominal_size")
 
-    for role, title, desc, tag_role, tag_id, px, py, pw, ph in panels:
-        svg_list.append(f'  <g data-role="component" transform="translate({px}, {py})">')
-        svg_list.append(f'    <rect width="{pw}" height="{ph}" fill="#12253a" stroke="#00ffff" stroke-width="1.5" rx="6" />')
-        svg_list.append(f'    <text x="15" y="30" font-family="monospace" font-size="14" font-weight="bold" fill="#00ffff">{title}</text>')
-        svg_list.append(f'    <text x="15" y="50" font-family="monospace" font-size="10" fill="#a0c0e0">{desc}</text>')
-        
-        if role == "post":
-            svg_list.append(f'    <rect data-role="{tag_role}" data-id="{tag_id}" data-tag="{tag_id}" x="100" y="80" width="60" height="240" fill="{palette["post"]}" stroke="{palette["outline"]}" stroke-width="2" />')
-            svg_list.append(f'    <line data-role="post" x1="130" y1="80" x2="130" y2="320" stroke="#00ffff" stroke-width="0.8" stroke-dasharray="3,3" />')
-            svg_list.append(f'    <line data-role="post" x1="100" y1="200" x2="160" y2="200" stroke="#00ffff" stroke-width="0.8" />')
-            svg_list.append(f'    <rect data-role="post" x="105" y="85" width="50" height="15" fill="#204a80" />')
-            svg_list.append(f'    <rect data-role="footing" data-id="{ids["footing"]}" data-tag="{ids["footing"]}" x="80" y="320" width="100" height="40" fill="{palette["footing"]}" stroke="{palette["outline"]}" stroke-width="1.5" />')
-            svg_list.append(f'    <rect data-role="footing" x="90" y="310" width="80" height="15" fill="#00e5ff" />')
-            draw_dimension(svg_list, px+70, py+80, px+70, py+320, f"POST HT: {post_h} FT", vertical=True, is_blueprint=True)
-            draw_dimension(svg_list, px+100, py+370, px+160, py+370, f"{post_w_in:g} IN ACTUAL", is_blueprint=True)
-        elif role == "beam":
-            svg_list.append(f'    <rect data-role="{tag_role}" data-id="{tag_id}" data-tag="{tag_id}" x="40" y="150" width="180" height="80" fill="{palette["beam"]}" stroke="{palette["outline"]}" stroke-width="2" />')
-            svg_list.append(f'    <line data-role="beam" x1="40" y1="190" x2="220" y2="190" stroke="#00ffff" stroke-width="0.8" stroke-dasharray="3,3" />')
-            svg_list.append(f'    <line data-role="beam" x1="130" y1="150" x2="130" y2="230" stroke="#00ffff" stroke-width="0.8" />')
-            svg_list.append(f'    <rect data-role="beam" x="40" y="150" width="20" height="80" fill="#2a5a9e" />')
-            svg_list.append(f'    <rect data-role="beam" x="200" y="150" width="20" height="80" fill="#2a5a9e" />')
-            draw_dimension(svg_list, px+40, py+250, px+220, py+250, f"BEAM MITER: {beam_miter:.2f}°", is_blueprint=True)
-            draw_dimension(svg_list, px+40, py+140, px+220, py+140, f"SPAN {beam_span_ft:.2f} FT", is_blueprint=True)
-        elif role == "rafter":
-            svg_list.append(f'    <rect data-role="{tag_role}" data-id="{tag_id}" data-tag="{tag_id}" x="40" y="160" width="180" height="60" fill="{palette["rafter"]}" stroke="{palette["outline"]}" stroke-width="2" />')
-            svg_list.append(f'    <line data-role="rafter" x1="40" y1="190" x2="220" y2="190" stroke="#00ffff" stroke-width="0.8" stroke-dasharray="3,3" />')
-            svg_list.append(f'    <rect data-role="rafter" x="160" y="200" width="20" height="20" fill="#12253a" stroke="#ff0055" stroke-width="1.5" />')
-            svg_list.append(f'    <path data-role="rafter" d="M 40,160 Q 30,190 40,220 L 160,220" fill="none" stroke="{palette["outline"]}" stroke-width="2" />')
-            draw_dimension(svg_list, px+40, py+240, px+220, py+240, f"PITCH {pitch} | MITER {miter_deg:.2f}°", is_blueprint=True)
-            draw_dimension(svg_list, px+40, py+150, px+220, py+150, f"LEN {rafter_len:.2f} FT", is_blueprint=True)
-        elif role == "brace":
-            svg_list.append(f'    <polygon data-role="{tag_role}" data-id="{tag_id}" data-tag="{tag_id}" points="50,240 190,100 210,120 70,260" fill="{palette["brace"]}" stroke="{palette["outline"]}" stroke-width="2" />')
-            svg_list.append(f'    <line data-role="brace" x1="60" y1="250" x2="200" y2="110" stroke="#00ffff" stroke-width="0.8" stroke-dasharray="3,3" />')
-            svg_list.append(f'    <rect data-role="brace" x="50" y="230" width="20" height="30" fill="#204a80" />')
-            svg_list.append(f'    <rect data-role="brace" x="190" y="90" width="20" height="30" fill="#204a80" />')
-            draw_dimension(svg_list, px+50, py+275, px+190, py+275, f"{_brace_angle_deg(structure):.2f}° MITER", is_blueprint=True)
-            draw_dimension(svg_list, px+50, py+90, px+190, py+90, f"RUN {brace['constraints']['run_ft']} FT", is_blueprint=True)
-        elif role == "hub":
-            svg_list.append(f'    <polygon data-role="{tag_role}" data-id="{tag_id}" data-tag="{tag_id}" points="130,100 180,130 180,190 130,220 80,190 80,130" fill="{palette["beam"]}" stroke="{palette["outline"]}" stroke-width="2" />')
-            svg_list.append(f'    <circle data-role="brace" cx="130" cy="160" r="25" fill="#12253a" stroke="#00ffff" stroke-width="1.5" />')
-            svg_list.append(f'    <rect data-role="post" x="120" y="150" width="20" height="20" fill="#00e5ff" />')
-            draw_dimension(svg_list, px+60, py+250, px+200, py+250, "CROWN HUB BLOCK", is_blueprint=True)
-            draw_dimension(svg_list, px+60, py+90, px+200, py+90, f"{sides} RAFTER SEATS", is_blueprint=True)
-            
-        svg_list.append('  </g>')
-        
-    return svg_list
+    notes = []
+    axis_length = record.get("derived_length_ft")
+    if axis_length is None and record.get("p0") and record.get("p1"):
+        axis_length = math.dist(record["p0"], record["p1"])
+    if axis_length is not None and role not in ("footing", "roof_deck", "roof_covering"):
+        notes.append(f"AXIS LENGTH {_length_text(float(axis_length))}")
+    if role in ("post", "beam", "rafter", "brace", "hub") and record.get("vertices") and record.get("axis_u"):
+        axis = tuple(float(v) for v in record["axis_u"])
+        projections = [sum(float(vertex[i]) * axis[i] for i in range(3)) for vertex in record["vertices"]]
+        blank_length = max(projections) - min(projections)
+        notes.append(f"BLANK LONG-POINT {_length_text(blank_length)} (SOLVED VERTICES)")
+    if section:
+        nominal = profile.get("nominal_size") if profile else None
+        profile_text = f"{nominal} NOMINAL / {section}" if nominal else section
+        notes.append(f"PROFILE {profile_text} YELLOW CEDAR")
+    if role == "post":
+        footings = structure.get("footings", {})
+        notes.append(f"RAISED SHOE: P1 BASE +{float(footings.get('top_above_paving_in', 0) + footings.get('post_standoff_in', 0)):.0f} IN ABOVE PAVERS; TIMBER NOT BURIED")
+    elif role == "footing":
+        footings = structure.get("footings", {})
+        if footings:
+            notes.append(f"{float(footings.get('diameter_in', 0)):g} IN DIA × {float(footings.get('depth_in', 0)):g} IN BELOW GRADE (PROVISIONAL)")
+            notes.append("POST CONNECTS ABOVE PIER WITH RAISED ANCHORED SHOE")
+    elif role == "beam":
+        angle = structure.get("geometry", {}).get("beam_ring", {}).get("beam_miter_deg")
+        if angle is not None:
+            notes.append(f"END MITER {float(angle):.1f} DEG EACH END; TEST FIT")
+    elif role == "rafter":
+        cuts = structure.get("geometry", {}).get("compound_cut", {})
+        if cuts:
+            notes.append(f"HIP CUT: MITER {float(cuts.get('miter_deg', 0)):.1f} DEG; BEVEL {float(cuts.get('bevel_deg', 0)):.1f} DEG")
+    elif role == "brace":
+        if record.get("derived_angle_deg") is not None:
+            notes.append(f"MEMBER AXIS ANGLE {float(record['derived_angle_deg']):.1f} DEG FROM HORIZONTAL")
+    elif role == "hub":
+        hub = structure.get("hub", {})
+        vertices = record.get("vertices", [])
+        if vertices:
+            radius_ft = max(math.hypot(float(v[0]), float(v[1])) for v in vertices)
+        else:
+            radius_value = hub.get("radius_ft")
+            radius_ft = float(radius_value) if isinstance(radius_value, (int, float)) else None
+        if radius_ft is not None:
+            notes.append(f"HUB ENVELOPE {radius_ft*24:.1f} IN CORNER DIA × {float(record.get('derived_length_ft', 0))*12:.1f} IN HIGH")
+        notes.append(f"{int(structure.get('roof', {}).get('primary_rafters', {}).get('count', 0))} RAFTER SEATS; VERIFY STOCK AND JOINT CAPACITY")
+    elif role in ("roof_deck", "roof_covering"):
+        thickness = float(record.get("normal_thickness_ft", 0)) * 12
+        label = "DECK PANEL" if role == "roof_deck" else "ROOF COVER LAYER"
+        notes.append(f"{label}: SLOPE SPAN {_length_text(float(axis_length or 0))}; THK {thickness:g} IN")
+        notes.append("AREA ENVELOPE: FIELD-FIT BOARD COURSES; NOT TRIANGULAR TIMBER BLANK")
+    return notes
+
+
+# Project genuine isolated solids and retain a labelled assembly context for every member.
+def render_component_isolation_view(structure: dict, filename: str, assembly: Any = None) -> list[str]:
+    """Compose representative HLR details linked to a complete member-labelled context inset."""
+    from dataclasses import replace
+    from cad_backend_build123d import build_solid_assembly
+    from cad_camera import create_standard_camera, SheetTransform
+    from cad_projection_hlr import project_assembly_hlr
+    from sheet_composer import SheetSpec, compose_sheet, semantic_svg
+    from xml.sax.saxutils import escape
+
+    assembly = assembly if assembly is not None else build_solid_assembly(structure)
+    coords = structure["geometry"]["svg_coordinates"]
+    width, height = coords["width_px"], coords["height_px"]
+    context_w = int(width * .50)
+    context_h = int(height * .82)
+    lo, hi = assembly.bounds_mm
+    center = tuple((a+b)/2 for a, b in zip(lo, hi))
+    camera = create_standard_camera("isometric", target_mm=center)
+    framing = replace(assembly, members=tuple(m for m in assembly.members
+                          if m.role not in ("roof_deck", "roof_covering")))
+    context = compose_sheet(assembly, camera,
+        SheetSpec("DETAIL-CONTEXT", "Labelled framing context", True, context_w, context_h,
+                  show_overall_dimensions=False, show_title_block=False),
+        project_assembly_hlr(framing, camera), structure)
+    result = [f'<g data-role="component-context" data-tag="sheet:component-context">{context}</g>']
+    roles = list(dict.fromkeys(m.role for m in assembly.members))
+    columns = 2
+    rows = math.ceil(len(roles) / columns)
+    right_margin = 48
+    detail_gap = 24
+    panel_w = (width-context_w-detail_gap-right_margin)/columns
+    panel_h = (height-210)/rows
+    for index, role in enumerate(roles):
+        members = [m for m in assembly.members if m.role == role]
+        member = members[0]
+        isolated = replace(assembly, members=(member,), bounds_mm=member.bounds_mm)
+        mlo, mhi = member.bounds_mm
+        mid = tuple((a+b)/2 for a,b in zip(mlo, mhi))
+        detail_camera = create_standard_camera("isometric", target_mm=mid)
+        projection = project_assembly_hlr(isolated, detail_camera)
+        edges = projection.members[member.member_id].visible_edges
+        points = [point for edge in edges for point in (edge.start_pt, edge.end_pt, *edge.intermediate_pts)]
+        if not points:
+            raise ValueError(f"HLR isolated detail contains no visible edges: {member.member_id}")
+        xmin, xmax = min(p[0] for p in points), max(p[0] for p in points)
+        ymin, ymax = min(p[1] for p in points), max(p[1] for p in points)
+        note_lines = []
+        max_note_chars = max(20, int((panel_w - 24) / (8 * 0.62)))
+        for detail_note in _component_notes(structure, member):
+            note_lines.extend(textwrap.wrap(detail_note, width=max_note_chars,
+                                            break_long_words=False, break_on_hyphens=True) or [""])
+        note_line_height = 11
+        notes_bottom = 42 + max(0, len(note_lines) - 1) * note_line_height
+        body_top = max(96, notes_bottom + 12)
+        body_bottom = panel_h - 38
+        body_height = body_bottom - body_top
+        if body_height <= 20:
+            raise ValueError(f"Component panel cannot fit notes and HLR geometry for {member.member_id}")
+        scale = min((panel_w-40)/max(xmax-xmin, 1), body_height/max(ymax-ymin, 1))
+        tf = SheetTransform(20, body_top, panel_w-40, body_height, (xmin+xmax)/2, (ymin+ymax)/2, scale)
+        px = context_w+detail_gap+(index%columns)*panel_w
+        py = 20+(index//columns)*panel_h
+        result.append(f'<g data-role="component" data-tag="{member.member_id}" transform="translate({px},{py})">')
+        result.append(f'<rect data-role="panel-frame" width="{panel_w-8}" height="{panel_h-8}" fill="none" stroke="#00ffff"/>')
+        result.append(f'<text data-role="detail-title" x="12" y="24" fill="#00ffff" font-size="12">{escape(role.upper())} {member.member_id} DETAIL | {len(members)} MEMBERS</text>')
+        for note_index, detail_note in enumerate(note_lines):
+            y_note = 42 + note_index * note_line_height
+            if detail_note.startswith(("AXIS LENGTH", "BLANK LONG-POINT")):
+                result.append(f'<g data-role="dimension" data-tag="{member.member_id}">')
+            result.append(f'<text data-role="detail-note" x="12" y="{y_note}" fill="#00ffff" font-size="8">{escape(detail_note)}</text>')
+            if detail_note.startswith(("AXIS LENGTH", "BLANK LONG-POINT")):
+                result.append('</g>')
+        for edge in edges:
+            result.append(f'<path data-role="{member.role}" data-tag="{member.member_id}" data-projection="hlr" data-detail="isolated-solid" d="{edge.to_svg_path(tf)}" stroke="#00e5ff" fill="none"/>')
+        result.append(f'<text data-role="detail-reference" x="12" y="{panel_h-18}" fill="#00ffff" font-size="8">LOCAL SHOP NOTES ABOVE; IDS IN CONTEXT</text>')
+        result.append('</g>')
+    result.append(f'<text data-role="view-note" data-tag="sheet:suppression" x="30" y="{height-190}" fill="#00ffff" font-size="12">FRAMING CONTEXT: deck and covering omitted for visibility; all IDs referenced. Details show actual solid geometry.</text>')
+    # Every nested SVG is already semantic; annotate the surrounding detail panels too.
+    body = semantic_svg('<svg>'+"\n".join(result)+'</svg>', "COMPONENTS")
+    return [body[body.index(">")+1:-len("</svg>")]]
 
 def render_all_sheets(structure: dict, out_dir: Path | str) -> None:
     """
@@ -456,7 +541,8 @@ def render_all_sheets(structure: dict, out_dir: Path | str) -> None:
     from cad_projection_hlr import project_assembly_hlr
     from cad_export_glb import export_assembly_glb
     from render_presentation_webgl import render_presentation_screenshot
-    from sheet_composer import SheetSpec, compose_sheet
+    from sheet_composer import SheetSpec, compose_sheet, semantic_svg
+    from dataclasses import replace
 
     out_dir = Path(out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -468,42 +554,45 @@ def render_all_sheets(structure: dict, out_dir: Path | str) -> None:
     glb_path = out_dir / "assembly.glb"
     export_assembly_glb(assembly, glb_path)
 
-    # Standard cameras
-    cam_plan = create_standard_camera("plan", target_mm=(0.0, 0.0, 0.0))
-    cam_elev = create_standard_camera("front_elevation", target_mm=(0.0, 0.0, 1500.0))
-    cam_iso = create_standard_camera("isometric", target_mm=(0.0, 0.0, 1500.0))
+    # Match the manifest-derived Three.js camera center in all views.
+    min_b, max_b = assembly.bounds_mm
+    target_center = tuple((a+b)/2 for a,b in zip(min_b, max_b))
+    cam_plan = create_standard_camera("plan", target_mm=target_center)
+    cam_elev = create_standard_camera("front_elevation", target_mm=target_center)
+    cam_iso = create_standard_camera("isometric", target_mm=target_center)
+    framing = replace(assembly, members=tuple(m for m in assembly.members
+                          if m.role not in ("roof_deck", "roof_covering")))
 
-    coords = structure.get("geometry", {}).get("svg_coordinates", {})
-    w, h = coords.get("width_px", 1600), coords.get("height_px", 1200)
+    coords = structure["geometry"]["svg_coordinates"]
+    w, h = coords["width_px"], coords["height_px"]
 
     # 3. Render Blueprints via OpenCASCADE HLR
     # SB02: blueprint-plan.svg
-    hlr_plan = project_assembly_hlr(assembly, cam_plan)
+    hlr_plan = project_assembly_hlr(framing, cam_plan)
     spec_bp_plan = SheetSpec("SB02", "Plan View Framing Blueprint", is_blueprint=True, width_px=w, height_px=h)
     (out_dir / "blueprint-plan.svg").write_text(compose_sheet(assembly, cam_plan, spec_bp_plan, hlr_plan, structure), encoding="utf-8")
 
     # blueprint-elevation.svg
-    hlr_elev = project_assembly_hlr(assembly, cam_elev)
+    hlr_elev = project_assembly_hlr(framing, cam_elev)
     spec_bp_elev = SheetSpec("SB03", "Elevation Framing Blueprint", is_blueprint=True, width_px=w, height_px=h)
     (out_dir / "blueprint-elevation.svg").write_text(compose_sheet(assembly, cam_elev, spec_bp_elev, hlr_elev, structure), encoding="utf-8")
 
     # SB01: blueprint-isometric.svg
-    hlr_iso = project_assembly_hlr(assembly, cam_iso)
+    hlr_iso = project_assembly_hlr(framing, cam_iso)
     spec_bp_iso = SheetSpec("SB01", "Isometric Framing Blueprint", is_blueprint=True, width_px=w, height_px=h)
     (out_dir / "blueprint-isometric.svg").write_text(compose_sheet(assembly, cam_iso, spec_bp_iso, hlr_iso, structure), encoding="utf-8")
 
     # blueprint-component-isolation.svg
-    comp_content = render_component_isolation_view(structure, "blueprint-component-isolation.svg")
+    comp_content = render_component_isolation_view(structure, "blueprint-component-isolation.svg", assembly)
     comp_header = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">', '  <rect width="100%" height="100%" fill="#12253a" />']
-    draw_title_block(comp_content, structure, "COMPONENT ISOLATION DETAIL", True)
+    draw_title_block(comp_content, structure, "COMPONENT ISOLATION DETAIL", True, right_margin_px=48)
     draw_validator_anchors(comp_content, structure)
-    (out_dir / "blueprint-component-isolation.svg").write_text("\n".join(comp_header + comp_content + ["</svg>"]), encoding="utf-8")
+    (out_dir / "blueprint-component-isolation.svg").write_text(semantic_svg("\n".join(comp_header + comp_content + ["</svg>"]), "SB04"), encoding="utf-8")
 
     # 4. Render Shaded Presentations via Three.js / WebGL Screenshots
     (min_b, max_b) = assembly.bounds_mm
     mid_z = (min_b[2] + max_b[2]) / 2.0
     span = max(max_b[0] - min_b[0], max_b[1] - min_b[1], max_b[2] - min_b[2])
-    target_center = (0.0, 0.0, mid_z)
     eye_persp = (target_center[0] + span * 1.5, target_center[1] - span * 1.8, target_center[2] + span * 1.2)
     cam_persp = create_perspective_camera(
         eye_mm=eye_persp,

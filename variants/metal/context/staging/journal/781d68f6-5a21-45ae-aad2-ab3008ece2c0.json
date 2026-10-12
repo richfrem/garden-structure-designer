@@ -1,0 +1,8 @@
+{
+  "txn_id": "781d68f6-5a21-45ae-aad2-ab3008ece2c0",
+  "state": "COMMITTED",
+  "old_hash": "e63df689f5f0a1b3df9fd7a8134e3460b37f3fcc8efbb00f92d85b105ddbaa44",
+  "new_hash": "dbc68d9478a7741ada40c8b0856607193a2788b03a275d803d08cb9ff40f9573",
+  "candidate_digest": "205e48c47d1bfa1d4045207f9b6e665430b9b4fa858e6fdff66f64955687e9ec",
+  "invalidation_inventory": []
+}

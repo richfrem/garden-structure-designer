@@ -78,13 +78,19 @@ def _section_for_role(role: str, structure: Dict[str, Any]) -> Optional[tuple]:
 def build_hub_solid(hj: Dict[str, Any], z_apex: float, post_count: int, ft_to_mm: float) -> Any:
     """Constructs a regular polygonal prism solid for the roof apex hub."""
     hr = hj["radius_ft"] * ft_to_mm
-    hh = hj["height_ft"] * ft_to_mm
-    az = z_apex * ft_to_mm
+    if "top_z_ft" in hj and "bottom_z_ft" in hj:
+        bottom = hj["bottom_z_ft"] * ft_to_mm
+        hh = (hj["top_z_ft"] - hj["bottom_z_ft"]) * ft_to_mm
+    else:
+        hh = hj["height_ft"] * ft_to_mm
+        bottom = z_apex * ft_to_mm - hh / 2
+    if hh <= 0:
+        raise ContractError("HUB has non-positive solved height")
     with b3d.BuildPart() as p:
         with b3d.BuildSketch():
             b3d.RegularPolygon(radius=hr, side_count=post_count)
-        b3d.extrude(amount=hh, both=True)
-    s = p.part.translate((0, 0, az))
+        b3d.extrude(amount=hh)
+    s = p.part.translate((0, 0, bottom))
     s.label = "HUB"
     return s
 
@@ -124,6 +130,16 @@ def get_shape_bounds_mm(shape: TopoDS_Shape) -> Tuple[Tuple[float, float, float]
 
 def build_member_solid(m: Dict[str, Any], structure: Dict[str, Any], ft_to_mm: float) -> Any:
     """Translates a resolved member axis and bounding profile into a build123d Solid."""
+    # Sonotube shape authority is the footing specification, not the timber section.
+    if m["role"] == "footing" and structure["footings"]["type"] == "sonotube":
+        radius_mm = _require(structure["footings"], "diameter_in", "footings") / 24 * ft_to_mm
+        height_mm = (m["p1"][2] - m["p0"][2]) * ft_to_mm
+        if height_mm <= 0:
+            raise ContractError(f"{m['id']} has non-positive pier height")
+        pier = b3d.Cylinder(radius_mm, height_mm, align=(b3d.Align.CENTER, b3d.Align.CENTER, b3d.Align.MIN))
+        pier = pier.translate(tuple(x * ft_to_mm for x in m["p0"]))
+        pier.label = m["id"]
+        return pier
     # If the resolved model includes exact faces and vertices (e.g. notched rafters, mitered beams)
     if "faces" in m and "vertices" in m and m["faces"] and m["vertices"]:
         try:
@@ -177,7 +193,7 @@ def build_solid_assembly(structure: dict) -> SolidAssembly:
         mid = m["id"]
         role = m["role"]
 
-        if role == "hub":
+        if role == "hub" and not (m.get("vertices") and m.get("faces")):
             joints = geom.get("joints", {})
             z_apex = _require(joints.get("z_planes"), "Z_APEX", "geometry.joints.z_planes")
             hj = _require(joints, "hub", "geometry.joints")

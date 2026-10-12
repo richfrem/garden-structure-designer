@@ -11,7 +11,7 @@
         "required": ["id", "type", "point", "normal"],
         "properties": {
           "id": { "type": "string" },
-          "type": { "enum": ["beam_top", "beam_soffit", "post_face", "roof_plane", "hub_face", "footing_top"] },
+          "type": { "enum": ["beam_top", "beam_soffit", "post_face", "roof_plane", "hub_face", "footing_top", "post_base"] },
           "point": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
           "normal": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
         }

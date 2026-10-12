@@ -1,0 +1,24 @@
+{
+  "schema": "garden-structure-designer/obstacle-triage-report/1.0",
+  "status": "ACTION_REQUIRED",
+  "failure_classification": [
+    "UNKNOWN_OBSTACLE"
+  ],
+  "active_staging_path": "/Users/richardfremmerlid/Projects/garden-structure-designer/.worktrees/10ft-yellow-cedar-gazebo/context/staging",
+  "conflicting_staging_paths": [],
+  "evidence": [
+    "No specific obstacle pattern matched"
+  ],
+  "recommended_next_action": "BLOCK_AND_REPORT",
+  "do_not_do": [
+    "Do not weaken validators",
+    "Do not claim PASS",
+    "Do not compile PDF"
+  ],
+  "design_evidence": {
+    "classification": "GEOMETRY_BINDING_CONFLICT_AND_MISSING_ENGINEERING",
+    "drift_report": "/Users/richardfremmerlid/Projects/garden-structure-designer/.worktrees/10ft-yellow-cedar-gazebo/context/staging/drift_report.json",
+    "source": "Measured candidate vertices and input engineering_status fields",
+    "next_action": "BLOCK_AND_REPORT"
+  }
+}

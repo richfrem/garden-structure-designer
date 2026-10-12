@@ -94,6 +94,7 @@ def test_polygonal_beam_ring_miters_meet_cleanly(tmp_path):
     # Mark unsealed for recomputing in temp path
     structure["meta"]["lifecycle"] = "ENGINEERED"
     structure["geometry"]["_sealed"] = False
+    structure.pop("cad_constraints", None)
     p = tmp_path / "structure.json"
     p.write_text(json.dumps(structure))
     

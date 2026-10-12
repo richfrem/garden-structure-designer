@@ -74,7 +74,8 @@ def test_compile_package_success_and_fallback(mock_package_env):
     assert res["status"] in ("COMPLETE", "FALLBACK")
     assert (outputs / "pergola_plan_embedded.md").exists()
     embedded_text = (outputs / "pergola_plan_embedded.md").read_text()
-    assert '<svg' in embedded_text
+    assert 'data:image/svg+xml;base64,' in embedded_text
+    assert '<svg' not in embedded_text
     assert 'data:image/png;base64,' in embedded_text
 
 

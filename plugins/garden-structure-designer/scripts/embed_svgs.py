@@ -31,17 +31,21 @@ import re
 import base64
 
 
-def embed_svg(svg_path: str) -> str:
-    """Read SVG file and return it as an inline HTML block."""
+def embed_svg(svg_path: str, alt: str = "") -> str:
+    """Embed an SVG as a self-contained image resource for Chromium PDF rendering."""
     with open(svg_path, "r", encoding="utf-8") as f:
         content = f.read().strip()
     # Remove XML declaration if present — browsers and md-to-pdf don't need it
     content = re.sub(r"<\?xml[^>]*\?>", "", content).strip()
-    # Make SVG responsive by replacing hardcoded width/height with 100%/auto
-    content = re.sub(r'(<svg[^>]*)\bwidth="[^"]+"', r'\g<1>width="100%"', content)
-    content = re.sub(r'(<svg[^>]*)\bheight="[^"]+"', r'\g<1>height="auto"', content)
-    # Wrap in a div so md-to-pdf treats it as a block element
-    return f'<div class="svg-embed" style="page-break-inside:avoid;margin:16px 0;width:100%;max-width:100%;box-sizing:border-box;">\n{content}\n</div>'
+    encoded = base64.b64encode(content.encode("utf-8")).decode("ascii")
+    # Raw inline SVG inside a Markdown HTML block is serialized as visible source by
+    # md-to-pdf's parser. A data-URI image stays vector-based without leaking markup.
+    return (
+        '<div class="svg-embed" style="page-break-inside:avoid;margin:16px 0;">'
+        f'<img src="data:image/svg+xml;base64,{encoded}" alt="{alt}" '
+        'style="display:block;max-width:100%;height:auto;margin:0 auto;" />'
+        '</div>'
+    )
 
 
 def embed_png(png_path: str, alt: str) -> str:
@@ -83,7 +87,7 @@ def process(input_path: str, output_path: str) -> list[str]:
         ext = os.path.splitext(resolved)[1].lower()
         if ext == ".svg":
             print(f"  Embedding SVG: {resolved}")
-            return embed_svg(resolved)
+            return embed_svg(resolved, alt)
         elif ext in (".png", ".jpg", ".jpeg", ".webp"):
             print(f"  Embedding image: {resolved}")
             return embed_png(resolved, alt)
