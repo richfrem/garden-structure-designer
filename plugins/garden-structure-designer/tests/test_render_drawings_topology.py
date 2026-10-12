@@ -37,6 +37,7 @@ _STRUCTURE: dict = {
         },
     },
     "footings": {
+        "type": "sonotube",
         "diameter_in": 12.0,
         "depth_in": 48.0,
     },
@@ -51,6 +52,7 @@ _STRUCTURE: dict = {
         },
         "secondary_rafters": {
             "enabled": True,
+            "count_per_side": 2,
         },
     },
     "hub": {"radius_min_ft": 0.6, "type": "polygonal"},

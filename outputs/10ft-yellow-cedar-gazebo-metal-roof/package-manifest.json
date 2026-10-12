@@ -1,0 +1,329 @@
+{
+  "version": "1.5",
+  "revision_id": "668fecec-3c2e-40e0-bdb3-9279b818f2cb",
+  "revision_hash": "e2e0f539281009a2cf07c63c0ccabc6f426f281a5f503960196cb3f1901a0638",
+  "schema_version": "2.0",
+  "topology_family": "RadialHubTopology",
+  "artifacts": [
+    {
+      "path": "BLOCKERS.md",
+      "sha256": "4a2db9dcebe3a95d6d9924c0923612c1051d74e4a446cf8b0fc52f96a3abf2a0",
+      "size_bytes": 757
+    },
+    {
+      "path": "README.md",
+      "sha256": "da13696c6b9aa586d269c8a198cbe2f6070bff4f8f2e3ef3255fdd9d32c061d5",
+      "size_bytes": 1650
+    },
+    {
+      "path": "assembly-guide.md",
+      "sha256": "6e353ce33d4b5c6a81686e2fea8cf031de3ff79d0fd00dd5a044a58f5ce549a8",
+      "size_bytes": 4068
+    },
+    {
+      "path": "assembly.glb",
+      "sha256": "03877e0ed7869759e2376a81956cd9afcb346c333135c0665fe10eb4f4ebf9bb",
+      "size_bytes": 235988
+    },
+    {
+      "path": "assembly.glb.manifest.json",
+      "sha256": "91ea481e8678008790cfb1f7e325ad54a42b8e33c61e2525ea4fe37cce79a0df",
+      "size_bytes": 27541
+    },
+    {
+      "path": "blueprint-component-isolation.svg",
+      "sha256": "969b8f1be67acce0104eb66913a284c00224c266794071b171959b2a56c88709",
+      "size_bytes": 105037
+    },
+    {
+      "path": "blueprint-elevation.svg",
+      "sha256": "cbd031132861c6abf5c2f99b4527780123944e295c20f9715d1fdd962163d61f",
+      "size_bytes": 59738
+    },
+    {
+      "path": "blueprint-isometric.svg",
+      "sha256": "7c35601acd3087b153ecda52202178bdc06ad0beb6eba337c960f433578c0cbe",
+      "size_bytes": 86086
+    },
+    {
+      "path": "blueprint-plan.svg",
+      "sha256": "6e643d9cc6dcf7761366e9ceb1d207428c6bb25f4f70c6c99bd3885070abd381",
+      "size_bytes": 52470
+    },
+    {
+      "path": "budget-estimate.md",
+      "sha256": "110129134e4737a30bb1687d3350e0a13d1d550055546128c6e66ca5416a7ecc",
+      "size_bytes": 2776
+    },
+    {
+      "path": "cad/SB01-structure.dxf",
+      "sha256": "eb8502cf010d2b1babf141bd9e15e6c223ba81c8ff2cdab9ab7eb5f82b26f7c5",
+      "size_bytes": 174207
+    },
+    {
+      "path": "cad/SB02-plan.dxf",
+      "sha256": "e098a23f86918869347c922c94b99cd5e7ef6e2e60c22797d49aac3adbb13369",
+      "size_bytes": 165739
+    },
+    {
+      "path": "code-and-site-review.md",
+      "sha256": "888cff8448a05300636e8725708b372ca67f10d2fd2bbe5b261c867024e3cf12",
+      "size_bytes": 2818
+    },
+    {
+      "path": "design-brief.md",
+      "sha256": "cff715ebd605f73c65916af6954b8a2fd79385abe7b0d7ff3de134846c433c80",
+      "size_bytes": 4027
+    },
+    {
+      "path": "drawing-elevation-view.svg",
+      "sha256": "cdc2ad456e84f07028cb2b42bf4732bbdb2ba631e9e3b34fa4a145dde1d1d569",
+      "size_bytes": 58495
+    },
+    {
+      "path": "drawing-isometric-view.svg",
+      "sha256": "3bb13e1ba3e18615b7a1e881cccac38215e95a58a496671c539a681d7dd0dc38",
+      "size_bytes": 100749
+    },
+    {
+      "path": "drawing-perspective-view.svg",
+      "sha256": "f68e36b4f038d9da7a3dc0cc0194781db073a837f0647a477b04f44e22487d21",
+      "size_bytes": 84302
+    },
+    {
+      "path": "drawing-plan-view.svg",
+      "sha256": "bb216a979f163b9d90daad748e24bbf924e5a2139543534375baeb9b6aa7bc6b",
+      "size_bytes": 71284
+    },
+    {
+      "path": "drawing-red-team-report.md",
+      "sha256": "df7979e402cb805ac747727ae379e453ad9f4a9570924f03ca6870610dc2faf2",
+      "size_bytes": 3676
+    },
+    {
+      "path": "engineering-release-notes.md",
+      "sha256": "28a7f4b1437fdd8a8bee2d9a426b7710fb4366aa800c49f0f5bf27dc1899cb17",
+      "size_bytes": 1059
+    },
+    {
+      "path": "fabrication/cut-list.json",
+      "sha256": "3854b24fa0b5bf0ded6009e89d5ca32f6d2abe9c69aab5c0b517eced81f87fb1",
+      "size_bytes": 80018
+    },
+    {
+      "path": "gazebo_plan.md",
+      "sha256": "f0060bd1c5cf020532a68368227b29a2d8b54b65ea007f86717d1e5253cb527e",
+      "size_bytes": 6879
+    },
+    {
+      "path": "gazebo_plan.pdf",
+      "sha256": "c9111a350e4e0de45b4389f1b0a724f6752cab4b090d54a86e035afdf87da45e",
+      "size_bytes": 6861272
+    },
+    {
+      "path": "gazebo_plan_embedded.md",
+      "sha256": "25562c29fbf4479c04c76cd826595af4c964773fe8bda7fc33548bc4c6bbaf86",
+      "size_bytes": 7734995
+    },
+    {
+      "path": "high-resolution-image/10ft-yellow-cedar-gazebo-cedar-shingle-concept-render.png",
+      "sha256": "ef14b1cb5708432f0d0711ec6f6b798c38e30ba264c1ec0540f0e65d7668ee0a",
+      "size_bytes": 3518530
+    },
+    {
+      "path": "high-resolution-image/10ft-yellow-cedar-gazebo-cedar-shingle-concept-render.png.sha256.json",
+      "sha256": "9409c87300765c49fd896d2846a0a275478a4266a5b1c19e67dc30932fe98660",
+      "size_bytes": 363
+    },
+    {
+      "path": "high-resolution-image/10ft-yellow-cedar-gazebo_cedar-shingle_render_concept.png",
+      "sha256": "ef14b1cb5708432f0d0711ec6f6b798c38e30ba264c1ec0540f0e65d7668ee0a",
+      "size_bytes": 3518530
+    },
+    {
+      "path": "high-resolution-image/10ft-yellow-cedar-gazebo_cedar-shingle_render_concept.png.sha256.json",
+      "sha256": "9409c87300765c49fd896d2846a0a275478a4266a5b1c19e67dc30932fe98660",
+      "size_bytes": 363
+    },
+    {
+      "path": "high-resolution-image/10ft-yellow-cedar-gazebo_metal-roof_render_concept.png",
+      "sha256": "c314802e10a08a027715238449591d8febfe95c551e3fb58dae5f5b8f6a0594a",
+      "size_bytes": 3197979
+    },
+    {
+      "path": "high-resolution-image/10ft-yellow-cedar-gazebo_metal-roof_render_concept.png.sha256.json",
+      "sha256": "06e9768d18b85817550e8b4d542a520e91a3322fc81851dfc0f47794929430a3",
+      "size_bytes": 408
+    },
+    {
+      "path": "high-resolution-image/README.md",
+      "sha256": "8b73aa0d9038c947916339cf90ab485fc352f1ce7a7be86fcc004356f5d18c73",
+      "size_bytes": 461
+    },
+    {
+      "path": "high-resolution-image/render-prompt-metal.md",
+      "sha256": "49afdf70ef025a11c185c155c05b47c22ce608ea640feb3877d4b61ce10413c7",
+      "size_bytes": 622
+    },
+    {
+      "path": "high-resolution-image/render-prompt.md",
+      "sha256": "d770063ae087d7dad6acb2e22b2ee26fe41f80268ff1c7d784304cb8de986f1a",
+      "size_bytes": 1732
+    },
+    {
+      "path": "independent-drawing-review.md",
+      "sha256": "89eabc35fd9d351c330bbeb033fcfbb5e827d40e61236c8590f113fb31efb2b9",
+      "size_bytes": 1315
+    },
+    {
+      "path": "lumber-purchase-list.md",
+      "sha256": "a6a74003c247312175e82285337d567b173d6a9b35cf32e113ef918f6abd68f4",
+      "size_bytes": 6665
+    },
+    {
+      "path": "render-elev.png",
+      "sha256": "7504f5562ca27d517f489dc8606f99c3338be3afe404f233e4a0e6b0ad25bfb0",
+      "size_bytes": 23783
+    },
+    {
+      "path": "render-iso.png",
+      "sha256": "58f413857ad80b793629ce0a3fc93c4b8b447682f3becbf7e8a9e07414a25384",
+      "size_bytes": 57075
+    },
+    {
+      "path": "render-persp.png",
+      "sha256": "521468f1b4233808e733d6b2f4640107a39b9d3811fe845241125f25aebdb474",
+      "size_bytes": 44743
+    },
+    {
+      "path": "render-plan.png",
+      "sha256": "415ef3041c5a6689603eab3b0e63854b4ef7f114fa6763a9376a726cf7b293e8",
+      "size_bytes": 34360
+    },
+    {
+      "path": "site-placement.md",
+      "sha256": "2b99f3eef038f9992df9267557d523e9c0c7765294b068ffbe9f35326c751117",
+      "size_bytes": 1871
+    },
+    {
+      "path": "site-references/IMG_0203.jpg",
+      "sha256": "571ddd4db8095ac8b496ba70bbea0778ef63d4c4ad0b9768bda7a4481878ae22",
+      "size_bytes": 1011375
+    },
+    {
+      "path": "site-references/IMG_0204.jpg",
+      "sha256": "aa59c8e8d135702480900b6ec59d0f2197a64f1bb9e213ebedadc8a479d0d0c4",
+      "size_bytes": 1011528
+    },
+    {
+      "path": "site-references/IMG_0205.jpg",
+      "sha256": "3176e93c08352234598621415ad8a60d37853f95eaa0cd56643169d1dce1a642",
+      "size_bytes": 430537
+    },
+    {
+      "path": "site-references/IMG_0206.jpg",
+      "sha256": "bcc3c2a9e4b48689588e7d3c62617a6927864fc5dc7f85ab53cb870caf87f415",
+      "size_bytes": 1135766
+    },
+    {
+      "path": "site-references/dimensions-updated.png",
+      "sha256": "a2aebc7d6504b910d442fb0300c0d8cf1e56d6c3501b14985b1bbb698b536ea0",
+      "size_bytes": 1978869
+    },
+    {
+      "path": "site-references/dimensions.jpeg",
+      "sha256": "962eac43ac552a4e443c1056fd3b19f092fad83730b94575ae82750d409123dc",
+      "size_bytes": 4161997
+    },
+    {
+      "path": "site-references/layout-sketch.jpeg",
+      "sha256": "ce3b03bf56c964221ab03fd6b5c23bcf2842ceae0dc937d2af406373802bc5a9",
+      "size_bytes": 3179111
+    },
+    {
+      "path": "structural-review.json",
+      "sha256": "78f04a2dd99168bcc41cb756168a67cac12e3df9d74e553d694ec6cf693c3b80",
+      "size_bytes": 1555
+    },
+    {
+      "path": "structure-snapshot.json",
+      "sha256": "3cbc74773da1bc6411e96b93104b2e3acacadd76afaf637953207108a3905f68",
+      "size_bytes": 317426
+    },
+    {
+      "path": "structure.json",
+      "sha256": "3cbc74773da1bc6411e96b93104b2e3acacadd76afaf637953207108a3905f68",
+      "size_bytes": 317426
+    },
+    {
+      "path": "visual-smoke/blueprint-component-isolation.png",
+      "sha256": "e77990482a451515ff03462cb3471a714ed25cba4fa1d9df330ed486c012f60d",
+      "size_bytes": 218596
+    },
+    {
+      "path": "visual-smoke/blueprint-elevation.png",
+      "sha256": "e2dfaa356e2185d2a7dc819246413709066c548cf070a25de5f27af637e01cec",
+      "size_bytes": 109919
+    },
+    {
+      "path": "visual-smoke/blueprint-isometric.hub.png",
+      "sha256": "fe9499ff04f7c5d8894583f1819edbdd2597cb5dc4094b53a71936b0510b5e86",
+      "size_bytes": 27781
+    },
+    {
+      "path": "visual-smoke/blueprint-isometric.png",
+      "sha256": "db473ce492a1b1d11934179ad0b8210a71a3e257d68a1716d032d79f59aceb47",
+      "size_bytes": 161897
+    },
+    {
+      "path": "visual-smoke/blueprint-plan.hub.png",
+      "sha256": "a58029b63f500badfdff3c6e313e95b46889a5e7237c50a3880973648481320d",
+      "size_bytes": 25353
+    },
+    {
+      "path": "visual-smoke/blueprint-plan.png",
+      "sha256": "ff38121b8c8c7bb25614845dedc0261c98e1b01ead008696429148cdd98e727d",
+      "size_bytes": 131284
+    },
+    {
+      "path": "visual-smoke/drawing-elevation-view.png",
+      "sha256": "3c3163cb4126d07f889c3027bd1829efa2ddb272e719aa5daeacb7e35145d2c2",
+      "size_bytes": 91566
+    },
+    {
+      "path": "visual-smoke/drawing-isometric-view.hub.png",
+      "sha256": "c521878c1b7f0098ff089193958bbb63653055f37179cec5d7b7e14b0631367d",
+      "size_bytes": 13661
+    },
+    {
+      "path": "visual-smoke/drawing-isometric-view.png",
+      "sha256": "a16897b81f299f8790ebfb33b7ec7ea6de54675112241f565520569079d358fd",
+      "size_bytes": 117079
+    },
+    {
+      "path": "visual-smoke/drawing-perspective-view.hub.png",
+      "sha256": "ec5862a100116211e5233d2b7d0feb252f913af4876aca62b5f31be80812cf94",
+      "size_bytes": 25783
+    },
+    {
+      "path": "visual-smoke/drawing-perspective-view.png",
+      "sha256": "9f5aa8ba5ea87a425e3551cba3b6535c305f0908ada44c1d03926b93b8cffdbd",
+      "size_bytes": 103995
+    },
+    {
+      "path": "visual-smoke/drawing-plan-view.hub.png",
+      "sha256": "850a5bdfae386f19a60ec34f779f7076d8bf14b90abd73de9e847e3ed7b2a34c",
+      "size_bytes": 12998
+    },
+    {
+      "path": "visual-smoke/drawing-plan-view.png",
+      "sha256": "b5e0cf0343cd44dfbb1c179893f4f3adbfc11154682a05ec829b311de4dd07e1",
+      "size_bytes": 98429
+    },
+    {
+      "path": "visual-smoke-report.md",
+      "sha256": "522cb3aa26ff24046fa2ee117b0da9381b05a761b4dc96a6a3ea941ca345d1aa",
+      "size_bytes": 7651
+    }
+  ]
+}

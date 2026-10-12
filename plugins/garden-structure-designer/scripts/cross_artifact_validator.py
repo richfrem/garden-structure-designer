@@ -115,11 +115,15 @@ def check_saw_settings(
     if saw_match:
         try:
             saw_settings = json.loads(saw_match.group(1))
-            if str(saw_settings.get("miter_deg") or "") != miter:
+            if not math.isclose(
+                float(saw_settings["miter_deg"]), float(miter), rel_tol=0.0, abs_tol=0.01
+            ):
                 errors.append(f"{fpath}: SAW_SETTINGS miter mismatch.")
-            if str(saw_settings.get("bevel_deg") or "") != bevel:
+            if not math.isclose(
+                float(saw_settings["bevel_deg"]), float(bevel), rel_tol=0.0, abs_tol=0.01
+            ):
                 errors.append(f"{fpath}: SAW_SETTINGS bevel mismatch.")
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
             errors.append(f"{fpath}: Invalid SAW_SETTINGS JSON.")
     return errors
 

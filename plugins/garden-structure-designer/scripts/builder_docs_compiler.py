@@ -29,6 +29,8 @@ Key Functions:
     math_ceil(val) -> float
     main() -> None
     _hub_phase_lines(sides, rafters) -> list[str]
+    _revision_lines; _foundation_quantities; _roof_procurement_lines;
+    _site_phase_lines; _backing_lines; _roof_phase_lines
 
 Usage Examples:
     python3 plugins/garden-structure-designer/scripts/builder_docs_compiler.py [staging_dir] [outputs_dir]
@@ -50,13 +52,7 @@ from strict_access import require as _need
 CUT_LIST_RELPATH = Path("fabrication") / "cut-list.json"
 BOARD_FEET_DIVISOR = 12.0  # (width_in x depth_in / 12) x length_ft
 
-# Planning allowances disclosed in the budget estimate; not structural inputs.
-BUDGET_RATE_PER_BF = 4.50
-BUDGET_HARDWARE_CAD = 450.00
-BUDGET_ROOFING_CAD = 350.00
-BUDGET_FOUNDATION_CAD = 600.00
-SCREWS_PER_POST = 8
-SEAT_FASTENERS_PER_RAFTER = 2
+# A tripod is an erection sequence, not a structural quantity assumption.
 TRIPOD_RAFTERS = 3
 
 # cut-list role -> (table label, structure.json section path holding the nominal/actual section)
@@ -108,7 +104,18 @@ def build_schedule_groups(structure: Dict[str, Any], cut_list: Dict[str, Any]) -
             "role": role, "label": label, "nominal": _need(section, "nominal_size", site), "qty": len(pieces),
             "cut_ft": max(cuts), "order_ft": max(orders),
             "bf": sum(width * depth / BOARD_FEET_DIVISOR * c for c in cuts),
+            "order_bf": sum(width * depth / BOARD_FEET_DIVISOR * c for c in orders),
         })
+    hub_pieces = [m for m in members if m.get("role") == "hub"]
+    for member in hub_pieces:
+        stock = _need(member,"stock",f"cut-list {member['id']}")
+        width = float(_need(stock,"blank_width_in",f"cut-list {member['id']}.stock"))
+        depth = float(_need(stock,"blank_depth_in",f"cut-list {member['id']}.stock"))
+        length = float(stock["cut_length_ft"])
+        groups.append({"role":"hub","label":member["id"] + " Crown Hub", "nominal":f"{width:g}x{depth:g} blank",
+                       "qty":1,"cut_ft":length,"order_ft":stock["order_length_ft"],
+                       "bf":width*depth/BOARD_FEET_DIVISOR*length,
+                       "order_bf":width*depth/BOARD_FEET_DIVISOR*stock["order_length_ft"]})
     return groups
 
 
@@ -130,58 +137,145 @@ def _group_qty(groups: List[Dict[str, Any]], role: str) -> int:
     return next(g["qty"] for g in groups if g["role"] == role)
 
 
+# Read identity binding separately so standalone text generation is also traceable.
+def _revision_lines(structure: dict, cut_list: dict) -> list[str]:
+    """Require a current cut-list revision and return document identity lines."""
+    meta = _need(structure,"meta","structure")
+    for key in ("revision_id","revision_hash","source_hash"):
+        value = _need(meta,key,"meta")
+        if _need(cut_list,key,"cut-list") != value:
+            raise BuilderDocsInputError(f"STALE_REVISION: cut-list {key} differs from structure.json")
+    return [f"**Revision:** {meta['revision_id']}", f"**Revision hash:** {meta['revision_hash']}",
+            f"**Source hash:** {meta['source_hash']}"]
+
+
+# Concrete volume follows actual cast member lengths, including exposed pier tops.
+def _foundation_quantities(structure: dict, cut_list: dict) -> dict:
+    """Derive count, diameter, depth and concrete volume without assuming soil capacity."""
+    footings = _need(structure,"footings","structure")
+    diameter = float(_need(footings,"diameter_in","footings"))
+    depth = float(_need(footings,"depth_in","footings"))
+    grade = _need(footings,"concrete_grade","footings")
+    pieces = [m for m in cut_list["members"] if m["role"] == "footing"]
+    posts = sum(m["role"] == "post" for m in cut_list["members"])
+    if pieces and len(pieces) != posts:
+        raise BuilderDocsInputError("MISSING_INPUT: footing count differs from post count")
+    length_sum = sum(m["stock"]["cut_length_ft"] for m in pieces) if pieces else posts*depth/12
+    volume = math.pi*(diameter/12/2)**2*length_sum*.028316846592
+    return {"count":posts,"diameter_in":diameter,"depth_in":depth,"concrete_grade":grade,
+            "concrete_m3":volume,"ids":[m["id"] for m in pieces]}
+
+
+# Roof envelopes become face area and board schedules, not triangular timber purchases.
+def _roof_procurement_lines(structure: dict, cut_list: dict) -> list[str]:
+    """List the six roof-face identities, site-cut boards and explicit planning waste."""
+    decks = [m for m in cut_list["members"] if m["role"] == "roof_deck"]
+    covers = [m for m in cut_list["members"] if m["role"] == "roof_covering"]
+    if not decks and not covers:
+        return []
+    assembly = _section(structure,("roof","assembly"))
+    covering = _need(_need(structure,"roof","structure"),"covering","roof")
+    lines = ["\n## Roof Face & Board Procurement", "Deck faces are site-assembled tongue-and-groove boards; the triangular CAD envelopes are not solid triangular timber orders.",
+             "| Face ID | Slope area (sq ft) | Board rows | Deck thickness (in) |", "|---|---:|---:|---:|"]
+    for member in decks:
+        face = member["roof_face"]
+        lines.append(f"| {member['id']} | {face['area_sqft']:.3f} | {len(face['board_rows'])} | {face['normal_thickness_in']:g} |")
+    deck_area = sum(m["roof_face"]["area_sqft"] for m in decks)
+    cover_area = sum(m["roof_face"]["area_sqft"] for m in covers)
+    dw = float(_need(assembly,"deck_waste_allowance_pct","roof.assembly"))
+    cw = float(_need(assembly,"covering_waste_allowance_pct","roof.assembly"))
+    lines.extend([f"- Decking net slope area: {deck_area:.3f} sq ft; planning allowance {dw:g}% → {deck_area*(1+dw/100):.2f} sq ft procurement basis.",
+                  f"- {covering} net area: {cover_area:.3f} sq ft; planning allowance {cw:g}% → {cover_area*(1+cw/100):.2f} sq ft procurement basis.",
+                  "- Covering face IDs: " + ", ".join(m["id"] for m in covers),
+                  "\n### Per-face cut-board rows (parallel to each eave)",
+                  "| Board ID | Offset from eave (ft) | Coverage width (in) | Long edge / blank (ft) | Short edge (ft) | Stock order length (ft) |",
+                  "|---|---:|---:|---:|---:|---:|"])
+    for member in decks:
+        for row in member["roof_face"]["board_rows"]:
+            lines.append(f"| {row['row_id']} | {row['offset_from_eave_ft']:.3f} | {row['coverage_width_in']:.3f} | {row['blank_length_ft']:.3f} | {row['upper_edge_length_ft']:.3f} | {row['order_length_ft']:g} |")
+    lines.append("Board widths must match usable installed T&G coverage. Verify field templates before trimming hip edges; short final strips may be ripped from a full board. Stock rounding and waste overlap: optimize offcuts before ordering.")
+    return lines
+
+
+# Generate the whole procurement schedule from member identities and stock blanks.
 def generate_lumber_purchase_list(structure: Dict[str, Any], cut_list: Dict[str, Any]) -> str:
-    """Generates the formatted markdown lumber purchase and hardware procurement list."""
-    region = _region(structure)
-    groups = build_schedule_groups(structure, cut_list)
-    p_qty, r_qty = _group_qty(groups, "post"), _group_qty(groups, "rafter_primary")
+    """Generate timber, hub, roof board and concrete schedules with revision binding."""
+    identity = _revision_lines(structure,cut_list)
+    groups = build_schedule_groups(structure,cut_list)
+    foundation = _foundation_quantities(structure,cut_list)
     post_nominal = next(g["nominal"] for g in groups if g["role"] == "post")
-    footings = _need(structure, "footings", "structure")
-    footing_diameter = float(_need(footings, "diameter_in", "footings"))
-    footing_depth = float(_need(footings, "depth_in", "footings"))
-    concrete_grade = _need(footings, "concrete_grade", "footings")
-    lines = [
-        "# Lumber Purchase & Hardware Procurement List",
-        f"**Jurisdiction / Region:** {region}",
-        f"**Total Board Feet (Net Fabrication):** {total_board_feet(groups):.2f} BF\n",
-        "## 1. Timber Schedule (Order Lengths Include Waste Allowance)",
-        "| Member Role | Nominal Size | Quantity | Cut Length (ft) | Recommended Stock Order Length | Subtotal (BF) |",
-        "|---|---|---|---|---|---|",
-        *[build_schedule_row(g) for g in groups],
-        "\n## 2. Hardware Schedule",
-        f"- Post Standoff Bases: Heavy-duty {post_nominal} galvanized post bases (Qty: {p_qty})",
-        f"- Structural Screws / Lags: 1/2\" x 6\" RSS Heavy Duty Screws (Qty: {p_qty * SCREWS_PER_POST})",
-        f"- Rafter Seat Fasteners: Hurricane ties / structural timber screws (Qty: {r_qty * SEAT_FASTENERS_PER_RAFTER})",
-        (
-            f"- Concrete Footings: {footing_diameter:g}\" diameter x {footing_depth:g}\" deep "
-            f"{concrete_grade} sonotubes with J-bolts (Qty: {p_qty})"
-        ),
-    ]
+    lines = ["# Lumber Purchase & Hardware Procurement List", *identity,
+             f"**Jurisdiction / Region:** {_region(structure)}",
+             f"**Total Board Feet (Net Fabrication):** {total_board_feet(groups):.2f} BF\n",
+             f"**Rounded stock purchase quantity:** {sum(g['order_bf'] for g in groups):.2f} BF before additional planning contingency.",
+             "## Timber Schedule (Long-point Blanks; Rounded Stock Order Lengths)",
+             "| Member Role | Nominal Size | Quantity | Cut Length (ft) | Recommended Stock Order Length | Subtotal (BF) |",
+             "|---|---|---|---|---|---|", *[build_schedule_row(g) for g in groups],
+             "Timber IDs: " + ", ".join(m["id"] for m in cut_list["members"] if m["role"] not in ("footing","roof_deck","roof_covering")),
+             "Blank lengths enclose actual solid vertices including beam miter long points. Net BF describes enclosing fabrication blanks; supplier minimum lengths and trims can add waste.",
+             "\n## Foundation & Connection Procurement",
+             f"- Post Standoff Bases: {post_nominal} raised anchored metal shoes (Qty: {foundation['count']}); timber remains above concrete. Connector selection/capacity and fastener schedule require engineering and manufacturer confirmation.",
+             f"- Concrete Footings: {foundation['diameter_in']:g}\" diameter x {foundation['depth_in']:g}\" below grade; {foundation['concrete_grade']} concrete (Qty: {foundation['count']}).",
+             f"- Net pier concrete, including modelled exposed tops: {foundation['concrete_m3']:.3f} m³ before delivery/spillage allowance.",
+             "- Pier IDs: " + ", ".join(foundation["ids"]),
+             "- Pier dimensions are provisional; hard ground observed by the owner does not establish verified soil bearing, uplift resistance or foundation capacity.",
+             *_roof_procurement_lines(structure,cut_list)]
     return "\n".join(lines)
 
 
+# Price only explicitly sourced planning inputs; unresolved lines remain quotation items.
 def generate_budget_estimate(structure: Dict[str, Any], cut_list: Dict[str, Any]) -> str:
-    """Generates the estimated material costs breakdown markdown document."""
-    region = _region(structure)
-    total_bf = total_board_feet(build_schedule_groups(structure, cut_list))
-    lumber_cost = total_bf * BUDGET_RATE_PER_BF
-    total_materials = lumber_cost + BUDGET_HARDWARE_CAD + BUDGET_ROOFING_CAD + BUDGET_FOUNDATION_CAD
-
-    region_display = region.replace("_", " ")
-    lines = [
-        "# Budget Estimate & Material Cost Breakdown",
-        f"**Pricing Region:** {region} (Default Rate Basis)",
-        f"**Estimated Material Subtotal:** ${total_materials:,.2f} CAD\n",
-        "## 1. Material Cost Line Items",
-        f"- **Structural Timber ({total_bf:.1f} BF @ ${BUDGET_RATE_PER_BF:.2f}/BF):** ${lumber_cost:,.2f}",
-        f"- **Hardware & Fasteners:** ${BUDGET_HARDWARE_CAD:,.2f}",
-        f"- **Roofing & Decking Materials:** ${BUDGET_ROOFING_CAD:,.2f}",
-        f"- **Foundation Concrete & Rebar:** ${BUDGET_FOUNDATION_CAD:,.2f}\n",
-        "## 2. Mandatory Disclosures & Exclusions",
-        "- **LABOR EXCLUSION:** This estimate covers materials ONLY. Professional timber frame installation labor is estimated at **$2,500.00 – $4,500.00** depending on site accessibility.",
-        "- **TAX EXCLUSION:** Prices exclude provincial/federal sales taxes (GST/PST/HST) and local delivery fees.",
-        f"- **SUPPLIER RECOMMENDATIONS:** Sourced via regional timber suppliers in {region_display}.",
-    ]
+    """Generate a quantity-based planning budget without invented allowances or totals."""
+    identity = _revision_lines(structure,cut_list)
+    groups = build_schedule_groups(structure,cut_list)
+    foundation = _foundation_quantities(structure,cut_list)
+    procurement = structure.get("materials",{}).get("procurement",{})
+    rates = procurement.get("planning_prices",{})
+    roof_assembly = structure.get("roof",{}).get("assembly",{})
+    deck_area = sum(m["roof_face"]["area_sqft"] for m in cut_list["members"] if m["role"] == "roof_deck")
+    cover_area = sum(m["roof_face"]["area_sqft"] for m in cut_list["members"] if m["role"] == "roof_covering")
+    covering = structure.get("roof",{}).get("covering")
+    timber_waste = float(_need(procurement,"waste_allowance_pct","materials.procurement")) if procurement else None
+    order_bf = sum(g["order_bf"] for g in groups)
+    timber_quantity = order_bf*(1+timber_waste/100) if timber_waste is not None else order_bf
+    rows = [("Rounded timber stock" + (f" + {timber_waste:g}% planning contingency" if timber_waste is not None else ""),timber_quantity,"BF","timber_cad_per_bf"),
+            ("Concrete",foundation["concrete_m3"],"m³","concrete_cad_per_m3")]
+    if "hardware_cad" in rates:
+        rows.append(("Connection hardware planning allowance",1,"lot","hardware_cad"))
+    if deck_area:
+        dw = float(_need(roof_assembly,"deck_waste_allowance_pct","roof.assembly"))
+        rows.append(("Roof T&G boards",deck_area*(1+dw/100),"sq ft","decking_cad_per_sqft"))
+    if cover_area:
+        cw = float(_need(roof_assembly,"covering_waste_allowance_pct","roof.assembly"))
+        key = "cedar_shingles_cad_per_sqft" if covering == "cedar_shingles" else "metal_roof_cad_per_sqft"
+        rows.append((str(covering),cover_area*(1+cw/100),"sq ft",key))
+    lines = ["# Budget Estimate & Material Cost Breakdown", *identity,
+             f"**Pricing Region:** {_region(structure)}",
+             "**Default Rate Basis:** none. Explicit planning assumptions below include supplier comparators and disclosed unsourced allowances; these are not project quotations.",
+             "| Item | Quantity | Planning rate (CAD) | Known line cost (CAD) | Basis/source |",
+             "|---|---:|---:|---:|---|"]
+    subtotal = 0.0
+    for label,quantity,unit,key in rows:
+        rate_record = rates.get(key)
+        if not rate_record:
+            lines.append(f"| {label} | {quantity:.3f} {unit} | Quote required | — | No supplier rate supplied |")
+            continue
+        rate = float(_need(rate_record,"rate",f"planning_prices.{key}"))
+        if "source_url" not in rate_record:
+            _need(rate_record,"source_url",f"planning_prices.{key}")
+        source = rate_record["source_url"]
+        basis = _need(rate_record,"basis",f"planning_prices.{key}")
+        cost = quantity*rate
+        subtotal += cost
+        reference = f"[reference]({source})" if source else "no published supplier price; quote required"
+        lines.append(f"| {label} | {quantity:.3f} {unit} | ${rate:.2f}/{unit} | ${cost:,.2f} | {basis}; {reference} |")
+    lines.extend(["| Anchors, post shoes, straps/pegs, engineered fasteners, rebar, flashing and underlayment | To be specified | Quote required | — | Selected products and connection design pending |",
+                  f"\n**Known priced lines only:** ${subtotal:,.2f} CAD. This is not a complete project total.",
+                  "## Disclosures & Exclusions",
+                  "- **LABOR EXCLUSION:** Labour, excavation, paver cutting/reinstatement, lifting equipment and professional engineering are excluded; obtain project-specific quotations.",
+                  "- **TAX EXCLUSION:** GST/PST and delivery charges are excluded.",
+                  "- Planning comparison rates are not quotations for structural-grade yellow cedar or this roof specification; confirm species, grade, availability and minimum stock lengths.",
+                  "- Site soil and all load/connection capacities remain unverified; budget quantities do not certify structural adequacy."])
     return "\n".join(lines)
 
 
@@ -194,7 +288,7 @@ def _hub_phase_lines(sides: int, rafters: int) -> List[str]:
             "### Phase 4.3 — Tripod-First Hub and Rafter Hoisting",
             f"1. Install three {spacing}rafters into the central hub on ground level.",
             f"2. Hoist this tripod assembly onto three {spacing}beam seats on the beam ring.",
-            "3. Temporarily brace the tripod to the beam ring to establish stable self-supporting apex.",
+            "3. Temporarily brace and support the tripod to the beam ring; maintain lifting/support control until the erection supervisor confirms stability.",
             f"4. Install the remaining {rafters - TRIPOD_RAFTERS} rafters one at a time into the open hub slots.",
             "5. Confirm hub is centred over the layout stake with plumb bob.",
             f"6. Secure structural fasteners and pegs only after all {rafters} rafters are seated and verified.\n",
@@ -208,8 +302,58 @@ def _hub_phase_lines(sides: int, rafters: int) -> List[str]:
     ]
 
 
+# Site placement follows the confirmed paving circle and two fence clearances.
+def _site_phase_lines(structure: dict, cut_list: dict) -> list[str]:
+    """Describe site preparation and provisional piers from the recorded site inputs."""
+    foundation = _foundation_quantities(structure,cut_list)
+    site = structure.get("intent",{}).get("site")
+    lines = ["## Phase 1 — Site Layout & Foundation",
+             "1. Establish the centre benchmark and stake the CAD post centres; confirm property boundaries and setbacks before excavation."]
+    if site:
+        off = _need(site,"planned_posts_off_paving","intent.site")
+        paved = _need(site,"planned_posts_through_main_patio","intent.site")
+        diameter = _need(site,"circle_outer_diameter_in","intent.site")
+        left = _need(site,"left_fence_to_nearest_paving_in","intent.site")
+        top = _need(site,"top_fence_to_nearest_paving_in","intent.site")
+        lines.extend([f"2. Centre the roof over the {diameter:g}-inch circular paving. The shortest fence-to-paving gaps are {left:g} inches left and {top:g} inches at the top/south-facing side; these are not roof/property-line setbacks.",
+                      f"3. Prepare {off} posts in the beds and {paved} posts through the main patio. Lift or cut pavers locally for the patio piers; retain sound pieces and reinstate compacted bedding and pavers around each independent pier."])
+    lines.extend([f"- Provisional foundation quantity: {foundation['count']} piers, {foundation['diameter_in']:g} inches diameter and {foundation['depth_in']:g} inches below grade; {foundation['concrete_m3']:.3f} m³ net concrete including modelled exposed tops.",
+                  f"- Proposed concrete: {foundation['concrete_grade']}. Do not pour to provisional dimensions until engineered footing/anchor release confirms frost depth, bearing, uplift and exposure requirements.",
+                  "- Use raised anchored post shoes; yellow cedar must remain above the concrete and paving. Anchor embedment, reinforcement and concrete curing follow the approved connection/foundation specification."])
+    return lines
+
+
+# Read backing settings from the cut list rather than recalculating roof angles in prose.
+def _backing_lines(cut_list: dict) -> list[str]:
+    """Emit every primary hip rafter backing angle and actual centre-to-arris drop."""
+    rows = [m for m in cut_list["members"] if "backing" in m]
+    if not rows:
+        return []
+    return ["### Primary Hip Rafter Backing",
+            "Back both upper arrises to the adjacent deck planes; retain the centre ridge. Confirm with scrap and full-size roof-face templates before final cutting.",
+            "| Rafter ID | Backing angle (deg) | Centre-to-arris drop (in) |", "|---|---:|---:|"] + [
+            f"| {m['id']} | {m['backing']['angle_deg']:.2f} | {m['backing']['drop_in']:.3f} |" for m in rows]
+
+
+# Roof instructions depend on the selected covering, not a generic shingles sentence.
+def _roof_phase_lines(structure: dict, cut_list: dict) -> list[str]:
+    """Specify site-assembled decking followed by the selected covering installation."""
+    covering = structure.get("roof",{}).get("covering")
+    lines = ["## Phase 4 — Roof Decking & Finishing",
+             "1. Install the site-cut tongue-and-groove board rows parallel to each eave, supported by the backed hip rafters. Deck1–DeckN are face envelopes, not solid triangular boards; use the per-face cut-board schedule and field templates."]
+    if covering == "cedar_shingles":
+        lines.append("2. Install compatible underlayment, drainage/ventilation layer, graded cedar shingles and hip caps according to the selected exposure and Cedar Shake & Shingle Bureau installation guidance. Confirm the deck ventilation arrangement with the roofer.")
+    elif covering and "metal" in covering:
+        lines.append("2. Install the selected metal roof system with compatible underlayment, custom hip/ridge flashings, clips/fasteners, ventilation and thermal-movement clearances per its manufacturer. Obtain a six-face panel shop layout; the CAD covering faces represent an envelope rather than individual metal sheets.")
+    else:
+        lines.append("2. Install the specified underlayment and selected roof covering according to the approved manufacturer's system.")
+    lines.append("3. Keep temporary bracing until the engineered permanent connection/bracing system is complete and the erection supervisor confirms release.")
+    return lines
+
+
 def generate_assembly_guide(structure: Dict[str, Any], cut_list: Dict[str, Any]) -> str:
     """Generates the site erection and assembly sequence guide markdown."""
+    identity = _revision_lines(structure,cut_list)
     sides = int(_need(_need(structure, "structure", "structure"), "sides", "structure"))
     shape = _need(_need(structure, "layout", "structure"), "shape", "layout")
     geom = _need(structure, "geometry", "structure")
@@ -222,17 +366,18 @@ def generate_assembly_guide(structure: Dict[str, Any], cut_list: Dict[str, Any])
 
     lines = [
         "# Structural Assembly & Site Erection Guide",
+        *identity,
+        "**Release status:** Concept pending engineered connection/footing release; geometry and procurement quantities do not certify snow/wind/soil capacity.",
         f"**Structure Type:** {shape.title()} Timber Frame",
-        f"**Saw Setting Verification:** Rafter Plumb Cut Miter: {miter:.2f}°, Bevel: {bevel:.2f}° | Beam Ring Miter: {bm:.2f}°\n",
+        f"**Saw Setting Verification:** Rafter compound/apex cut Miter: {miter:.2f}°, Bevel: {bevel:.2f}° | Beam Ring Miter: {bm:.2f}°\n",
+        f"**Exact sealed angle records:** miter {cc['miter_deg']}°, bevel {cc['bevel_deg']}°, beam miter {geom['beam_ring']['beam_miter_deg']}°. Rounded display values above are for reading; use full-size templates and the cut-list planes for setup.",
         "> **TEST-CUT MANDATORY WARNING:** Always make test cuts on scrap lumber pieces before cutting expensive final timber members to confirm bevel and miter blade setups.\n",
-        "## Phase 1 — Site Layout & Foundation",
-        "1. Establish central benchmark and layout points using string lines and transit.",
-        "2. Excavate caisson footings below local frost line.",
-        "3. Pour concrete footings and wet-set J-bolts/post anchors.\n",
+        *_site_phase_lines(structure,cut_list),
         "## Phase 2 — Post & Beam Ring Erection",
         "1. Mount standoff post bases to anchor bolts.",
         "2. Erect posts, plumb with level, and install temporary diagonal bracing.",
         f"3. Fly beam ring members (mitered at {bm:.2f}°) and fasten beam-to-post joints.\n",
+        *_backing_lines(cut_list),
         "## Phase 3 — Hub & Rafter Assembly",
     ]
     if hub_type != "none":
@@ -240,12 +385,7 @@ def generate_assembly_guide(structure: Dict[str, Any], cut_list: Dict[str, Any])
     else:
         lines.append("1. Install ridge beam and primary rafters according to roof framing plan.\n")
 
-    lines.extend([
-        "## Phase 4 — Roof Decking & Finishing",
-        "1. Install roof tongue-and-groove decking or purlins.",
-        "2. Apply underlayment and roofing shingles.",
-        "3. Remove temporary bracing once structural knee braces are fully secured.",
-    ])
+    lines.extend(_roof_phase_lines(structure,cut_list))
     return "\n".join(lines)
 
 
@@ -270,6 +410,7 @@ def generate_builder_docs(
     cut_list = json.loads(cut_list_path.read_text(encoding="utf-8"))
 
     try:
+        _revision_lines(structure,cut_list)
         documents = {
             "lumber-purchase-list.md": generate_lumber_purchase_list(structure, cut_list),
             "budget-estimate.md": generate_budget_estimate(structure, cut_list),

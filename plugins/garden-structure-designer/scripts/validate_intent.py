@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from typing import Any
@@ -90,7 +91,7 @@ def _check(
 _UNCONDITIONAL_CHECKS: list[tuple[str, type | tuple, Any, str]] = [
     ("layout.post_count",                     int,          lambda v: v >= 3,           "integer ≥ 3"),
     ("layout.inscribed_radius_ft",             (int, float), lambda v: v > 0,            "positive number (feet)"),
-    ("roof.pitch",                             str,          lambda v: bool(re.match(r"^\d+:12$", v)),  "format N:12, e.g. '4:12'"),
+    ("roof.pitch",                             str,          lambda v: bool(re.fullmatch(r"(?:\d+(?:\.\d+)?):12", v)) and math.isfinite(float(v.split(":")[0])),  "finite nonnegative decimal N:12, e.g. '4:12' or '6.375:12'"),
     ("roof.primary_rafters.count",             int,          lambda v: v > 0,            "integer > 0"),
     ("roof.primary_rafters.overhang_ft",       (int, float), lambda v: v >= 0,           "non-negative number (feet)"),
     ("roof.primary_rafters.actual_width_in",   (int, float), lambda v: 0 < v <= 24,      "inches, range (0, 24]"),

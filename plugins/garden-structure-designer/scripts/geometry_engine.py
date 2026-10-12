@@ -19,6 +19,10 @@ Key Input Dependencies:
 
 Key Functions:
     compute_from_structure(path) -> dict          main() -> None
+    roof_build_up_ft(assembly, rise, apothem) -> float
+    append_roof_panels(structure, joints, envelope) -> None
+    bind_finished_roof_targets(structure) -> dict | None
+    rotate_geometry_tree(data, rotation_deg) -> None; choose_site_rotation(structure) -> float
     compute_joints(structure, cuts, rl, rise, height, hub_r, svg_coords) -> dict
     compile_resolved_model(structure, joints) -> dict
     beam_ring_miter(sides) / rafter_length(...) / total_height(...) / svg_layout(...)
@@ -49,7 +53,7 @@ from types import SimpleNamespace
 from typing import Any
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from constants import FOOTING_STUB_ABOVE_GRADE_FT
+from constants import LEGACY_LAYOUT_ROTATION_DEG, FOOTING_STUB_ABOVE_GRADE_FT
 
 V3 = tuple[float, float, float]
 
@@ -141,7 +145,7 @@ def _add_prism(resolved: dict, p0: V3, p1: V3, hw: float, hd: float, up_hint: V3
     })
 
 
-def _add_notched_rafter(resolved: dict, p_tail: V3, p_apex: V3, p_seat: V3, hw: float, hd: float, seat_depth_notch: float, up_hint: V3, role: str, bid: str, z_seat: float, derived_length: float, derived_angle: float, cs: dict):
+def _add_notched_rafter(resolved: dict, p_tail: V3, p_apex: V3, p_seat: V3, hw: float, hd: float, seat_depth_notch: float, up_hint: V3, role: str, bid: str, z_seat: float, derived_length: float, derived_angle: float, cs: dict, backing_drop: float = 0.0):
     """Appends a rafter with a seat notch (two 6-point profiles, 8 faces) to resolved."""
     u = vnorm(vsub(p_apex, p_tail)); w = vnorm(vcross(up_hint, u)); d_perp = vnorm(vcross(w, u)); full_depth = hd * 2.0; cos_pitch = v2_radius(u)
     notch_d = full_depth - seat_depth_notch
@@ -162,9 +166,23 @@ def _add_notched_rafter(resolved: dict, p_tail: V3, p_apex: V3, p_seat: V3, hw: 
         v3 = (p_seat[0] + lat_v[0], p_seat[1] + lat_v[1], v4[2] - notch_d / cos_pitch)
         v5 = (v0[0], v0[1], z_seat)
         return [v0, v1, v2, v3, v4, v5]
-    pts_l = get_side_pts(-hw); pts_r = get_side_pts(hw); all_pts = pts_l + pts_r
+    pts_l = get_side_pts(-hw); pts_r = get_side_pts(hw)
+    for profile in (pts_l, pts_r):
+        for i in (0, 1):
+            profile[i] = (profile[i][0], profile[i][1], profile[i][2] - backing_drop)
+    all_pts = pts_l + pts_r
     faces = [{"verts": [0, 6, 7, 1], "normal": list(vmul(d_perp, -1)), "color_key": "top"}, {"verts": [1, 7, 8, 2], "normal": list(u), "color_key": "end"}, {"verts": [2, 8, 9, 3], "normal": list(d_perp), "color_key": "bottom"}, {"verts": [3, 9, 10, 4], "normal": list(vmul(u, -1)), "color_key": "other"}, {"verts": [4, 10, 11, 5], "normal": [0, 0, -1], "color_key": "bottom"}, {"verts": [5, 11, 6, 0], "normal": list(vmul(u, -1)), "color_key": "start"}, {"verts": [0, 1, 2, 3, 4, 5], "normal": list(vmul(w, -1)), "color_key": "left"}, {"verts": [11, 10, 9, 8, 7, 6], "normal": list(w), "color_key": "right"}]
+    if backing_drop > 0:
+        all_pts.extend([p_tail, p_apex])
+        faces[0:2] = [
+            {"verts": [0, 12, 13, 1], "normal": list(vnorm(vcross(vsub(p_tail, pts_l[0]), vsub(p_apex, pts_l[0])))), "color_key": "top"},
+            {"verts": [12, 6, 7, 13], "normal": list(vnorm(vcross(vsub(pts_r[0], p_tail), vsub(pts_r[1], p_tail)))), "color_key": "top"},
+            {"verts": [1, 13, 7, 8, 2], "normal": list(u), "color_key": "end"},
+        ]
+        faces[6]["verts"] = [5, 11, 6, 12, 0]
     resolved["members"].append({
+        "backing_angle_deg": math.degrees(math.atan2(backing_drop, hw)),
+        "backing_drop_ft": backing_drop,
         "id": bid,
         "role": role,
         "p0": list(p_tail),
@@ -189,7 +207,7 @@ def _resolved_context(structure: dict, joints: dict) -> SimpleNamespace:
         PHW=structure["members"]["posts"]["actual_width_in"] / 24.0, PHD=structure["members"]["posts"]["actual_depth_in"] / 24.0,
         BHW=structure["members"]["beams"]["actual_width_in"] / 24.0, BHD=structure["members"]["beams"]["actual_depth_in"] / 24.0,
         RHW=structure["roof"]["primary_rafters"]["actual_width_in"] / 24.0, RHD=structure["roof"]["primary_rafters"]["actual_depth_in"] / 24.0,
-        KHW=(structure.get("bracing", {}).get("brace", {}).get("actual_width_in") or 3.5) / 24.0, KHD=(structure.get("bracing", {}).get("brace", {}).get("actual_depth_in") or 3.5) / 24.0,
+        KHW=(structure["bracing"]["brace"]["actual_width_in"] if structure.get("bracing", {}).get("enabled") else 0) / 24.0, KHD=(structure["bracing"]["brace"]["actual_depth_in"] if structure.get("bracing", {}).get("enabled") else 0) / 24.0,
         UP=(0.0, 0.0, 1.0),
         planes_map={p["id"]: p for p in structure["cad_constraints"]["reference_planes"]},
         zp=zp, pxy=joints["layout"]["post_xy"], Z_BEAM_TOP=zp["Z_BEAM_TOP"],
@@ -207,11 +225,11 @@ def _add_posts_and_footings(ctx: SimpleNamespace) -> None:
     # Posts
     for i, p in enumerate(pxy):
         post_id = f"P{i+1}"
-        p0 = (p[0], p[1], zp["Z_GRADE"])
+        p0 = (p[0], p[1], zp.get("Z_POST_BASE", zp["Z_GRADE"]))
         p1 = (p[0], p[1], zp["Z_POST_TOP"])
         cs = {"base_on_footing": True, "top_on_beam": True}
         add_prism(p0, p1, PHW, PHD, UP, "post", post_id, post_h, 90.0, cs)
-        add_prism((p[0], p[1], zp["Z_GRADE"] - footing_depth_ft), (p[0], p[1], zp["Z_GRADE"] + FOOTING_STUB_ABOVE_GRADE_FT), footing_hw, footing_hw, UP, "footing", f"FT{i+1}", footing_depth_ft + FOOTING_STUB_ABOVE_GRADE_FT, 90.0, {})
+        add_prism((p[0], p[1], zp["Z_GRADE"] - footing_depth_ft), (p[0], p[1], zp.get("Z_FOOTING_TOP", zp["Z_GRADE"] + FOOTING_STUB_ABOVE_GRADE_FT)), footing_hw, footing_hw, UP, "footing", f"FT{i+1}", footing_depth_ft + zp.get("Z_FOOTING_TOP", FOOTING_STUB_ABOVE_GRADE_FT), 90.0, {})
 
 
 def _add_mitered_beam(
@@ -350,7 +368,7 @@ def _add_braces(ctx: SimpleNamespace) -> None:
         p1 = tuple(bj["end"])
         length = vdist(p0, p1)
         angle = math.degrees(math.atan2(abs(p1[2] - p0[2]), math.sqrt((p1[0]-p0[0])**2 + (p1[1]-p0[1])**2)))
-        
+
         cs = {}
         for mc in structure["cad_constraints"]["member_constraints"]:
             if mc["member_id"] == brace_id:
@@ -377,7 +395,7 @@ def _add_primary_rafters(ctx: SimpleNamespace) -> None:
         p_seat = tuple(rj["seat_point"])
         length = vdist(p_tail, p_apex)
         angle = math.degrees(math.atan2(abs(p_apex[2] - p_tail[2]), math.sqrt((p_apex[0]-p_tail[0])**2 + (p_apex[1]-p_tail[1])**2)))
-        
+
         cs = {}
         for mc in structure["cad_constraints"]["member_constraints"]:
             if mc["member_id"] == rafter_id:
@@ -395,7 +413,11 @@ def _add_primary_rafters(ctx: SimpleNamespace) -> None:
                 cs["hub_on_roof_plane"] = d_apex < 0.0025
                 cs["seat_on_roof_plane"] = d_seat < 0.0025
                 break
-        add_notched_rafter(p_tail, p_apex, p_seat, RHW, RHD, rj["seat_depth_ft"], UP, "rafter", rafter_id, Z_BEAM_TOP, length, angle, cs)
+        backing_drop = 0.0
+        if "requested_peak_height_ft" in structure.get("intent", {}):
+            slope = (joints["z_planes"]["Z_APEX"] - Z_BEAM_TOP) / structure["layout"]["inscribed_radius_ft"]
+            backing_drop = slope * RHW * math.tan(math.pi / structure["layout"]["post_count"])
+        add_notched_rafter(p_tail, p_apex, p_seat, RHW, RHD, rj["seat_depth_ft"], UP, "rafter", rafter_id, Z_BEAM_TOP, length, angle, cs, backing_drop)
 
 
 def _add_jack_rafters(ctx: SimpleNamespace) -> None:
@@ -411,7 +433,7 @@ def _add_jack_rafters(ctx: SimpleNamespace) -> None:
             p_seat = tuple(ep["seat_point"])
             length = vdist(p_tail, p_end)
             angle = math.degrees(math.atan2(abs(ep["end"][2] - ep["start"][2]), math.sqrt((ep["end"][0]-ep["start"][0])**2 + (ep["end"][1]-ep["start"][1])**2)))
-            
+
             cs = {}
             for mc in structure["cad_constraints"]["member_constraints"]:
                 if mc["member_id"] == jack_id:
@@ -440,18 +462,18 @@ def _add_hub(ctx: SimpleNamespace) -> None:
         hr = hj["radius_ft"]
         hh = hj["height_ft"]
         az = zp["Z_APEX"]
-        if abs(zp.get("Z_APEX", 0.0) - zp.get("Z_BEAM_TOP", 0.0)) < 0.05 or "0:12" in structure.get("roof", {}).get("pitch", ""):
+        if abs(zp["Z_APEX"] - zp["Z_BEAM_TOP"]) < 0.05 or "0:12" in structure.get("roof", {}).get("pitch", ""):
             hz_b = zp["Z_BEAM_TOP"]
             hz_t = zp["Z_BEAM_TOP"] + min(hh, structure["roof"]["primary_rafters"]["actual_depth_in"] / 12.0)
         else:
-            hz_t = az + hh/2.0
-            hz_b = az - hh/2.0
+            hz_t = hj.get("top_z_ft", az + hh/2.0)
+            hz_b = hj.get("bottom_z_ft", az - hh/2.0)
         r_c = hr / math.cos(math.pi/qty)
         t_ring = [(r_c*math.cos(2*math.pi*(i-0.5)/qty), r_c*math.sin(2*math.pi*(i-0.5)/qty), hz_t) for i in range(qty)]
         b_ring = [(r_c*math.cos(2*math.pi*(i-0.5)/qty), r_c*math.sin(2*math.pi*(i-0.5)/qty), hz_b) for i in range(qty)]
         h_faces = [{"verts": list(range(qty)), "normal": [0,0,1], "color_key": "top"}, {"verts": list(reversed(range(qty, 2*qty))), "normal": [0,0,-1], "color_key": "bottom"}]
         for i in range(qty): j = (i+1)%qty; fn = (math.cos(2*math.pi*i/qty), math.sin(2*math.pi*i/qty), 0.0); h_faces.append({"verts": [qty+i, qty+j, j, i], "normal": list(fn), "color_key": "left"})
-        
+
         hub_len = hz_t - hz_b
         cs = {"height_lte_beam_depth_x1.2": hub_len <= beam_d_ft * 1.2 + 0.001}
         resolved["members"].append({
@@ -510,25 +532,25 @@ def solve_rafter_endpoints_geometric(i: int, qty: int, Z_APEX: float, Z_BEAM_TOP
     theta_i = 2.0 * math.pi * i / qty
     theta_next = 2.0 * math.pi * (i + 1) / qty
     theta_prev = 2.0 * math.pi * (i - 1) / qty
-    
+
     p_apex = (0.0, 0.0, Z_APEX + v_shift)
     p_a = (r_ft * math.cos(theta_i), r_ft * math.sin(theta_i), Z_BEAM_TOP + v_shift)
     p_b = (r_ft * math.cos(theta_next), r_ft * math.sin(theta_next), Z_BEAM_TOP + v_shift)
     p_prev = (r_ft * math.cos(theta_prev), r_ft * math.sin(theta_prev), Z_BEAM_TOP + v_shift)
-    
+
     n1 = vnorm(vcross(vsub(p_b, p_a), vsub(p_apex, p_a)))
     n2 = vnorm(vcross(vsub(p_a, p_prev), vsub(p_apex, p_prev)))
-    
+
     dir_rafter = vcross(n1, n2)
     if dir_rafter[2] > 0:
         dir_rafter = vmul(dir_rafter, -1.0)
     if vlen(dir_rafter) < 1e-6:
         dir_rafter = (math.cos(theta_i), math.sin(theta_i), 0.0)
     u_dir = vnorm(dir_rafter)
-    
+
     p_hub_plane = (hub_r * math.cos(theta_i), hub_r * math.sin(theta_i), Z_APEX)
     n_hub_plane = (math.cos(theta_i), math.sin(theta_i), 0.0)
-    
+
     if abs(u_dir[2]) < 1e-6:
         p_hub = (hub_r * math.cos(theta_i), hub_r * math.sin(theta_i), Z_APEX + v_shift)
         p_seat_top = (r_ft * math.cos(theta_i), r_ft * math.sin(theta_i), Z_BEAM_TOP + v_shift)
@@ -537,7 +559,7 @@ def solve_rafter_endpoints_geometric(i: int, qty: int, Z_APEX: float, Z_BEAM_TOP
         n_beam_top_plane = (0.0, 0.0, 1.0)
         p_hub, _ = intersect_line_plane(p_apex, u_dir, p_hub_plane, n_hub_plane)
         p_seat_top, _ = intersect_line_plane(p_apex, u_dir, p_beam_top_plane, n_beam_top_plane)
-    
+
     u_xy_len = v2_radius(u_dir)
     p_tail = vadd(p_seat_top, vmul(u_dir, oh_ft / u_xy_len))
     return p_tail, p_hub, p_seat_top
@@ -550,7 +572,7 @@ def _ensure_constraints(structure: dict) -> None:
         was_sealed = geom_sec["_sealed"] if "_sealed" in geom_sec else False
         if was_sealed:
             structure["geometry"]["_sealed"] = False
-        translate_to_constraints(structure)
+        translate_to_constraints(structure, apply_rotation=False)
         if was_sealed:
             structure["geometry"]["_sealed"] = True
 
@@ -560,8 +582,10 @@ def _joints_context(structure: dict, rise: dict, hub_r: float) -> SimpleNamespac
     qty = structure["layout"]["post_count"]; r_ft = structure["layout"]["inscribed_radius_ft"]
     post_h = structure["members"]["posts"]["cut_length_ft"]; beam_d_in = structure["members"]["beams"]["actual_depth_in"]; beam_d_ft = beam_d_in / 12.0; roof_r = rise["rise_ft"]
     rafter_d_in = structure["roof"]["primary_rafters"]["actual_depth_in"]; rafter_w_in = structure["roof"]["primary_rafters"]["actual_width_in"]; rafter_d_ft = rafter_d_in / 12.0
-    Z_GRADE = 0.0; Z_POST_TOP = post_h - beam_d_ft; Z_BEAM_TOP = post_h; Z_APEX = post_h + roof_r; Z_BEAM_CENTER = Z_POST_TOP + beam_d_ft / 2.0
+    Z_GRADE = 0.0; target = structure.get("intent", {}).get("requested_roof_base_height_ft"); post_base = (structure["footings"]["top_above_paving_in"] + structure["footings"]["post_standoff_in"])/12 if target is not None else 0.0; Z_POST_TOP = post_h + post_base if target is not None else post_h - beam_d_ft; Z_BEAM_TOP = target if target is not None else post_h; Z_APEX = Z_BEAM_TOP + roof_r; Z_BEAM_CENTER = Z_POST_TOP + beam_d_ft / 2.0
     joints = {"units": "feet", "coordinate_system": "right_handed_z_up", "tolerance_ft": 0.0052, "z_planes": {"Z_GRADE": Z_GRADE, "Z_POST_TOP": round(Z_POST_TOP, 3), "Z_BEAM_TOP": round(Z_BEAM_TOP, 3), "Z_BEAM_CENTER": round(Z_BEAM_CENTER, 3), "Z_APEX": round(Z_APEX, 3), "Z_BEAM_SOFFIT": round(Z_POST_TOP, 3)}}
+    if "requested_peak_height_ft" in structure.get("intent", {}):
+        joints["z_planes"].update({"Z_POST_BASE": post_base, "Z_FOOTING_TOP": structure["footings"]["top_above_paving_in"]/12, "Z_POST_TOP": Z_POST_TOP, "Z_BEAM_TOP": Z_BEAM_TOP, "Z_BEAM_CENTER": Z_BEAM_CENTER, "Z_APEX": Z_APEX, "Z_BEAM_SOFFIT": Z_POST_TOP})
     return SimpleNamespace(
         structure=structure, hub_r=hub_r, rise=rise, qty=qty, r_ft=r_ft, post_h=post_h, beam_d_in=beam_d_in, beam_d_ft=beam_d_ft,
         roof_r=roof_r, rafter_d_in=rafter_d_in, rafter_w_in=rafter_w_in, rafter_d_ft=rafter_d_ft, Z_GRADE=Z_GRADE,
@@ -625,6 +649,7 @@ def _joints_hub(c: SimpleNamespace) -> None:
             "type": hub_type,
             "radius_ft": round(hub_r, 4),
             "height_ft": round(beam_d_ft * 1.2, 3),
+            **({"top_z_ft": c.Z_APEX + c.v_shift_common - (c.roof_r / c.r_ft) * hub_r / math.cos(math.pi/qty)**2, "bottom_z_ft": c.Z_APEX + c.v_shift_common - (c.roof_r / c.r_ft) * hub_r / math.cos(math.pi/qty)**2 - beam_d_ft*1.2} if "requested_peak_height_ft" in structure.get("intent", {}) else {}),
             "face_planes": {
                 "planes": [{"id": f"H{i+1}", "point": (hub_r*math.cos(2*math.pi*i/qty), hub_r*math.sin(2*math.pi*i/qty), Z_APEX), "normal": (math.cos(2*math.pi*i/qty), math.sin(2*math.pi*i/qty), 0.0)} for i in range(qty)]
             }
@@ -658,9 +683,9 @@ def _joints_primary_rafters(c: SimpleNamespace) -> None:
             p_seat = [rx, -hy, Z_BEAM_TOP + v_shift_common]
             rafters.append({
                 "id": f"R{i+1}",
-                "start": [round(x, 4) for x in p_tail],
-                "end": [round(x, 4) for x in p_end],
-                "seat_point": [round(x, 4) for x in p_seat],
+                "start": [round(x, 10 if "requested_peak_height_ft" in structure.get("intent", {}) else 4) for x in p_tail],
+                "end": [round(x, 10 if "requested_peak_height_ft" in structure.get("intent", {}) else 4) for x in p_end],
+                "seat_point": [round(x, 10 if "requested_peak_height_ft" in structure.get("intent", {}) else 4) for x in p_seat],
                 "seat_depth_ft": round(remaining_meat, 4)
             })
     else:
@@ -668,8 +693,8 @@ def _joints_primary_rafters(c: SimpleNamespace) -> None:
             p_tail, p_hub, p_seat_top = solve_rafter_endpoints_geometric(
                 i, qty, Z_APEX, Z_BEAM_TOP, v_shift_common, r_ft, hub_r * math.cos(math.pi / qty), oh_ft
             )
-            rafters.append({"id": f"R{i+1}", "start": [round(x, 4) for x in p_tail], "end": [round(x, 4) for x in p_hub], "seat_point": [round(x, 4) for x in p_seat_top], "seat_depth_ft": round(remaining_meat, 4)})
-            
+            rafters.append({"id": f"R{i+1}", "start": [round(x, 10 if "requested_peak_height_ft" in structure.get("intent", {}) else 4) for x in p_tail], "end": [round(x, 10 if "requested_peak_height_ft" in structure.get("intent", {}) else 4) for x in p_hub], "seat_point": [round(x, 10 if "requested_peak_height_ft" in structure.get("intent", {}) else 4) for x in p_seat_top], "seat_depth_ft": round(remaining_meat, 4)})
+
     joints["primary_rafters"] = rafters
     joints["rafters"] = {
         "hub_termination_points": {
@@ -763,11 +788,196 @@ def svg_layout(th: float, span: float, sides: int) -> dict[str, Any]:
     sc = 42.0; ch = math.ceil(th*sc); h = max(1200, ch+200); g = h-120; d = span*2 if sides > 4 else span; cw = math.ceil(d*sc)+200; w = max(1600, cw+200)
     return {"viewBox": f"0 0 {w} {h}", "width_px": w, "height_px": h, "grade_y": g, "scale_px_per_ft": sc}
 
+# Apply one rigid yaw to every solved geometric component and reference vector.
+def rotate_geometry_tree(data: dict, rotation_deg: float) -> None:
+    """Rotate all named coordinate/vector fields once, retaining shared identities."""
+    angle = math.radians(rotation_deg)
+    c, sn = math.cos(angle), math.sin(angle)
+    single = {"p0", "p1", "start", "end", "seat_point", "point", "normal", "axis_u", "axis_w", "axis_d"}
+    multiple = {"vertices", "points", "post_xy", "finished_outer_ring", "deck_bottom_outer_ring"}
+    visited = set()
+
+    def coordinate(value: list[float] | tuple[float, ...]) -> list[float]:
+        """Yaw a two-/three-dimensional coordinate about the assembly origin."""
+        return [c*value[0]-sn*value[1], sn*value[0]+c*value[1], *value[2:]]
+
+    def visit(node: Any) -> None:
+        """Visit shared dictionaries only once; replace coordinates atomically."""
+        if not isinstance(node, (dict, list)) or id(node) in visited:
+            return
+        visited.add(id(node))
+        if isinstance(node, list):
+            for value in node:
+                visit(value)
+            return
+        for key, value in list(node.items()):
+            if key in single and isinstance(value, (list, tuple)) and len(value) in (2,3) and all(isinstance(v, (int,float)) for v in value):
+                node[key] = coordinate(value)
+            elif key in multiple and isinstance(value, (list, tuple)):
+                node[key] = [coordinate(v) for v in value]
+            else:
+                visit(value)
+    visit(data)
+
+
+# Select a regular-polygon rotation using declared diagram boundaries/counts.
+def choose_site_rotation(structure: dict) -> float:
+    """Find a whole-assembly orientation with the required patio/bed post split.
+
+    Diagram +X runs right from the left fence and +Y down from the top fence.
+    These boundaries are reference lines pending field survey, not certified
+    property/paving coordinates. No number of posts or sector angle is fixed.
+    """
+    layout, site = structure["layout"], structure.get("intent", {}).get("site", {})
+    if "planned_posts_through_main_patio" not in site:
+        return float(layout.get("rotation_deg", LEGACY_LAYOUT_ROTATION_DEG))
+    qty, radius = layout["post_count"], layout["inscribed_radius_ft"]*12
+    cx = site["left_fence_to_nearest_paving_in"] + site["circle_outer_diameter_in"]/2
+    cy = site["top_fence_to_nearest_paving_in"] + site["circle_outer_diameter_in"]/2
+    ex, ey = site["original_sketch_left_fence_to_main_patio_edge_in"], site["original_sketch_top_fence_to_main_patio_edge_in"]
+    wanted = site["planned_posts_through_main_patio"]
+    if wanted + site["planned_posts_off_paving"] != qty:
+        raise ValueError("Site post split does not match declared post count")
+    period = 2*math.pi/qty
+    candidates = [0.0, period/2]
+    limits = [0.0, period]
+    for i in range(qty):
+        for offset, is_x in ((ex-cx, True), (ey-cy, False)):
+            ratio = offset/radius
+            if abs(ratio) <= 1:
+                a = math.acos(ratio) if is_x else math.asin(ratio)
+                crossings = (a, -a) if is_x else (a, math.pi-a)
+                limits.extend((crossing-i*period)%period for crossing in crossings)
+    limits = sorted(set(limits))
+    candidates.extend((a+b)/2 for a,b in zip(limits, limits[1:]))
+    if "rotation_deg" in layout:
+        candidates = [math.radians(layout["rotation_deg"])]
+    for angle in candidates:
+        count = sum(cx+radius*math.cos(i*period+angle) >= ex and cy+radius*math.sin(i*period+angle) >= ey for i in range(qty))
+        if count == wanted:
+            layout["rotation_deg"] = math.degrees(angle)
+            return layout["rotation_deg"]
+    raise ValueError("No requested regular-polygon orientation matches the diagram post split")
+
+
+# Convert explicit layer thicknesses to vertical offsets at the solved face slope.
+def roof_build_up_ft(assembly: dict, rise: float, apothem: float) -> float:
+    """Return vertical build-up; reject missing/nonfinite layer dimensions."""
+    if assembly.get("build_up_direction") == "roof_normal":
+        keys = ("deck_thickness_in", "covering_thickness_in", "ventilation_layer_thickness_in", "underlayment_thickness_in")
+        values = [assembly.get(k) for k in keys]
+        if any(not isinstance(v, (float, int)) or not math.isfinite(v) or v < 0 for v in values) or not all(values[i] > 0 for i in (0, 1)):
+            raise ValueError("Roof normal build-up requires explicit positive deck/covering and nonnegative vent/underlay thickness")
+        return sum(values) / 12 * math.sqrt(1 + (rise / apothem)**2)
+    value = assembly.get("vertical_build_up_in")
+    if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        raise ValueError("Finished roof build-up must be explicitly specified and positive")
+    return value / 12
+
+
+# Ancillary roof components share the frame revision and member identity.
+def append_roof_panels(structure: dict, joints: dict, envelope: dict) -> None:
+    """Append six-facet closed deck/covering prisms with exact normal thickness.
+
+    The covering envelope includes the explicitly declared vent and underlay
+    layers. Panels are assembly envelopes; board/shingle procurement needs the
+    fabrication panel schedule and selected installation details.
+    """
+    assembly = structure["roof"]["assembly"]
+    if assembly.get("build_up_direction") != "roof_normal":
+        return
+    ring = envelope["deck_bottom_outer_ring"]
+    apex = [0.0, 0.0, envelope["deck_bottom_peak_z_ft"]]
+    panels = []
+    for i, a in enumerate(ring):
+        b = ring[(i+1)%len(ring)]
+        normal = vnorm(vcross(vsub(b, a), vsub(apex, a)))
+        deck_height = assembly["deck_thickness_in"] / 12 / normal[2]
+        layer_heights = [("Deck", "roof_deck", 0.0, deck_height), ("Roof", "roof_covering", deck_height, envelope["vertical_build_up_ft"]-deck_height)]
+        for prefix, role, base_offset, height in layer_heights:
+            vertices = [[v[0], v[1], v[2]+base_offset] for v in (a,b,apex)]
+            vertices.extend([[v[0],v[1],v[2]+height] for v in vertices[:3]])
+            faces = [{"verts": [2,1,0], "normal": list(vmul(normal,-1)), "color_key": "bottom"}, {"verts": [3,4,5], "normal": list(normal), "color_key": "top"}]
+            for j in range(3):
+                k = (j+1)%3
+                face_normal = vnorm(vcross(vsub(vertices[k], vertices[j]), (0.0,0.0,height)))
+                faces.append({"verts": [j,k,k+3,j+3], "normal": list(face_normal), "color_key": "side"})
+            panel = {"id": f"{prefix}{i+1}", "role": role, "vertices": vertices, "faces": faces, "p0": vertices[0], "p1": vertices[2], "axis_u": list(vnorm(vsub(vertices[2],vertices[0]))), "axis_w": list(vnorm(vsub(vertices[1],vertices[0]))), "axis_d": list(normal), "derived_length_ft": vdist(vertices[0],vertices[2]), "derived_angle_deg": math.degrees(math.acos(normal[2])), "normal_thickness_ft": height*normal[2], "constraints_satisfied": {"finished_envelope_bound": True}, "assembly_envelope_only": True}
+            panels.append(panel)
+    joints["roof_panels"] = panels
+    joints["resolved_model"]["members"].extend(panels)
+
+
+# Solve finished-roof targets before compiling any planes or member solids.
+def bind_finished_roof_targets(structure: dict) -> dict | None:
+    """Bind explicit roof dimensions without assigning silent roofing thickness.
+
+    Layer thicknesses are normal to each roof face. Their vertical offsets
+    depend on the solved slope; outer panel edges remain on the exact finished
+    polygon boundary. Legacy explicit vertical build-up remains supported.
+    """
+    intent = structure.get("intent", {})
+    keys = ("requested_roof_diameter_in", "requested_roof_base_height_ft", "requested_peak_height_ft")
+    if not any(key in intent for key in keys):
+        return None
+    if not all(key in intent for key in keys):
+        raise ValueError("Finished roof targets require diameter, bearing and peak")
+    assembly = structure["roof"].get("assembly", {})
+    build_up = roof_build_up_ft(assembly, 0, 1) * 12
+    radius = float(intent[keys[0]]) / 24.0
+    bearing = float(intent[keys[1]])
+    peak = float(intent[keys[2]])
+    count = structure["layout"]["post_count"]
+    post_radius = float(structure["layout"]["inscribed_radius_ft"])
+    hub_radius = float(structure["hub"]["radius_min_ft"])
+    if not all(math.isfinite(v) for v in (radius, bearing, peak, post_radius, hub_radius)):
+        raise ValueError("Finished roof targets must be finite")
+    if peak <= bearing + build_up / 12 or radius <= post_radius or post_radius <= hub_radius:
+        raise ValueError("Finished roof targets conflict with bearing/post/hub bounds")
+    rafter = structure["roof"]["primary_rafters"]
+    rafter_radius = radius - rafter["actual_width_in"] / 24 * math.tan(math.pi / count)
+    overhang = rafter_radius - post_radius
+    if overhang <= 0:
+        raise ValueError("Rafter cross-section does not fit finished roof envelope")
+    depth = rafter["actual_depth_in"] / 12
+    meat = depth * 2 / 3
+    apothem_run = (post_radius - hub_radius) * math.cos(math.pi / count)
+    roof_plane_peak = peak - build_up / 12
+    # Existing birdsmouth geometry defines the top-edge vertical seat shift.
+    low, high = 0.0, peak - bearing
+    if bearing + meat >= roof_plane_peak:
+        raise ValueError("Roof build-up and rafter depth leave no roof rise")
+    while low < high:
+        rise = (low + high) / 2
+        if rise == low or rise == high:
+            break
+        shift = meat / math.sqrt(1 + (rise / apothem_run) ** 2)
+        vertical = roof_build_up_ft(assembly, rise, post_radius * math.cos(math.pi/count))
+        if bearing + rise + shift + vertical < peak:
+            low = rise
+        else:
+            high = rise
+    rise = (low + high) / 2
+    shift = meat / math.sqrt(1 + (rise / apothem_run) ** 2)
+    vertical = roof_build_up_ft(assembly, rise, post_radius * math.cos(math.pi/count))
+    roof_plane_peak = peak - vertical
+    footing = structure["footings"]
+    if any(not isinstance(footing.get(k), (float,int)) or not math.isfinite(footing[k]) or footing[k] < 0 for k in ("top_above_paving_in", "post_standoff_in")):
+        raise ValueError("Target geometry requires explicit nonnegative pier top and post standoff")
+    post_base = (footing["top_above_paving_in"] + footing["post_standoff_in"]) / 12
+    structure["members"]["posts"]["cut_length_ft"] = bearing - structure["members"]["beams"]["actual_depth_in"] / 12 - post_base
+    rafter["overhang_ft"] = overhang
+    structure["roof"]["pitch"] = f"{rise / post_radius * 12:.12g}:12"
+    ring = [[radius * math.cos(2 * math.pi * i / count), radius * math.sin(2 * math.pi * i / count), roof_plane_peak - rise / post_radius * radius] for i in range(count)]
+    boundary = [{"id": f"E{i+1}", "point": [(ring[i][0] + ring[(i+1)%count][0])/2, (ring[i][1] + ring[(i+1)%count][1])/2, 0], "normal": [math.cos(2*math.pi*(i+0.5)/count), math.sin(2*math.pi*(i+0.5)/count), 0]} for i in range(count)]
+    return {"finished_peak_z_ft": peak, "bearing_z_ft": bearing, "deck_bottom_peak_z_ft": roof_plane_peak, "vertical_build_up_ft": vertical, "finished_outer_ring": [[p[0], p[1], p[2]+vertical] for p in ring], "deck_bottom_outer_ring": ring, "boundary_planes": boundary, "rise_ft": rise, "seat_shift_ft": shift, "maximum_diameter_in": radius*24, "construction_status": "GEOMETRY_ONLY_ENGINEERING_UNVERIFIED"}
+
+
 def compute_from_structure(path: str):
     """Loads structure.json, solves and seals the geometry block, and saves it (direct write; see F-11). Exits 1 on a rafter/post count mismatch."""
     from structure_io import load_structure, save_structure, assert_not_sealed
-    s = load_structure(path); assert_not_sealed(s, "geometry"); qty = s["layout"]["post_count"]; span = s["layout"]["inscribed_radius_ft"]; pr, rr = [int(x) for x in s["roof"]["pitch"].split(":")]; oh = s["roof"]["primary_rafters"]["overhang_ft"]; beam_in = s["members"]["beams"]["actual_depth_in"]; post_ft = s["members"]["posts"]["cut_length_ft"]
-    
+    s = load_structure(path); assert_not_sealed(s, "geometry"); rotation = choose_site_rotation(s); envelope = bind_finished_roof_targets(s); qty = s["layout"]["post_count"]; span = s["layout"]["inscribed_radius_ft"]; pr, rr = [float(x) for x in s["roof"]["pitch"].split(":")]; oh = s["roof"]["primary_rafters"]["overhang_ft"]; beam_in = s["members"]["beams"]["actual_depth_in"]; post_ft = s["members"]["posts"]["cut_length_ft"]
+
     # Invariant checks
     rafter_count = s["roof"]["primary_rafters"]["count"]
     family = s.get("meta", {}).get("topology_family")
@@ -777,13 +987,34 @@ def compute_from_structure(path: str):
             s["geometry"] = {"_sealed": False, "warnings": [f"INVARIANT_VIOLATION: rafter count {rafter_count} != post count {qty}"]}
             save_structure(s, path)
             sys.exit(1)
-        
+
     # Translate to constraints if not already present
     if "cad_constraints" not in s:
         from cad_language_translator import translate_to_constraints
-        translate_to_constraints(s)
-        
-    cuts = {"miter_deg": 28.71, "bevel_deg": 9.1}; rl = rafter_length(span, pr, rr, oh); rise = {"rise_ft": round(span*(pr/rr), 3)}; height = total_height(post_ft, beam_in, span, pr, rr); hr = max(s["hub"]["radius_min_ft"], 0.75) if s.get("hub", {}).get("type") not in ("none", "", None) else 0.0; lay = svg_layout(height["total_height_ft"], span, qty); sc = lay["scale_px_per_ft"]; g = lay["grade_y"]; svg = {**lay, "post_top_y": round(g-post_ft*sc), "beam_top_y": round(g-(post_ft+beam_in/12.0)*sc), "hub_apex_y": round(g-height["total_height_ft"]*sc)}; s["geometry"] = {"_sealed": True, "compound_cut": cuts, "beam_ring": beam_ring_miter(qty), "rafter": rl, "roof_rise": rise, "total_height": height, "hub_radius_ft": round(hr, 4), "svg_coordinates": svg, "joints": compute_joints(s, cuts, rl, rise, height, hr, svg)}; s["meta"]["lifecycle"] = "GEOMETRY_SEALED"; save_structure(s, path); return s
+        translate_to_constraints(s, apply_rotation=False)
+
+    cuts = {"miter_deg": 28.71, "bevel_deg": 9.1}; rl = rafter_length(span, pr, rr, oh); rise = {"rise_ft": envelope["rise_ft"] if envelope else round(span*(pr/rr), 3)}; height = total_height(post_ft, beam_in, span, pr, rr); hr = s["hub"]["radius_min_ft"] if envelope else max(s["hub"]["radius_min_ft"], 0.75) if s.get("hub", {}).get("type") not in ("none", "", None) else 0.0; lay = svg_layout(height["total_height_ft"], span, qty); sc = lay["scale_px_per_ft"]; g = lay["grade_y"]; svg = {**lay, "post_top_y": round(g-post_ft*sc), "beam_top_y": round(g-(post_ft+beam_in/12.0)*sc), "hub_apex_y": round(g-height["total_height_ft"]*sc)}; s["geometry"] = {"_sealed": True, "compound_cut": cuts, "beam_ring": beam_ring_miter(qty), "rafter": rl, "roof_rise": rise, "total_height": height, "hub_radius_ft": round(hr, 4), "svg_coordinates": svg, "joints": compute_joints(s, cuts, rl, rise, height, hr, svg)};
+    if envelope:
+        s["geometry"]["roof_envelope"] = envelope
+        append_roof_panels(s, s["geometry"]["joints"], envelope)
+        proto = next(m for m in s["geometry"]["joints"]["resolved_model"]["members"] if m["role"] == "rafter")
+        normal = s["geometry"]["joints"]["hub"]["face_planes"]["planes"][0]["normal"]
+        miter, bevel = get_compound_cuts(tuple(normal), tuple(proto["axis_u"]), tuple(proto["axis_w"]), tuple(proto["axis_d"]))
+        s["geometry"]["compound_cut"] = {"miter_deg": miter, "bevel_deg": bevel, "cut_plane": "H1", "member_id": proto["id"]}
+        vertices = [v for m in s["geometry"]["joints"]["resolved_model"]["members"] for v in m["vertices"]]
+        layout = svg_layout(envelope["finished_peak_z_ft"], envelope["maximum_diameter_in"]/24, qty)
+        scale, grade = layout["scale_px_per_ft"], layout["grade_y"]
+        s["geometry"]["svg_coordinates"] = {**layout, "post_top_y": round(grade-s["geometry"]["joints"]["z_planes"]["Z_POST_TOP"]*scale), "beam_top_y": round(grade-envelope["bearing_z_ft"]*scale), "hub_apex_y": round(grade-envelope["finished_peak_z_ft"]*scale)}
+        s["geometry"]["total_height"] = {"post_ft": post_ft, "beam_depth_ft": beam_in/12, "roof_rise_ft": envelope["finished_peak_z_ft"]-envelope["bearing_z_ft"], "total_height_ft": envelope["finished_peak_z_ft"], "timber_max_height_ft": max(v[2] for m in s["geometry"]["joints"]["resolved_model"]["members"] if m["role"] not in ("roof_deck", "roof_covering") for v in m["vertices"]), "resolved_max_height_ft": max(v[2] for v in vertices)}
+    rotate_geometry_tree(s["geometry"], rotation)
+    rotate_geometry_tree(s["cad_constraints"], rotation)
+    site = s.get("intent", {}).get("site", {})
+    if "planned_posts_through_main_patio" in site:
+        cx = site["left_fence_to_nearest_paving_in"] + site["circle_outer_diameter_in"]/2
+        cy = site["top_fence_to_nearest_paving_in"] + site["circle_outer_diameter_in"]/2
+        records = [{"member_id": f"P{i+1}", "diagram_xy_in": [cx+x*12,cy+y*12], "zone": "main_patio" if cx+x*12 >= site["original_sketch_left_fence_to_main_patio_edge_in"] and cy+y*12 >= site["original_sketch_top_fence_to_main_patio_edge_in"] else "bed"} for i,(x,y) in enumerate(s["geometry"]["joints"]["layout"]["post_xy"])]
+        s["geometry"]["site_placement"] = {"boundary_status": "DIAGRAM_REFERENCE_PENDING_FIELD_SURVEY", "rotation_deg": rotation, "circle_center_diagram_in": [cx,cy], "posts": records}
+    s["meta"]["lifecycle"] = "GEOMETRY_SEALED"; save_structure(s, path); return s
 
 def main():
     """CLI: compute geometry for a structure.json that has a meta block."""

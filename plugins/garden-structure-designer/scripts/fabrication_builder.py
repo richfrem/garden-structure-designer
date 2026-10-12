@@ -24,6 +24,7 @@ Key Functions:
     build_cut_list(structure) -> dict
     main() -> None
     _cut_ends(member, role, geom) -> tuple[dict, dict]
+    _stock_extents(member) -> dict; _roof_face(member, structure) -> dict
 
 Usage Examples:
     python3 plugins/garden-structure-designer/scripts/fabrication_builder.py [structure.json]
@@ -38,12 +39,13 @@ from pathlib import Path
 from typing import Any
 
 sys.path.append(str(Path(__file__).parent))
-from geometry_engine import vlen, vsub
+from geometry_engine import vlen, vsub, vdot, vcross
+from constants import FABRICATION_STOCK_STEP_FT
 from path_utils import outputs_dir, staging_dir
 from strict_access import MissingInputError, require, require_path
 
 SCHEMA = "garden-structure-designer/fabrication-cut-list/1.0"
-STOCK_STEP_FT = 2.0  # order lengths round up to the next 2 ft board
+STOCK_STEP_FT = FABRICATION_STOCK_STEP_FT  # disclosed procurement rounding increment
 
 
 def _cut_ends(member: dict, role: str, geom: dict) -> tuple[dict, dict]:
@@ -75,9 +77,64 @@ def _cut_ends(member: dict, role: str, geom: dict) -> tuple[dict, dict]:
         start_cut["angles"] = {"miter_deg": beam_miter, "bevel_deg": 0.0}
         end_cut["angles"] = {"miter_deg": beam_miter, "bevel_deg": 0.0}
     elif role == "brace":
-        start_cut["type"] = end_cut["type"] = "brace_miter"
+        start_cut["type"] = end_cut["type"] = "joint_template_required"
+        start_cut["angles"] = end_cut["angles"] = None
         start_cut["mates_to"], end_cut["mates_to"] = "post", "beam"
+        start_cut["status"] = end_cut["status"] = "pending_engineered_connection_release"
     return start_cut, end_cut
+
+
+# Measure stock along the explicit member axes, including both miter long points.
+def _stock_extents(member: dict) -> dict:
+    """Return the enclosing blank dimensions directly from solved member vertices."""
+    vertices = require(member, "vertices", f"member {member['id']}")
+    if not vertices:
+        raise MissingInputError(f"MISSING_INPUT: member {member['id']}.vertices is empty")
+    spans = []
+    for name in ("axis_u", "axis_w", "axis_d"):
+        axis = require(member, name, f"member {member['id']}")
+        norm = vlen(axis)
+        if not math.isclose(norm, 1.0, abs_tol=1e-5):
+            raise MissingInputError(f"MISSING_INPUT: member {member['id']}.{name} is not a unit axis")
+        projections = [vdot(vertex, axis) for vertex in vertices]
+        spans.append(max(projections)-min(projections))
+    return {"cut_length_ft": round(spans[0], 6),
+            "order_length_ft": math.ceil(spans[0]/STOCK_STEP_FT)*STOCK_STEP_FT,
+            "axis_length_ft": round(vlen(vsub(member["p1"],member["p0"])),6),
+            "blank_width_in": round(spans[1]*12,6),
+            "blank_depth_in": round(spans[2]*12,6),
+            "procurement_type": "timber_blank"}
+
+
+# Triangular envelopes identify roofing faces; decking is cut from parallel-eave boards.
+def _roof_face(member: dict, structure: dict) -> dict:
+    """Derive slope area and per-row board blanks from the actual face triangle."""
+    p0,p1,peak = member["vertices"][:3]
+    edge = vsub(p1,p0)
+    to_peak = vsub(peak,p0)
+    base = vlen(edge)
+    area = vlen(vcross(edge,to_peak))/2
+    slope_height = 2*area/base
+    result = {"area_sqft": round(area,6), "eave_length_ft": round(base,6),
+              "slope_height_ft": round(slope_height,6),
+              "normal_thickness_in": require(member,"normal_thickness_ft",f"member {member['id']}")*12}
+    if member["role"] == "roof_deck":
+        board_width = float(require_path(structure,"roof","assembly","deck_board_width_in"))
+        if board_width <= 0:
+            raise MissingInputError("MISSING_INPUT: roof.assembly.deck_board_width_in must be positive")
+        rows = []
+        for row in range(math.ceil(slope_height/(board_width/12))):
+            start = row*board_width/12
+            end = min(slope_height,(row+1)*board_width/12)
+            blank = base*(1-start/slope_height)
+            rows.append({"row_id":f"{member['id']}-BOARD-{row+1}",
+                         "offset_from_eave_ft":round(start,6),
+                         "coverage_width_in":round((end-start)*12,6),
+                         "blank_length_ft":round(blank,6),
+                         "upper_edge_length_ft":round(base*(1-end/slope_height),6),
+                         "order_length_ft":math.ceil(blank/STOCK_STEP_FT)*STOCK_STEP_FT})
+        result["board_rows"] = rows
+    return result
 
 
 def build_cut_list(structure: dict[str, Any]) -> dict[str, Any]:
@@ -94,20 +151,35 @@ def build_cut_list(structure: dict[str, Any]) -> dict[str, Any]:
         # Primary rafters carry R-prefixed ids; any other rafter keeps its role.
         role_mapped = "rafter_primary" if role == "rafter" and member["id"].startswith("R") else role
         p0, p1 = tuple(member["p0"]), tuple(member["p1"])
-        length = vlen(vsub(p1, p0))
+        stock = _stock_extents(member)
         start_cut, end_cut = _cut_ends(member, role_mapped, geom)
         members.append({
             "id": member["id"],
             "role": role_mapped,
             "axis": {"start": list(p0), "end": list(p1)},
-            "stock": {"cut_length_ft": round(length, 3), "order_length_ft": int(math.ceil(length / STOCK_STEP_FT) * STOCK_STEP_FT)},
+            "stock": stock,
             "cuts": [start_cut, end_cut],
         })
+        record = members[-1]
+        if role in ("roof_deck","roof_covering"):
+            stock["procurement_type"] = "site_assembled_deck_boards" if role == "roof_deck" else "roof_covering_by_area"
+            stock["order_length_ft"] = None
+            record["roof_face"] = _roof_face(member, structure)
+            record["cuts"] = []
+        elif role == "footing":
+            stock["procurement_type"] = "cast_in_place_concrete"
+            stock["order_length_ft"] = None
+            record["cuts"] = []
+        elif role_mapped == "rafter_primary" and "backing_angle_deg" in member:
+            record["backing"] = {"angle_deg":member["backing_angle_deg"],
+                                 "drop_in":require(member,"backing_drop_ft",f"member {member['id']}")*12,
+                                 "instruction":"Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."}
 
     return {
         "schema": SCHEMA,
         "units": "feet",
         "angle_units": "deg",
+        "fabrication_release": "CONCEPT_PENDING_ENGINEERED_CONNECTION_AND_FOOTING_RELEASE",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_hash": require(meta, "source_hash", "meta"),
         "revision_id": require(meta, "revision_id", "meta"),

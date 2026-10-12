@@ -1,0 +1,12 @@
+{
+  "classification": "SCHEMA_MODEL_VOCABULARY_MISMATCH",
+  "resolution": "Add authoritative post_base plane type to nested and standalone reference-plane enum; all prior types retained, no permissive enum removal",
+  "regression": "Both full-generated structure and standalone constraint schemas failed on post_base before edit;27 focused geometry cases now pass",
+  "canonical_sha256": "1070b26833efafa3cec0f5f6069986bce8266fbc1411c5113d7376bb5b50c0f7",
+  "schema_report_status": "PASS",
+  "revision_id": "10a5cf15-4573-4084-8b4c-3a8b98089378",
+  "physics_status": "WARNING unchanged",
+  "beam_stiffness_proxy_value": 0.487,
+  "beam_stiffness_proxy_limit": 0.229,
+  "engineering_approval": false
+}
