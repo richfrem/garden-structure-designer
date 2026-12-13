@@ -39,6 +39,7 @@ from typing import Any, Dict, List, Tuple
 
 sys.path.append(str(Path(__file__).parent.resolve()))
 from path_utils import staging_dir
+from constants import LEGACY_LAYOUT_ROTATION_DEG
 from structure_io import assert_not_sealed, load_structure, save_structure
 
 
@@ -260,7 +261,7 @@ def build_rafter_constraints(
 
     jack_spec = structure["roof"].get("secondary_rafters", {})
     if jack_spec.get("enabled"):
-        jack_count = jack_spec.get("count_per_side") or 2
+        jack_count = jack_spec["count_per_side"]
         for i in range(qty):
             for j_idx in range(jack_count):
                 f = (j_idx + 1.0) / (jack_count + 1.0)
@@ -290,7 +291,7 @@ def build_member_constraints(
     for i in range(qty):
         constraints.append({
             "member_id": f"P{i+1}",
-            "constraints": {"base_surface": f"footing_top_FT{i+1}", "top_surface": f"beam_soffit_B{i+1}"},
+            "constraints": {"base_surface": f"post_base_P{i+1}" if "requested_peak_height_ft" in structure.get("intent", {}) else f"footing_top_FT{i+1}", "top_surface": f"beam_soffit_B{i+1}"},
         })
     for i in range(qty):
         next_post = i + 2 if (i + 2) <= qty else 1
@@ -304,7 +305,7 @@ def build_member_constraints(
         })
 
     if structure.get("bracing", {}).get("enabled"):
-        run_t = structure["bracing"]["brace"].get("run_ft") or 1.5
+        run_t = structure["bracing"]["brace"]["constraints"]["run_ft"]
         constraints.extend(build_bracing_constraints(post_xy, qty, run_t))
 
     constraints.extend(build_rafter_constraints(structure, qty, shape, pitch_str))
@@ -335,11 +336,13 @@ def extract_nominal_parameters(structure: Dict[str, Any]) -> Tuple[Any, ...]:
     pr, rr = [float(x) for x in pitch_str.split(":")]
 
     z_grade = 0.0
-    z_post_top = post_h - beam_d_ft
-    z_beam_top = post_h
-    hub_r = max(structure["hub"].get("radius_min_ft") or 0.6, 0.75)
+    target = structure.get("intent", {}).get("requested_roof_base_height_ft")
+    post_base = (structure["footings"]["top_above_paving_in"] + structure["footings"]["post_standoff_in"])/12 if target is not None else 0
+    z_post_top = post_h + post_base if target is not None else post_h - beam_d_ft
+    z_beam_top = target if target is not None else post_h
+    hub_r = structure["hub"]["radius_min_ft"] if "requested_peak_height_ft" in structure.get("intent", {}) else max(structure["hub"]["radius_min_ft"], 0.75)
     roof_rise = r_ft * (pr / rr)
-    z_apex = post_h + roof_rise
+    z_apex = z_beam_top + roof_rise
 
     phw = members["posts"]["actual_width_in"] / 24.0
     shape = layout.get("shape", structure.get("structure", {}).get("shape", "polygon"))
@@ -357,7 +360,7 @@ def extract_nominal_parameters(structure: Dict[str, Any]) -> Tuple[Any, ...]:
     return (qty, r_ft, shape, len_ft, wid_ft, z_grade, z_post_top, z_beam_top, z_apex, phw, hub_r, v_shift, pitch_str, beam_d_in)
 
 
-def translate_to_constraints(structure: dict[str, Any]) -> None:
+def translate_to_constraints(structure: dict[str, Any], apply_rotation: bool = True) -> None:
     """Translates high-level structure design parameters into CAD constraints dictionary."""
     assert_not_sealed(structure, "cad_constraints")
 
@@ -366,6 +369,13 @@ def translate_to_constraints(structure: dict[str, Any]) -> None:
 
     post_xy = derive_post_coordinates(shape, qty, r_ft, len_ft, wid_ft)
     ref_planes = build_footing_and_post_planes(post_xy, qty, z_grade, phw)
+    if "requested_peak_height_ft" in structure.get("intent", {}):
+        footing_top = structure["footings"]["top_above_paving_in"]/12
+        post_base = footing_top + structure["footings"]["post_standoff_in"]/12
+        for plane in ref_planes:
+            if plane["type"] == "footing_top":
+                plane["point"][2] = footing_top
+        ref_planes.extend({"id": f"post_base_P{i+1}", "type": "post_base", "point": [xy[0],xy[1],post_base], "normal": [0,0,1]} for i,xy in enumerate(post_xy))
     ref_planes.extend(build_beam_planes(post_xy, qty, z_post_top, z_beam_top))
     r_count = structure.get("roof", {}).get("primary_rafters", {}).get("count") or qty
     ref_planes.extend(build_roof_slope_planes(post_xy, qty, shape, z_beam_top, z_apex, v_shift, r_count))
@@ -397,14 +407,17 @@ def translate_to_constraints(structure: dict[str, Any]) -> None:
         "global_constraints": global_constraints,
     }
 
-    if "bracing" in structure and "brace" in structure["bracing"]:
-        run_t_val = structure["bracing"]["brace"].get("run_ft") or 1.5
+    if structure.get("bracing", {}).get("enabled"):
+        run_t_val = structure["bracing"]["brace"]["constraints"]["run_ft"]
         structure["bracing"]["brace"]["constraints"] = {
             "start_surface": "post_face",
             "end_surface": "beam_soffit",
             "run_ft": round(run_t_val, 4),
         }
 
+    if apply_rotation:
+        from geometry_engine import rotate_geometry_tree
+        rotate_geometry_tree(structure["cad_constraints"], float(structure["layout"].get("rotation_deg", LEGACY_LAYOUT_ROTATION_DEG)))
     if "meta" in structure:
         structure["meta"]["lifecycle"] = "CONSTRAINTS_DEFINED"
 

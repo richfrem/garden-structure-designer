@@ -786,6 +786,17 @@ def _png_ready(png_path: Path) -> bool:
     return png_path.exists() and png_path.stat().st_size > 0
 
 
+def _png_dimensions_match(png_path: Path, width: int, height: int) -> bool:
+    """True only when a generated raster matches the requested sheet viewport exactly."""
+    if not _png_ready(png_path):
+        return False
+    try:
+        with Image.open(png_path) as image:
+            return image.size == (width, height)
+    except Exception:
+        return False
+
+
 def _rasterize_with_qlmanage(sheet_path: Path, png_path: Path, out_dir: str, width: int) -> None:
     """macOS-only Quick Look fallback: render the SVG thumbnail into ``png_path``."""
     import subprocess
@@ -821,11 +832,26 @@ def _ensure_png(sheet_path: Path, png_path: Path, out_dir: str, width: int, heig
         print(f"[SMOKE] PNG_STALE_OR_MISSING: {sheet_path.name} — PNG older than SVG, re-rendering")
         file_report["warnings"].append(f"PNG_STALE_OR_MISSING: PNG was older than SVG for {sheet_path.name} — re-rendered")
         png_path.unlink()
-    if not _png_ready(png_path) and sys.platform == "darwin":
-        _rasterize_with_qlmanage(sheet_path, png_path, out_dir, width)
+    if _png_ready(png_path) and not _png_dimensions_match(png_path, width, height):
+        file_report["warnings"].append(
+            f"PNG_VIEWPORT_MISMATCH: discarded raster for {sheet_path.name}; expected {width}x{height}"
+        )
+        png_path.unlink()
     if not _png_ready(png_path) and _sync_playwright is not None:
         _rasterize_with_playwright(sheet_path, png_path, width, height)
-    return _png_ready(png_path)
+    if not _png_dimensions_match(png_path, width, height):
+        if _png_ready(png_path):
+            png_path.unlink()
+        if sys.platform == "darwin":
+            _rasterize_with_qlmanage(sheet_path, png_path, out_dir, width)
+    if not _png_dimensions_match(png_path, width, height):
+        if _png_ready(png_path):
+            png_path.unlink()
+        file_report.setdefault("failures", []).append(
+            f"PNG_VIEWPORT_MISMATCH: could not render {sheet_path.name} at {width}x{height}"
+        )
+        return False
+    return True
 
 
 def _compare_baseline(png_path: Path, args: argparse.Namespace, png_name: str, kind: str, file_report: dict) -> None:
@@ -921,15 +947,15 @@ def _render_markdown(report: dict[str, typing.Any], args: argparse.Namespace) ->
     """Markdown rendering of the smoke report."""
     md = [
         "# Visual Smoke Test Report (SVG -> Browser Render)", "",
-        f"**Schema:** {report['schema']}  ",
-        f"**Generated:** {report['generated_at']}  ",
-        f"**Source Hash:** `{report['source_hash']}`  ",
-        f"**Revision:** `{report['revision_id']}` (`{report['revision_hash']}`)  ",
-        f"**Structure:** `{report['structure_path']}`  ",
-        f"**SVG Dir:** `{report['svg_dir']}`  ",
-        f"**Out Dir:** `{report['out_dir']}`  ",
-        f"**Baseline Dir:** `{report['baseline_dir']}`  ",
-        f"**Mode:** {'fail-on-regression' if args.fail_on_regression else 'no-baseline'}  ", "",
+        f"**Schema:** {report['schema']}<br>",
+        f"**Generated:** {report['generated_at']}<br>",
+        f"**Source Hash:** `{report['source_hash']}`<br>",
+        f"**Revision:** `{report['revision_id']}` (`{report['revision_hash']}`)<br>",
+        f"**Structure:** `{report['structure_path']}`<br>",
+        f"**SVG Dir:** `{report['svg_dir']}`<br>",
+        f"**Out Dir:** `{report['out_dir']}`<br>",
+        f"**Baseline Dir:** `{report['baseline_dir']}`<br>",
+        f"**Mode:** {'fail-on-regression' if args.fail_on_regression else 'no-baseline'}<br>", "",
         "**Run Command:**",
         f"`python3 plugins/garden-structure-designer/scripts/visual_svg_smoke_test.py --structure {args.structure} --svg-dir {args.svg_dir}`",
         "", "---", "",
@@ -951,9 +977,9 @@ def _render_markdown(report: dict[str, typing.Any], args: argparse.Namespace) ->
 def _sheet_markdown(fr: dict[str, typing.Any]) -> list[str]:
     """Markdown block for one sheet's result."""
     m = fr["metrics"]
-    md = [f"### {fr['sheet']}", f"**Status:** **{fr.get('status', 'FAIL')}**  ", f"**SVG:** `{fr['svg']}`  ", f"**PNG:** `{fr['png']}`  "]
+    md = [f"### {fr['sheet']}", f"**Status:** **{fr.get('status', 'FAIL')}**<br>", f"**SVG:** `{fr['svg']}`<br>", f"**PNG:** `{fr['png']}`<br>"]
     if "hub_crop_png" in fr:
-        md += [f"**Hub Crop PNG:** `{fr['hub_crop_png']}`  ", f"**Hub Clip (px):** `{fr['clip'].get('hub_box_px')}`  "]
+        md += [f"**Hub Crop PNG:** `{fr['hub_crop_png']}`<br>", f"**Hub Clip (px):** `{fr['clip'].get('hub_box_px')}`<br>"]
     md += ["", "#### Metrics",
            f"- non_bg_ratio: `{m.get('non_bg_ratio') or 0.0:.4f}`",
            f"- bbox_fill_ratio: `{m.get('bbox_fill_ratio') or 0.0:.4f}`",

@@ -1,0 +1,332 @@
+{
+  "schema": "garden-structure-designer/visual-smoke-report/1.1",
+  "generated_at": "2026-10-12T22:57:20.256235+00:00",
+  "source_hash": "f19fb02b33250219e51029eaf6950c406efc175c1115f9b4f38fcb656216c20d",
+  "revision_id": "10a5cf15-4573-4084-8b4c-3a8b98089378",
+  "revision_hash": "9a8c580da22bcfcfca972c94ab8d3f6caf54f4176c8dc8339aca46e60e5c07a8",
+  "structure_path": "context/staging/structure.json",
+  "svg_dir": "outputs/10ft-yellow-cedar-gazebo-cedar-roof",
+  "out_dir": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke",
+  "baseline_dir": null,
+  "status": "PASS",
+  "summary": "All sheets rendered and heuristics passed.",
+  "files": [
+    {
+      "sheet": "drawing-plan-view",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/drawing-plan-view.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-plan-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.09799583333333334,
+        "bbox_fill_ratio": 0.8768708333333334,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 4,
+          "beams": 38,
+          "rafters": 10
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 709,
+        "hub_edge_density": 0.017091836734693878
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for drawing-plan-view.svg; expected 1600x1200"
+      ],
+      "hub_crop_png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-plan-view.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          440,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-elevation-view",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/drawing-elevation-view.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-elevation-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.0882265625,
+        "bbox_fill_ratio": 0.768275,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 13,
+          "beams": 56,
+          "rafters": 7
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 703
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for drawing-elevation-view.svg; expected 1600x1200"
+      ],
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-isometric-view",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/drawing-isometric-view.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-isometric-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.1492921875,
+        "bbox_fill_ratio": 0.6248890625,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 15,
+          "beams": 32,
+          "rafters": 11
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 1389,
+        "hub_edge_density": 0.03358418367346939
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for drawing-isometric-view.svg; expected 1600x1200"
+      ],
+      "hub_crop_png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-isometric-view.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          400,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-perspective-view",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/drawing-perspective-view.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-perspective-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.07174427083333333,
+        "bbox_fill_ratio": 0.607753125,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 22,
+          "beams": 90,
+          "rafters": 66
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 2646,
+        "hub_edge_density": 0.017334183673469387
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for drawing-perspective-view.svg; expected 1600x1200"
+      ],
+      "hub_crop_png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/drawing-perspective-view.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          400,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-plan",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/blueprint-plan.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/blueprint-plan.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.04896145833333333,
+        "bbox_fill_ratio": 0.9319791666666667,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 10,
+          "beams": 45,
+          "rafters": 45
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 4251,
+        "hub_edge_density": 0.04196428571428571
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for blueprint-plan.svg; expected 1600x1200"
+      ],
+      "hub_crop_png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/blueprint-plan.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          440,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-elevation",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/blueprint-elevation.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/blueprint-elevation.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.054536458333333336,
+        "bbox_fill_ratio": 0.9319791666666667,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 23,
+          "beams": 61,
+          "rafters": 20
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 1287
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for blueprint-elevation.svg; expected 1600x1200"
+      ],
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-isometric",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/blueprint-isometric.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/blueprint-isometric.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.06447395833333333,
+        "bbox_fill_ratio": 0.9247916666666667,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 35,
+          "beams": 45,
+          "rafters": 46
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 4296,
+        "hub_edge_density": 0.0742984693877551
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for blueprint-isometric.svg; expected 1600x1200"
+      ],
+      "hub_crop_png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/blueprint-isometric.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          400,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-component-isolation",
+      "svg": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/blueprint-component-isolation.svg",
+      "png": "outputs/10ft-yellow-cedar-gazebo-cedar-roof/visual-smoke/blueprint-component-isolation.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.4441796875,
+        "bbox_fill_ratio": 0.9538333333333333,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 38,
+          "beams": 204,
+          "rafters": 54
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 1478
+      },
+      "failures": [],
+      "warnings": [
+        "PNG_VIEWPORT_MISMATCH: discarded raster for blueprint-component-isolation.svg; expected 1600x1200"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "overall_failures": [],
+  "overall_warnings": [],
+  "may_claim_success": true
+}

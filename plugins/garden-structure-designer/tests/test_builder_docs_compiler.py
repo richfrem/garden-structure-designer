@@ -10,6 +10,7 @@ import pytest
 
 sys.path.append(str(Path(__file__).parent.parent / "scripts"))
 from builder_docs_compiler import (  # type: ignore[import]  # noqa: E402
+    BuilderDocsInputError,
     generate_assembly_guide,
     generate_budget_estimate,
     generate_builder_docs,
@@ -19,6 +20,7 @@ from builder_docs_compiler import (  # type: ignore[import]  # noqa: E402
 
 def _structure(sides: int = 6, braces: bool = True) -> dict:
     return {
+        "meta": {"revision_id":"rev","revision_hash":"hash","source_hash":"src"},
         "intent": {"jurisdiction": "BC_Vancouver_Island"},
         "structure": {"type": "pergola", "sides": sides},
         "layout": {"shape": "hexagon" if sides == 6 else "polygon", "post_count": sides},
@@ -49,7 +51,8 @@ def _cut_list(sides: int = 6, braces: bool = True) -> dict:
     members += [member(f"R{i}", "rafter_primary", 8.5, 10) for i in range(1, sides + 1)]
     if braces:
         members += [member(f"Brace{i}{s}", "brace", 2.2, 8) for i in range(1, sides + 1) for s in "ab"]
-    return {"schema": "garden-structure-designer/fabrication-cut-list/1.0", "members": members}
+    return {"schema": "garden-structure-designer/fabrication-cut-list/1.0", "members": members,
+            "revision_id":"rev","revision_hash":"hash","source_hash":"src"}
 
 
 @pytest.fixture
@@ -155,3 +158,83 @@ def test_lumber_list_uses_schema_jurisdiction_and_declared_footing_size():
     assert "BC_Vancouver_Island" in text
     assert '12" diameter' in text
     assert '18" diameter' not in text
+
+
+def test_hub_and_roof_faces_appear_in_procurement_and_metal_guide():
+    """Hub blank and roof assemblies cannot disappear from material schedules."""
+    structure = _structure()
+    structure['roof']['covering'] = 'metal'
+    structure['roof']['assembly'] = {'deck_waste_allowance_pct':15,'covering_waste_allowance_pct':15}
+    cut_list = _cut_list()
+    cut_list['members'].append({'id':'HUB','role':'hub','stock':{'cut_length_ft':.8,'order_length_ft':2,
+                                                            'blank_width_in':18,'blank_depth_in':20.8}})
+    cut_list['members'].append({'id':'Deck1','role':'roof_deck','roof_face':{'area_sqft':15,
+          'normal_thickness_in':2, 'board_rows':[{'row_id':'Deck1-BOARD-1','offset_from_eave_ft':0,
+          'coverage_width_in':6,'blank_length_ft':6,'upper_edge_length_ft':5.4,'order_length_ft':6}]}})
+    cut_list['members'].append({'id':'Roof1','role':'roof_covering','roof_face':{'area_sqft':15}})
+    text = generate_lumber_purchase_list(structure,cut_list)
+    assert 'HUB' in text and '20.8' in text
+    assert 'Deck1-BOARD-1' in text and 'site-assembled' in text
+    assert '17.25' in text
+    assert 'metal' in generate_assembly_guide(structure,cut_list).lower()
+
+
+def test_budget_has_no_unsourced_fixed_allowances():
+    """Absent supplier rates must request quotations rather than invent dollar totals."""
+    text = generate_budget_estimate(_structure(),_cut_list())
+    assert 'Quote required' in text
+    assert '$450.00' not in text and '$350.00' not in text and '$600.00' not in text
+
+
+def test_builder_docs_reject_stale_cut_list(workspace):
+    """Builder-facing artifacts must bind the cut list to the current revision."""
+    _edit_structure(workspace,lambda s:s.update(meta={'revision_id':'current','revision_hash':'new','source_hash':'src'}))
+    result = _run(workspace)
+    assert result['status'] == 'FAIL'
+    assert 'revision' in result['reason'].lower()
+
+
+def test_guide_respects_site_posts_and_backing_instructions():
+    """Site instructions preserve the user's 4-bed/2-patio plan and actual backing angle."""
+    structure = _structure()
+    structure['intent']['site'] = {'planned_posts_off_paving':4,'planned_posts_through_main_patio':2,
+                                 'circle_outer_diameter_in':98,'left_fence_to_nearest_paving_in':43,
+                                 'top_fence_to_nearest_paving_in':43}
+    cut_list = _cut_list()
+    next(m for m in cut_list['members'] if m['id'] == 'R1')['backing'] = {'angle_deg':17.5,'drop_in':.6}
+    guide = generate_assembly_guide(structure,cut_list)
+    assert '4 posts' in guide and '2 posts' in guide
+    assert 'reinstate' in guide.lower() and '98' in guide and '43' in guide
+    assert '17.50' in guide and 'back' in guide.lower()
+    assert 'pending engineered' in guide.lower()
+
+
+def test_budget_rates_must_cite_source_and_follow_quantity():
+    structure = _structure()
+    structure['materials'] = {'procurement':{'waste_allowance_pct':10,'planning_prices':{'timber_cad_per_bf':
+                              {'rate':5,'source_url':'https://example.com/timber','basis':'planning comparator'}}}}
+    text = generate_budget_estimate(structure,_cut_list())
+    assert 'https://example.com/timber' in text
+    assert 'planning comparator' in text
+    structure['materials']['procurement']['planning_prices']['timber_cad_per_bf'].pop('source_url')
+    with pytest.raises(BuilderDocsInputError,match='source_url'):
+        generate_budget_estimate(structure,_cut_list())
+
+
+def test_guide_keeps_exact_sealed_angles_for_validator():
+    """Displayed rounding must not lose the exact angles checked by the release gate."""
+    from assembly_guide_validator import check_saw_settings
+    structure = _structure()
+    structure['geometry']['compound_cut'] = {'miter_deg':0.,'bevel_deg':27.97921145782884}
+    guide = generate_assembly_guide(structure,_cut_list())
+    errors = []
+    check_saw_settings(structure['geometry'],guide,errors)
+    assert errors == []
+
+
+def test_budget_stock_quantity_includes_actual_order_lengths():
+    """An 8ft cut ordered in a 10ft blank must budget the full purchase quantity."""
+    from builder_docs_compiler import build_schedule_groups
+    groups = build_schedule_groups(_structure(),_cut_list())
+    posts = next(g for g in groups if g['role'] == 'post')
+    assert posts['order_bf'] == pytest.approx(6*5.5*5.5/12*10)

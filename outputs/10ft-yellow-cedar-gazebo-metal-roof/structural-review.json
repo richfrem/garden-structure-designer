@@ -1,0 +1,35 @@
+{
+  "status": "CONCEPT_ONLY_ENGINEERING_PENDING",
+  "project": "10ft-yellow-cedar-gazebo-metal-roof",
+  "revision_id": "668fecec-3c2e-40e0-bdb3-9279b818f2cb",
+  "revision_hash": "e2e0f539281009a2cf07c63c0ccabc6f426f281a5f503960196cb3f1901a0638",
+  "geometry_checks": {
+    "strict_schema": "PASS",
+    "topology_constraints": "8 PASS, 0 FAIL, 0 WARN, 0 SKIP",
+    "independent_drawing_review": "PASS",
+    "visual_smoke": "PASS (8 sheets)"
+  },
+  "structural_screening": {
+    "status": "WARNING",
+    "meaning": "stiffness proxy only; not a building-code calculation or engineering approval"
+  },
+  "metal_roof": {
+    "status": "PRODUCT_UNSELECTED",
+    "geometric_cover_thickness_in": 0.0625,
+    "required_before_construction": [
+      "Select a listed standing-seam panel profile/gauge and confirm installed dead load",
+      "Engineer deck/hip support, panel clips, fasteners, thermal movement and uplift path",
+      "Detail compatible hip/ridge caps, underlayment, ventilation and water control"
+    ]
+  },
+  "shared_open_items": [
+    "Confirm exact site climate loads and permit/setbacks in Saanich",
+    "Verify supplier grade and full-dimension yellow cedar stock",
+    "Engineer timber joints, braces, hub, anchors and six piers",
+    "Field verify post rotation against paving and property boundaries"
+  ],
+  "source_hash": "f19fb02b33250219e51029eaf6950c406efc175c1115f9b4f38fcb656216c20d",
+  "finished_roof_width_in": 126,
+  "radial_eave_overhang_in": 8.0,
+  "independent_drawing_review": "PASS (revision-bound; may_claim_success=true)"
+}

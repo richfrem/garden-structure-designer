@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -14,9 +15,18 @@ from strict_access import MissingInputError  # type: ignore[import]  # noqa: E40
 
 
 def _member(mid, role, p0, p1):
-    face = lambda n: {"normal": n}  # noqa: E731
-    return {"id": mid, "role": role, "p0": p0, "p1": p1, "axis_u": [1, 0, 0], "axis_w": [0, 1, 0],
-            "axis_d": [0, 0, 1], "faces": [face([-1, 0, 0]), face([1, 0, 0])]}
+    """Create a complete rectangular solid fixture with explicit member axes."""
+    delta = [b-a for a,b in zip(p0,p1)]
+    length = math.sqrt(sum(v*v for v in delta))
+    u = [v/length for v in delta]
+    w = [-u[1],u[0],0] if abs(u[2]) < .99 else [1,0,0]
+    wn = math.sqrt(sum(v*v for v in w))
+    w = [v/wn for v in w]
+    d = [u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]
+    vertices = [[p[i]+a*w[i]*.25+b*d[i]*.25 for i in range(3)]
+                for p in (p0,p1) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    return {"id":mid,"role":role,"p0":p0,"p1":p1,"axis_u":u,"axis_w":w,"axis_d":d,
+            "vertices":vertices,"faces":[{"normal":[-v for v in u]}, {"normal":u}]}
 
 
 STRUCTURE = {
@@ -87,3 +97,47 @@ def test_main_writes_cut_list(tmp_path, monkeypatch):
     fb.main()
     written = json.loads((tmp_path / "outputs" / "fabrication" / "cut-list.json").read_text())
     assert written["revision_id"] == "rev-1"
+
+
+def test_stock_uses_long_point_vertices_not_axis_length():
+    """A mitered blank must contain both extended ends, not merely its centre axis."""
+    structure = copy.deepcopy(STRUCTURE)
+    beam = structure['geometry']['joints']['resolved_model']['members'][1]
+    beam['vertices'] = [[-0.4, -0.3, 7.7], [0.4, 0.3, 7.7],
+                        [5.6, -0.3, 7.7], [6.4, 0.3, 7.7],
+                        [-0.4, -0.3, 8.3], [0.4, 0.3, 8.3],
+                        [5.6, -0.3, 8.3], [6.4, 0.3, 8.3]]
+    out = fb.build_cut_list(structure)
+    stock = next(m['stock'] for m in out['members'] if m['id'] == 'B1')
+    assert stock['cut_length_ft'] == pytest.approx(6.8)
+    assert stock['axis_length_ft'] == pytest.approx(6)
+    assert stock['blank_width_in'] == pytest.approx(7.2)
+
+
+def test_roof_faces_have_area_board_rows_and_are_not_timber_orders():
+    """Assembly envelope triangles translate into site-cut boards and covering area."""
+    structure = copy.deepcopy(STRUCTURE)
+    structure['roof'] = {'assembly': {'deck_board_width_in': 6}}
+    face = _member('Deck1', 'roof_deck', [0,0,0], [0,4,3])
+    face['vertices'] = [[-3,0,0], [3,0,0], [0,4,3], [-3,0,.2],[3,0,.2],[0,4,3.2]]
+    face['faces'] = [{'verts':[2,1,0], 'normal':[0,.6,-.8]},
+                     {'verts':[3,4,5], 'normal':[0,-.6,.8]}]
+    face['normal_thickness_ft'] = .16
+    structure['geometry']['joints']['resolved_model']['members'].append(face)
+    result = fb.build_cut_list(structure)
+    deck = next(m for m in result['members'] if m['id'] == 'Deck1')
+    assert deck['stock']['procurement_type'] == 'site_assembled_deck_boards'
+    assert deck['roof_face']['area_sqft'] == pytest.approx(15)
+    rows = deck['roof_face']['board_rows']
+    assert len(rows) == 10
+    assert rows[0]['blank_length_ft'] == pytest.approx(6)
+    assert rows[-1]['blank_length_ft'] == pytest.approx(.6)
+    assert rows[0]['coverage_width_in'] == 6
+
+
+def test_brace_joint_cuts_do_not_claim_unsolved_zero_angles():
+    """Brace connection housings need engineering; a zero-angle default is misleading."""
+    result = fb.build_cut_list(STRUCTURE)
+    brace = next(m for m in result['members'] if m['id'] == 'Brace1a')
+    assert brace['cuts'][0]['angles'] is None
+    assert brace['cuts'][0]['type'] == 'joint_template_required'

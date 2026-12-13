@@ -1,0 +1,196 @@
+{
+  "status": "GEOMETRY_PASS_ENGINEERING_AND_DOWNSTREAM_QA_PENDING",
+  "revision_id": "3f32baed-3ed4-491d-a6b1-6259c75f122a",
+  "revision_hash": "add9e48f4e5457f2098570b5c61b9ebf6969f74df8d02eacd2bf9ef1cdf34c56",
+  "canonical_sha256": "87f5086aea789bc0a23f04ba00246b33eb9d9c95e014a8ba2f5a9c8ad10bcc6d",
+  "purged_prior_file_count": 0,
+  "regression_result": "49 passed; failing regressions observed before production fixes",
+  "geometry": {
+    "post_ft": 7.5,
+    "beam_depth_ft": 0.6666666666666666,
+    "roof_rise_ft": 3.0,
+    "total_height_ft": 11.5,
+    "timber_max_height_ft": 10.8586028661,
+    "resolved_max_height_ft": 11.5
+  },
+  "pitch": "6.37492939065:12",
+  "post_cut_length_ft": 7.5,
+  "roof_envelope": {
+    "finished_peak_z_ft": 11.5,
+    "bearing_z_ft": 8.5,
+    "deck_bottom_peak_z_ft": 11.203656041124683,
+    "vertical_build_up_ft": 0.29634395887531667,
+    "finished_outer_ring": [
+      [
+        5.0,
+        0.0,
+        8.843779420561455
+      ],
+      [
+        2.5000000000000004,
+        4.330127018922193,
+        8.843779420561455
+      ],
+      [
+        -2.499999999999999,
+        4.330127018922194,
+        8.843779420561455
+      ],
+      [
+        -5.0,
+        6.123233995736766e-16,
+        8.843779420561455
+      ],
+      [
+        -2.500000000000002,
+        -4.330127018922192,
+        8.843779420561455
+      ],
+      [
+        2.5000000000000004,
+        -4.330127018922193,
+        8.843779420561455
+      ]
+    ],
+    "deck_bottom_outer_ring": [
+      [
+        5.0,
+        0.0,
+        8.547435461686138
+      ],
+      [
+        2.5000000000000004,
+        4.330127018922193,
+        8.547435461686138
+      ],
+      [
+        -2.499999999999999,
+        4.330127018922194,
+        8.547435461686138
+      ],
+      [
+        -5.0,
+        6.123233995736766e-16,
+        8.547435461686138
+      ],
+      [
+        -2.500000000000002,
+        -4.330127018922192,
+        8.547435461686138
+      ],
+      [
+        2.5000000000000004,
+        -4.330127018922193,
+        8.547435461686138
+      ]
+    ],
+    "boundary_planes": [
+      {
+        "id": "E1",
+        "point": [
+          3.75,
+          2.1650635094610964,
+          0
+        ],
+        "normal": [
+          0.8660254037844387,
+          0.49999999999999994,
+          0
+        ]
+      },
+      {
+        "id": "E2",
+        "point": [
+          6.661338147750939e-16,
+          4.330127018922193,
+          0
+        ],
+        "normal": [
+          6.123233995736766e-17,
+          1.0,
+          0
+        ]
+      },
+      {
+        "id": "E3",
+        "point": [
+          -3.7499999999999996,
+          2.1650635094610973,
+          0
+        ],
+        "normal": [
+          -0.8660254037844387,
+          0.49999999999999994,
+          0
+        ]
+      },
+      {
+        "id": "E4",
+        "point": [
+          -3.750000000000001,
+          -2.1650635094610955,
+          0
+        ],
+        "normal": [
+          -0.8660254037844388,
+          -0.4999999999999998,
+          0
+        ]
+      },
+      {
+        "id": "E5",
+        "point": [
+          -8.881784197001252e-16,
+          -4.330127018922193,
+          0
+        ],
+        "normal": [
+          -1.8369701987210297e-16,
+          -1.0,
+          0
+        ]
+      },
+      {
+        "id": "E6",
+        "point": [
+          3.75,
+          -2.1650635094610964,
+          0
+        ],
+        "normal": [
+          0.8660254037844384,
+          -0.5000000000000004,
+          0
+        ]
+      }
+    ],
+    "rise_ft": 2.434868864485332,
+    "seat_shift_ft": 0.2687871766393495,
+    "maximum_diameter_in": 120.0,
+    "construction_status": "GEOMETRY_ONLY_ENGINEERING_UNVERIFIED"
+  },
+  "panel_ids": [
+    "Deck1",
+    "Roof1",
+    "Deck2",
+    "Roof2",
+    "Deck3",
+    "Roof3",
+    "Deck4",
+    "Roof4",
+    "Deck5",
+    "Roof5",
+    "Deck6",
+    "Roof6"
+  ],
+  "hub": {
+    "type": "hexagonal_prism",
+    "radius_ft": 0.75,
+    "height_ft": 0.8,
+    "top_z_ft": 10.672411925236972,
+    "bottom_z_ft": 9.872411925236971
+  },
+  "stage": "Geometry passed dimensional regression; physical kernel binding and all later production gates remain pending",
+  "silent_dimension_defaults": "removed for brace dims/run, secondary count, hub radius and required datum z planes",
+  "hardcode_guard": "PASS on geometry_engine.py and cad_language_translator.py"
+}

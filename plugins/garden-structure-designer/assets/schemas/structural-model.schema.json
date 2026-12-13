@@ -28,7 +28,7 @@
       "properties": {
         "pitch": {
           "type": "string",
-          "pattern": "^\\d+:\\d+$"
+          "pattern": "^(?:\\d+(?:\\.\\d+)?):(?:[1-9]\\d*(?:\\.\\d+)?)$"
         },
         "style": {
           "type": "string"

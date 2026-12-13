@@ -44,3 +44,17 @@ def test_render_all_eight_sheets_option_c(tmp_path: Path):
             # Must be raster presentation WebGL
             assert "<image" in content
             assert 'data-role="presentation-canvas"' in content
+
+
+def test_component_details_are_real_hlr_with_all_member_context():
+    """Every detail line must derive from an actual isolated solid, with full labelled context."""
+    from cad_backend_build123d import build_solid_assembly
+    import xml.etree.ElementTree as ET
+    structure = json.loads(FIXTURE_PATH.read_text())
+    assembly = build_solid_assembly(structure)
+    content = '\n'.join(render_drawings.render_component_isolation_view(structure, 'blueprint-component-isolation.svg'))
+    root = ET.fromstring('<svg>'+content+'</svg>')
+    geometry = [e for e in root.iter() if e.get('data-projection') == 'hlr']
+    assert geometry, 'Component isolation must execute HLR on authoritative solids'
+    assert {e.get('data-label') for e in root.iter() if e.get('data-label')} >= set(assembly.member_map)
+    assert not any(e.tag.endswith(('polygon', 'circle')) for e in root.iter())

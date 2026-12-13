@@ -1,0 +1,78 @@
+{
+  "status": "BLOCKED",
+  "may_claim_success": false,
+  "revision_id": "0e891a79-4f52-4fe1-8982-b7e8f885da52",
+  "revision_hash": "12e18545dd23cc97df80f8a5af47dfe7792715a587ecf741b71b5c8ae5d49cac",
+  "candidate_only": true,
+  "canonical_lifecycle": "INTENT",
+  "stage_reached": "0.5 intake; stage 1 diagnostic rejected",
+  "failures": [
+    {
+      "code": "HEIGHT_DATUM_CONFLICT",
+      "members": [
+        "P1",
+        "B1",
+        "R1",
+        "HUB"
+      ],
+      "source": "geometry.total_height.total_height_ft",
+      "actual_ft": 12.222,
+      "joint_apex_ft": 11.556,
+      "highest_member_ft": 11.956,
+      "requested_ft": 11.5,
+      "message": "P1 \u2192 B1 \u2192 R1 \u2192 HUB: summary, joint apex and actual member maxima disagree; finished roof peak unmodeled."
+    },
+    {
+      "code": "ROOF_EDGE_BOUND_UNVERIFIED",
+      "members": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "actual_frame_max_diameter_in": 120.06664815842908,
+      "requested_finished_roof_diameter_in": 120,
+      "message": "R1 \u2192 R4: rafter solid bounds exceed roof limit before shingles/deck; full covering envelope absent."
+    },
+    {
+      "code": "ROOF_SUPPORT_MISSING",
+      "members": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "message": "B1..B6 \u2192 R1..R6: six hip rafters have no validated roof deck/support framing or covering specification."
+    },
+    {
+      "code": "FOUNDATION_DESIGN_UNVERIFIED",
+      "members": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "FT1",
+        "FT2",
+        "FT3",
+        "FT4",
+        "FT5",
+        "FT6"
+      ],
+      "message": "P1 \u2192 FT1 through P6 \u2192 FT6: provisional pier sizes lack bearing/uplift/embedment/reinforcement/anchor verification."
+    }
+  ],
+  "evidence_path": "/Users/richardfremmerlid/Projects/garden-structure-designer/.worktrees/10ft-yellow-cedar-gazebo/outputs/10ft-yellow-cedar-gazebo-cedar-roof/preflight-evidence.json",
+  "next_action": "Resolve height and finished-roof constraints in generators with failing regression tests in a separately scoped repair; obtain site load/footing verification; rerun full pipeline."
+}

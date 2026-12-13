@@ -1,0 +1,40 @@
+{
+  "schema": "garden-structure-designer/physics-validation/1.2",
+  "status": "WARNING",
+  "disclaimer": "Screening calculation only; not professional engineering certification.",
+  "source_hash": "f19fb02b33250219e51029eaf6950c406efc175c1115f9b4f38fcb656216c20d",
+  "revision_id": "668fecec-3c2e-40e0-bdb3-9279b818f2cb",
+  "revision_hash": "e2e0f539281009a2cf07c63c0ccabc6f426f281a5f503960196cb3f1901a0638",
+  "checks": [
+    {
+      "name": "post_slenderness",
+      "status": "PASS",
+      "value": 11.2,
+      "limit": 50
+    },
+    {
+      "name": "beam_deflection",
+      "status": "WARNING",
+      "value": 0.487,
+      "limit": 0.229
+    },
+    {
+      "name": "caisson_bearing",
+      "status": "PASS",
+      "value": 64.0,
+      "limit": 201.1
+    }
+  ],
+  "assumptions": [],
+  "inputs": {
+    "post_cut_length_ft": 7.5,
+    "post_width_in": 8.0,
+    "post_depth_in": 8.0,
+    "beam_width_in": 8.0,
+    "beam_depth_in": 8.0,
+    "span_ft": 4.583333333333333,
+    "caisson_diameter_in": 16.0,
+    "post_length_in": 90.0,
+    "span_in": 55.0
+  }
+}

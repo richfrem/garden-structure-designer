@@ -1,9 +1,11 @@
 from pathlib import Path
 import sys
 import pytest
+from PIL import Image
 
 sys.path.append(str(Path(__file__).parent.parent / "scripts"))
 from visual_svg_smoke_test import sheet_kind, hub_sheet_key, project_iso, detect_brace_float, detect_beam_gap
+import visual_svg_smoke_test as smoke
 
 def test_sheet_kind():
     assert sheet_kind("outputs/blueprint-plan.svg") == "blueprint"
@@ -52,3 +54,44 @@ def test_detect_beam_gap():
         "geometry": {"spans": {"beam_span_ft": 5.0}}
     }
     assert detect_beam_gap(struct) is None
+
+
+def test_ensure_png_replaces_wrong_aspect_raster_using_playwright_first(tmp_path, monkeypatch):
+    """Smoke renders must match the SVG viewport, even when a fresh Quick Look raster has wrong dimensions."""
+    svg = tmp_path / "sheet.svg"
+    png = tmp_path / "sheet.png"
+    svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"/>')
+    Image.new("RGB", (1600, 1600), "white").save(png)
+    png.touch()
+    calls = []
+
+    monkeypatch.setattr(smoke.sys, "platform", "darwin")
+    monkeypatch.setattr(smoke, "_sync_playwright", object())
+
+    def render_playwright(_sheet, destination, width, height):
+        calls.append("playwright")
+        Image.new("RGB", (width, height), "white").save(destination)
+
+    def render_qlmanage(*_args):
+        calls.append("qlmanage")
+        raise AssertionError("Quick Look must not run when Playwright is available")
+
+    monkeypatch.setattr(smoke, "_rasterize_with_playwright", render_playwright)
+    monkeypatch.setattr(smoke, "_rasterize_with_qlmanage", render_qlmanage)
+    report = {"warnings": [], "failures": []}
+
+    assert smoke._ensure_png(svg, png, str(tmp_path), 1600, 1200, report)
+    with Image.open(png) as rendered:
+        assert rendered.size == (1600, 1200)
+    assert calls == ["playwright"]
+
+
+def test_sheet_markdown_has_no_trailing_whitespace():
+    """Generated smoke reports preserve line breaks without whitespace-only diff noise."""
+    lines = smoke._sheet_markdown({
+        "sheet": "Sheet", "status": "PASS", "svg": "sheet.svg", "png": "sheet.png",
+        "metrics": {}, "failures": [], "warnings": [],
+    })
+
+    assert all(line == line.rstrip() for line in lines)
+    assert any("<br>" in line for line in lines)

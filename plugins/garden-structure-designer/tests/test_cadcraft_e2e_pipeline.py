@@ -146,7 +146,8 @@ def test_hex_pipeline_produces_all_deliverables(compiled_hex_package, hex_packag
     assert cut_list["members"]
     assert (outputs / "pergola_plan.md").exists()
     embedded = (outputs / "pergola_plan_embedded.md").read_text(encoding="utf-8")
-    assert "<svg" in embedded
+    assert "data:image/svg+xml;base64," in embedded
+    assert "<svg" not in embedded
 
     # Package manifest validation (C4/C6)
     manifest_path = outputs / "package-manifest.json"

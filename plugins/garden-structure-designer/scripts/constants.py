@@ -56,6 +56,8 @@ LAYER_COLORS: dict[str, int] = {
     "FRAMING_HUBS": 6,
     "FRAMING_BRACES": 5,
     "FOOTINGS_PIERS": 8,
+    "ROOF_DECKING": 30,
+    "ROOF_COVERING": 9,
     DIMENSION_LAYER: 2,
 }
 ROLE_LAYERS: dict[str, str] = {
@@ -65,6 +67,8 @@ ROLE_LAYERS: dict[str, str] = {
     "hub": "FRAMING_HUBS",
     "brace": "FRAMING_BRACES",
     "footing": "FOOTINGS_PIERS",
+    "roof_deck": "ROOF_DECKING",
+    "roof_covering": "ROOF_COVERING",
 }
 
 # --- CAD subprocess limits (C3) ---
@@ -83,6 +87,8 @@ SVG_SHEET_FILENAMES: tuple[str, ...] = (
 )
 FABRICATION_SUBDIR = "fabrication"
 CUT_LIST_FILENAME = "cut-list.json"
+FABRICATION_STOCK_STEP_FT = 2.0  # disclosed stock-order increment, not a cut dimension
+LEGACY_LAYOUT_ROTATION_DEG = 0.0  # historical inputs without a site orientation
 
 # --- DXF dimension standards (millimetres) ---
 DIM_OFFSET_MM = 600.0  # dimension line offset from the post extents
