@@ -1,8 +1,0 @@
-[
-  {
-    "id": "document-compiler-eval-1",
-    "prompt": "Execute document-compiler",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

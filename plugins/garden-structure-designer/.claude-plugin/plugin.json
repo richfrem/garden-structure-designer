@@ -1,6 +1,6 @@
 {
   "name": "garden-structure-designer",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Multi-agent pipeline that translates garden structure designs into professional PDF engineering documents.",
   "author": {
     "name": "Richard Fremmerlid"

@@ -1,0 +1,2901 @@
+{
+  "ok": true,
+  "elapsed_ms": 19.06,
+  "parts": {
+    "B1": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.8659831041355375,
+      "volume": 1.8659831041355375,
+      "surface_area": 12.084740423399998,
+      "bbox_min": [
+        1.0935098711861713e-05,
+        2.0992,
+        7.83333
+      ],
+      "bbox_max": [
+        3.9692630613383217,
+        4.775809268722301,
+        8.5
+      ],
+      "size": [
+        3.96925212623961,
+        2.676609268722301,
+        0.6666699999999999
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "B2": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.86601421555776,
+      "volume": 1.86601421555776,
+      "surface_area": 12.084927090999997,
+      "bbox_min": [
+        -3.9693139975349276,
+        2.0992150000000005,
+        7.83333
+      ],
+      "bbox_max": [
+        2.0000000000020412e-05,
+        4.7758131559409716,
+        8.5
+      ],
+      "size": [
+        3.9693339975349278,
+        2.676598155940971,
+        0.6666699999999999
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "B3": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.8659831041355373,
+      "volume": 1.8659831041355373,
+      "surface_area": 12.084740423399996,
+      "bbox_min": [
+        -4.3026499999350145,
+        -2.099209308059967,
+        7.83333
+      ],
+      "bbox_max": [
+        -3.6359213789980966,
+        2.09922,
+        8.5
+      ],
+      "size": [
+        0.6667286209369179,
+        4.198429308059967,
+        0.6666699999999999
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "B4": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.8659831041355357,
+      "volume": 1.8659831041355357,
+      "surface_area": 12.084740423399992,
+      "bbox_min": [
+        -3.9692630613383213,
+        -4.7758092687223,
+        7.83333
+      ],
+      "bbox_max": [
+        -1.0935098711417623e-05,
+        -2.0992,
+        8.5
+      ],
+      "size": [
+        3.96925212623961,
+        2.6766092687223,
+        0.6666699999999999
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "B5": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.86601421555776,
+      "volume": 1.86601421555776,
+      "surface_area": 12.084927090999997,
+      "bbox_min": [
+        -2.0000000000020412e-05,
+        -4.7758131559409716,
+        7.83333
+      ],
+      "bbox_max": [
+        3.9693139975349276,
+        -2.0992150000000005,
+        8.5
+      ],
+      "size": [
+        3.9693339975349278,
+        2.676598155940971,
+        0.6666699999999999
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "B6": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.8659831041355377,
+      "volume": 1.8659831041355377,
+      "surface_area": 12.0847404234,
+      "bbox_min": [
+        3.635921378998097,
+        -2.09922,
+        7.83333
+      ],
+      "bbox_max": [
+        4.3026499999350145,
+        2.099209308059967,
+        8.5
+      ],
+      "size": [
+        0.6667286209369174,
+        4.198429308059967,
+        0.6666699999999999
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "Deck1": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 2.3336331366876317,
+      "volume": 2.3336331366876317,
+      "surface_area": 30.859711177369878,
+      "bbox_min": [
+        0,
+        0,
+        8.41462769708535
+      ],
+      "bbox_max": [
+        4.5902094922352,
+        5.325477587787325,
+        11.345729870438603
+      ],
+      "size": [
+        4.5902094922352,
+        5.325477587787325,
+        2.9311021733532527
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Deck2": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 2.333633136687632,
+      "volume": 2.333633136687632,
+      "surface_area": 30.859711177369874,
+      "bbox_min": [
+        -4.590211528564888,
+        0,
+        8.41462769708535
+      ],
+      "bbox_max": [
+        6.108899408552304e-07,
+        5.325474960162714,
+        11.345729870438603
+      ],
+      "size": [
+        4.590212139454829,
+        5.325474960162714,
+        2.9311021733532527
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Deck3": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 2.3336331366876313,
+      "volume": 2.3336331366876313,
+      "surface_area": 30.859711177369878,
+      "bbox_min": [
+        -4.633786228052105,
+        -2.6250019971754592,
+        8.41462769708535
+      ],
+      "bbox_max": [
+        0,
+        2.625001174197439,
+        11.345729870438603
+      ],
+      "size": [
+        4.633786228052105,
+        5.250003171372898,
+        2.9311021733532527
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Deck4": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 2.333633136687631,
+      "volume": 2.333633136687631,
+      "surface_area": 30.859711177369878,
+      "bbox_min": [
+        -4.5902094922352,
+        -5.325477587787325,
+        8.41462769708535
+      ],
+      "bbox_max": [
+        3.214700200004116e-16,
+        0,
+        11.345729870438603
+      ],
+      "size": [
+        4.5902094922352,
+        5.325477587787325,
+        2.9311021733532527
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Deck5": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 2.333633136687632,
+      "volume": 2.333633136687632,
+      "surface_area": 30.859711177369874,
+      "bbox_min": [
+        -6.108899408552304e-07,
+        -5.325474960162714,
+        8.41462769708535
+      ],
+      "bbox_max": [
+        4.590211528564888,
+        0,
+        11.345729870438603
+      ],
+      "size": [
+        4.590212139454829,
+        5.325474960162714,
+        2.9311021733532527
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Deck6": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 2.3336331366876313,
+      "volume": 2.3336331366876313,
+      "surface_area": 30.859711177369878,
+      "bbox_min": [
+        0,
+        -2.625001174197439,
+        8.41462769708535
+      ],
+      "bbox_max": [
+        4.633786228052105,
+        2.6250019971754592,
+        11.345729870438603
+      ],
+      "size": [
+        4.633786228052105,
+        5.250003171372898,
+        2.9311021733532527
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "FT1": {
+      "verts": 48,
+      "edges": 72,
+      "faces": 26,
+      "tris": 92,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 4.4862416438569985,
+      "volume": 4.4862416438569985,
+      "surface_area": 16.3355559530327,
+      "bbox_min": [
+        3.3025800000000003,
+        1.6249800000000003,
+        -3
+      ],
+      "bbox_max": [
+        4.6359200000000005,
+        2.95832,
+        0.25
+      ],
+      "size": [
+        1.3333400000000002,
+        1.3333399999999997,
+        3.25
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 24,
+        "top": 1
+      }
+    },
+    "FT2": {
+      "verts": 48,
+      "edges": 72,
+      "faces": 26,
+      "tris": 92,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 4.4862416438569985,
+      "volume": 4.4862416438569985,
+      "surface_area": 16.335555953032703,
+      "bbox_min": [
+        -0.66665,
+        3.91669,
+        -3
+      ],
+      "bbox_max": [
+        0.66669,
+        5.25003,
+        0.25
+      ],
+      "size": [
+        1.33334,
+        1.3333399999999997,
+        3.25
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 24,
+        "top": 1
+      }
+    },
+    "FT3": {
+      "verts": 48,
+      "edges": 72,
+      "faces": 26,
+      "tris": 92,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 4.486241643856998,
+      "volume": 4.486241643856998,
+      "surface_area": 16.335555953032703,
+      "bbox_min": [
+        -4.6359900000000005,
+        1.62499,
+        -3
+      ],
+      "bbox_max": [
+        -3.3026500000000003,
+        2.9583299999999997,
+        0.25
+      ],
+      "size": [
+        1.3333400000000002,
+        1.3333399999999997,
+        3.25
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 24,
+        "top": 1
+      }
+    },
+    "FT4": {
+      "verts": 48,
+      "edges": 72,
+      "faces": 26,
+      "tris": 92,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 4.486241643856998,
+      "volume": 4.486241643856998,
+      "surface_area": 16.3355559530327,
+      "bbox_min": [
+        -4.6359200000000005,
+        -2.95832,
+        -3
+      ],
+      "bbox_max": [
+        -3.3025800000000003,
+        -1.6249800000000003,
+        0.25
+      ],
+      "size": [
+        1.3333400000000002,
+        1.3333399999999997,
+        3.25
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 24,
+        "top": 1
+      }
+    },
+    "FT5": {
+      "verts": 48,
+      "edges": 72,
+      "faces": 26,
+      "tris": 92,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 4.486241643856998,
+      "volume": 4.486241643856998,
+      "surface_area": 16.335555953032703,
+      "bbox_min": [
+        -0.66669,
+        -5.25003,
+        -3
+      ],
+      "bbox_max": [
+        0.66665,
+        -3.91669,
+        0.25
+      ],
+      "size": [
+        1.33334,
+        1.3333399999999997,
+        3.25
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 24,
+        "top": 1
+      }
+    },
+    "FT6": {
+      "verts": 48,
+      "edges": 72,
+      "faces": 26,
+      "tris": 92,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 4.4862416438569985,
+      "volume": 4.4862416438569985,
+      "surface_area": 16.3355559530327,
+      "bbox_min": [
+        3.3026500000000003,
+        -2.9583299999999997,
+        -3
+      ],
+      "bbox_max": [
+        4.6359900000000005,
+        -1.62499,
+        0.25
+      ],
+      "size": [
+        1.3333400000000002,
+        1.3333399999999997,
+        3.25
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 24,
+        "top": 1
+      }
+    },
+    "HUB": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.5588480000000013,
+      "volume": 1.5588480000000013,
+      "surface_area": 8.054044969092773,
+      "bbox_min": [
+        -0.86603,
+        -0.75,
+        9.87241
+      ],
+      "bbox_max": [
+        0.8660200000000001,
+        0.75,
+        10.672410000000001
+      ],
+      "size": [
+        1.73205,
+        1.5,
+        0.8000000000000007
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "K1A": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32408342579999966,
+      "volume": 0.32408342579999966,
+      "surface_area": 3.5741837031999983,
+      "bbox_min": [
+        2.253399867716026,
+        2.2255890973519588,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        3.91697,
+        3.378613095128115,
+        8.010072476407124
+      ],
+      "size": [
+        1.663570132283974,
+        1.153023997776156,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K1B": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.3240834258,
+      "volume": 0.3240834258,
+      "surface_area": 3.5741837031999992,
+      "bbox_min": [
+        0.0523,
+        3.4963969048718857,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        1.715870132283974,
+        4.649420902648042,
+        8.010072476407124
+      ],
+      "size": [
+        1.663570132283974,
+        1.153023997776156,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K2A": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32409842565000013,
+      "volume": 0.32409842565000013,
+      "surface_area": 3.574333702600001,
+      "bbox_min": [
+        -1.7159142027462013,
+        3.496448878712245,
+        6.281513651235635
+      ],
+      "bbox_max": [
+        -0.052205,
+        4.64944,
+        8.010076518737813
+      ],
+      "size": [
+        1.6637092027462013,
+        1.152991121287755,
+        1.7285628675021787
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K2B": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.3240984256500002,
+      "volume": 0.3240984256500002,
+      "surface_area": 3.5743337026000015,
+      "bbox_min": [
+        -3.917095,
+        2.22559,
+        6.281513651235635
+      ],
+      "bbox_max": [
+        -2.2533857972537987,
+        3.3785811212877546,
+        8.010076518737813
+      ],
+      "size": [
+        1.6637092027462015,
+        1.1529911212877546,
+        1.7285628675021787
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K3A": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32408342579999977,
+      "volume": 0.32408342579999977,
+      "surface_area": 3.5741837031999983,
+      "bbox_min": [
+        -4.13602,
+        0.4065375972783689,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        -3.80257234398424,
+        2.1350826890533656,
+        8.010072476407124
+      ],
+      "size": [
+        0.33344765601576043,
+        1.7285450917749967,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K3B": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32408342579999977,
+      "volume": 0.32408342579999977,
+      "surface_area": 3.5741837031999975,
+      "bbox_min": [
+        -4.13600765601576,
+        -2.1350726890533656,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        -3.80256,
+        -0.40652759727836885,
+        8.010072476407124
+      ],
+      "size": [
+        0.33344765601576,
+        1.7285450917749967,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K4A": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32408342579999966,
+      "volume": 0.32408342579999966,
+      "surface_area": 3.5741837031999983,
+      "bbox_min": [
+        -3.91697,
+        -3.378613095128115,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        -2.253399867716026,
+        -2.2255890973519588,
+        8.010072476407124
+      ],
+      "size": [
+        1.663570132283974,
+        1.153023997776156,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K4B": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.3240834258,
+      "volume": 0.3240834258,
+      "surface_area": 3.5741837031999992,
+      "bbox_min": [
+        -1.715870132283974,
+        -4.649420902648042,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        -0.0523,
+        -3.4963969048718857,
+        8.010072476407124
+      ],
+      "size": [
+        1.663570132283974,
+        1.153023997776156,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K5A": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32409842565000013,
+      "volume": 0.32409842565000013,
+      "surface_area": 3.574333702600001,
+      "bbox_min": [
+        0.052205,
+        -4.64944,
+        6.281513651235635
+      ],
+      "bbox_max": [
+        1.7159142027462013,
+        -3.496448878712245,
+        8.010076518737813
+      ],
+      "size": [
+        1.6637092027462013,
+        1.152991121287755,
+        1.7285628675021787
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K5B": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.3240984256500002,
+      "volume": 0.3240984256500002,
+      "surface_area": 3.5743337026000015,
+      "bbox_min": [
+        2.2533857972537987,
+        -3.3785811212877546,
+        6.281513651235635
+      ],
+      "bbox_max": [
+        3.917095,
+        -2.22559,
+        8.010076518737813
+      ],
+      "size": [
+        1.6637092027462015,
+        1.1529911212877546,
+        1.7285628675021787
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K6A": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.3240834258,
+      "volume": 0.3240834258,
+      "surface_area": 3.574183703199999,
+      "bbox_min": [
+        3.8025723439842403,
+        -2.1350826890533656,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        4.13602,
+        -0.4065375972783689,
+        8.010072476407124
+      ],
+      "size": [
+        0.33344765601576,
+        1.7285450917749967,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "K6B": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.32408342579999977,
+      "volume": 0.32408342579999977,
+      "surface_area": 3.574183703199998,
+      "bbox_min": [
+        3.80256,
+        0.40652759727836885,
+        6.281521545977787
+      ],
+      "bbox_max": [
+        4.13600765601576,
+        2.1350726890533656,
+        8.010072476407124
+      ],
+      "size": [
+        0.33344765601576,
+        1.7285450917749967,
+        1.7285509304293374
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "P1": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 3.333366666749999,
+      "volume": 3.333366666749999,
+      "surface_area": 20.888997777799997,
+      "bbox_min": [
+        3.5139068440590284,
+        1.8363018440590282,
+        0.33333
+      ],
+      "bbox_max": [
+        4.424595,
+        2.7469900000000003,
+        7.83333
+      ],
+      "size": [
+        0.9106881559409716,
+        0.9106881559409721,
+        7.5
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "P2": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 3.333366666749997,
+      "volume": 3.333366666749997,
+      "surface_area": 20.88899777779999,
+      "bbox_min": [
+        -0.45532315594097195,
+        4.128021844059028,
+        0.33333
+      ],
+      "bbox_max": [
+        0.4553649999999998,
+        5.03871,
+        7.83333
+      ],
+      "size": [
+        0.9106881559409717,
+        0.9106881559409716,
+        7.5
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "P3": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 3.333366666749999,
+      "volume": 3.333366666749999,
+      "surface_area": 20.888997777799993,
+      "bbox_min": [
+        -4.424663155940972,
+        1.8363218440590283,
+        0.33333
+      ],
+      "bbox_max": [
+        -3.513975,
+        2.7470100000000004,
+        7.83333
+      ],
+      "size": [
+        0.9106881559409721,
+        0.9106881559409721,
+        7.5
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "P4": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 3.3333666667499986,
+      "volume": 3.3333666667499986,
+      "surface_area": 20.888997777799993,
+      "bbox_min": [
+        -4.4246031559409715,
+        -2.7469981559409717,
+        0.33333
+      ],
+      "bbox_max": [
+        -3.513915,
+        -1.8363099999999997,
+        7.83333
+      ],
+      "size": [
+        0.9106881559409716,
+        0.9106881559409721,
+        7.5
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "P5": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 3.333366666749999,
+      "volume": 3.333366666749999,
+      "surface_area": 20.888997777799997,
+      "bbox_min": [
+        -0.45536315594097193,
+        -5.038708155940972,
+        0.33333
+      ],
+      "bbox_max": [
+        0.4553249999999998,
+        -4.12802,
+        7.83333
+      ],
+      "size": [
+        0.9106881559409717,
+        0.9106881559409716,
+        7.5
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "P6": {
+      "verts": 8,
+      "edges": 12,
+      "faces": 6,
+      "tris": 12,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 3.3333666667500004,
+      "volume": 3.3333666667500004,
+      "surface_area": 20.8889977778,
+      "bbox_min": [
+        3.5139768440590284,
+        -2.7470081559409714,
+        0.33333
+      ],
+      "bbox_max": [
+        4.424665,
+        -1.8363199999999995,
+        7.83333
+      ],
+      "size": [
+        0.9106881559409716,
+        0.9106881559409719,
+        7.5
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 4,
+        "top": 1
+      }
+    },
+    "R1": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.6738227361719219,
+      "volume": 0.6738227361719219,
+      "surface_area": 7.893616332030012,
+      "bbox_min": [
+        0.479169643344068,
+        0.18042961618624265,
+        7.899559315033608
+      ],
+      "bbox_max": [
+        4.546635,
+        2.72123,
+        10.807477743725387
+      ],
+      "size": [
+        4.067465356655932,
+        2.540800383813757,
+        2.9079184286917794
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "R2": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.6738227361719219,
+      "volume": 0.6738227361719219,
+      "surface_area": 7.89361633203001,
+      "bbox_min": [
+        -0.16667,
+        0.6495137280594188,
+        7.899559315033608
+      ],
+      "bbox_max": [
+        0.16666000000000028,
+        5.15377,
+        10.807477743725387
+      ],
+      "size": [
+        0.3333300000000003,
+        4.504256271940581,
+        2.9079184286917794
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "R3": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.6738227361719215,
+      "volume": 0.6738227361719215,
+      "surface_area": 7.893616332030009,
+      "bbox_min": [
+        -4.54663,
+        0.18042186402970994,
+        7.899559315033608
+      ],
+      "bbox_max": [
+        -0.4791646433440686,
+        2.721222247843467,
+        10.807477743725387
+      ],
+      "size": [
+        4.067465356655932,
+        2.540800383813757,
+        2.9079184286917794
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "R4": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.6738227361719219,
+      "volume": 0.6738227361719219,
+      "surface_area": 7.893616332030012,
+      "bbox_min": [
+        -4.546635,
+        -2.72123,
+        7.899559315033608
+      ],
+      "bbox_max": [
+        -0.479169643344068,
+        -0.18042961618624265,
+        10.807477743725387
+      ],
+      "size": [
+        4.067465356655932,
+        2.540800383813757,
+        2.9079184286917794
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "R5": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.6738227361719219,
+      "volume": 0.6738227361719219,
+      "surface_area": 7.89361633203001,
+      "bbox_min": [
+        -0.16666000000000006,
+        -5.15377,
+        7.899559315033608
+      ],
+      "bbox_max": [
+        0.1666700000000003,
+        -0.6495137280594188,
+        10.807477743725387
+      ],
+      "size": [
+        0.33333000000000035,
+        4.504256271940581,
+        2.9079184286917794
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "R6": {
+      "verts": 12,
+      "edges": 18,
+      "faces": 8,
+      "tris": 20,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 0.6738227361719215,
+      "volume": 0.6738227361719215,
+      "surface_area": 7.893616332030009,
+      "bbox_min": [
+        0.4791646433440686,
+        -2.721222247843467,
+        7.899559315033608
+      ],
+      "bbox_max": [
+        4.54663,
+        -0.18042186402970994,
+        10.807477743725387
+      ],
+      "size": [
+        4.067465356655932,
+        2.540800383813757,
+        2.9079184286917794
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 6,
+        "top": 1
+      }
+    },
+    "Roof1": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.203290524791111,
+      "volume": 1.203290524791111,
+      "surface_area": 29.476023293791336,
+      "bbox_min": [
+        0,
+        0,
+        8.61014769708535
+      ],
+      "bbox_max": [
+        4.569103201423398,
+        5.288920345707074,
+        11.472435442884104
+      ],
+      "size": [
+        4.569103201423398,
+        5.288920345707074,
+        2.862287745798753
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Roof2": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.2032905247911112,
+      "volume": 1.2032905247911112,
+      "surface_area": 29.476023293791336,
+      "bbox_min": [
+        -4.569105173636994,
+        0,
+        8.61014769708535
+      ],
+      "bbox_max": [
+        6.108899408552304e-07,
+        5.288917755099905,
+        11.472435442884104
+      ],
+      "size": [
+        4.5691057845269345,
+        5.288917755099905,
+        2.862287745798753
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Roof3": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.2032905247911128,
+      "volume": 1.2032905247911128,
+      "surface_area": 29.47602329379134,
+      "bbox_min": [
+        -4.591573582312409,
+        -2.6250019601580163,
+        8.61014769708535
+      ],
+      "bbox_max": [
+        0,
+        2.625001174197439,
+        11.472435442884104
+      ],
+      "size": [
+        4.591573582312409,
+        5.250003134355455,
+        2.862287745798753
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Roof4": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.2032905247911112,
+      "volume": 1.2032905247911112,
+      "surface_area": 29.476023293791336,
+      "bbox_min": [
+        -4.569103201423398,
+        -5.288920345707074,
+        8.61014769708535
+      ],
+      "bbox_max": [
+        3.214700200004116e-16,
+        0,
+        11.472435442884104
+      ],
+      "size": [
+        4.569103201423398,
+        5.288920345707074,
+        2.862287745798753
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Roof5": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.2032905247911112,
+      "volume": 1.2032905247911112,
+      "surface_area": 29.476023293791336,
+      "bbox_min": [
+        -6.108899408552304e-07,
+        -5.288917755099905,
+        8.61014769708535
+      ],
+      "bbox_max": [
+        4.569105173636994,
+        0,
+        11.472435442884104
+      ],
+      "size": [
+        4.5691057845269345,
+        5.288917755099905,
+        2.862287745798753
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    },
+    "Roof6": {
+      "verts": 6,
+      "edges": 9,
+      "faces": 5,
+      "tris": 8,
+      "euler": 2,
+      "genus": 0,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "signed_volume": 1.2032905247911128,
+      "volume": 1.2032905247911128,
+      "surface_area": 29.47602329379134,
+      "bbox_min": [
+        0,
+        -2.625001174197439,
+        8.61014769708535
+      ],
+      "bbox_max": [
+        4.591573582312409,
+        2.6250019601580163,
+        11.472435442884104
+      ],
+      "size": [
+        4.591573582312409,
+        5.250003134355455,
+        2.862287745798753
+      ],
+      "tags": {
+        "bottom": 1,
+        "side": 3,
+        "top": 1
+      }
+    }
+  },
+  "diff": "+B1 (vol=1.866); +B2 (vol=1.866); +B3 (vol=1.866); +B4 (vol=1.866); +B5 (vol=1.866); +B6 (vol=1.866); +Deck1 (vol=2.334); +Deck2 (vol=2.334); +Deck3 (vol=2.334); +Deck4 (vol=2.334); +Deck5 (vol=2.334); +Deck6 (vol=2.334); +FT1 (vol=4.486); +FT2 (vol=4.486); +FT3 (vol=4.486); +FT4 (vol=4.486); +FT5 (vol=4.486); +FT6 (vol=4.486); +HUB (vol=1.559); +K1A (vol=0.324); +K1B (vol=0.324); +K2A (vol=0.324); +K2B (vol=0.324); +K3A (vol=0.324); +K3B (vol=0.324); +K4A (vol=0.324); +K4B (vol=0.324); +K5A (vol=0.324); +K5B (vol=0.324); +K6A (vol=0.324); +K6B (vol=0.324); +P1 (vol=3.333); +P2 (vol=3.333); +P3 (vol=3.333); +P4 (vol=3.333); +P5 (vol=3.333); +P6 (vol=3.333); +R1 (vol=0.674); +R2 (vol=0.674); +R3 (vol=0.674); +R4 (vol=0.674); +R5 (vol=0.674); +R6 (vol=0.674); +Roof1 (vol=1.203); +Roof2 (vol=1.203); +Roof3 (vol=1.203); +Roof4 (vol=1.203); +Roof5 (vol=1.203); +Roof6 (vol=1.203)",
+  "warnings": [],
+  "text": "OK [19.06ms] parts=49 unit=ft\n- B1: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.866 bbox=[0.00,2.10,7.83]..[3.97,4.78,8.50] size=[3.97,2.68,0.67]\n  tags: bottom(1) side(4) top(1)\n- B2: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.866 bbox=[-3.97,2.10,7.83]..[0.00,4.78,8.50] size=[3.97,2.68,0.67]\n  tags: bottom(1) side(4) top(1)\n- B3: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.866 bbox=[-4.30,-2.10,7.83]..[-3.64,2.10,8.50] size=[0.67,4.20,0.67]\n  tags: bottom(1) side(4) top(1)\n- B4: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.866 bbox=[-3.97,-4.78,7.83]..[-0.00,-2.10,8.50] size=[3.97,2.68,0.67]\n  tags: bottom(1) side(4) top(1)\n- B5: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.866 bbox=[-0.00,-4.78,7.83]..[3.97,-2.10,8.50] size=[3.97,2.68,0.67]\n  tags: bottom(1) side(4) top(1)\n- B6: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.866 bbox=[3.64,-2.10,7.83]..[4.30,2.10,8.50] size=[0.67,4.20,0.67]\n  tags: bottom(1) side(4) top(1)\n- Deck1: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.334 bbox=[0.00,0.00,8.41]..[4.59,5.33,11.35] size=[4.59,5.33,2.93]\n  tags: bottom(1) side(3) top(1)\n- Deck2: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.334 bbox=[-4.59,0.00,8.41]..[0.00,5.33,11.35] size=[4.59,5.33,2.93]\n  tags: bottom(1) side(3) top(1)\n- Deck3: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.334 bbox=[-4.63,-2.63,8.41]..[0.00,2.63,11.35] size=[4.63,5.25,2.93]\n  tags: bottom(1) side(3) top(1)\n- Deck4: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.334 bbox=[-4.59,-5.33,8.41]..[0.00,0.00,11.35] size=[4.59,5.33,2.93]\n  tags: bottom(1) side(3) top(1)\n- Deck5: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.334 bbox=[-0.00,-5.33,8.41]..[4.59,0.00,11.35] size=[4.59,5.33,2.93]\n  tags: bottom(1) side(3) top(1)\n- Deck6: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.334 bbox=[0.00,-2.63,8.41]..[4.63,2.63,11.35] size=[4.63,5.25,2.93]\n  tags: bottom(1) side(3) top(1)\n- FT1: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=4.486 bbox=[3.30,1.62,-3.00]..[4.64,2.96,0.25] size=[1.33,1.33,3.25]\n  tags: bottom(1) side(24) top(1)\n- FT2: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=4.486 bbox=[-0.67,3.92,-3.00]..[0.67,5.25,0.25] size=[1.33,1.33,3.25]\n  tags: bottom(1) side(24) top(1)\n- FT3: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=4.486 bbox=[-4.64,1.62,-3.00]..[-3.30,2.96,0.25] size=[1.33,1.33,3.25]\n  tags: bottom(1) side(24) top(1)\n- FT4: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=4.486 bbox=[-4.64,-2.96,-3.00]..[-3.30,-1.62,0.25] size=[1.33,1.33,3.25]\n  tags: bottom(1) side(24) top(1)\n- FT5: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=4.486 bbox=[-0.67,-5.25,-3.00]..[0.67,-3.92,0.25] size=[1.33,1.33,3.25]\n  tags: bottom(1) side(24) top(1)\n- FT6: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=4.486 bbox=[3.30,-2.96,-3.00]..[4.64,-1.62,0.25] size=[1.33,1.33,3.25]\n  tags: bottom(1) side(24) top(1)\n- HUB: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=1.559 bbox=[-0.87,-0.75,9.87]..[0.87,0.75,10.67] size=[1.73,1.50,0.80]\n  tags: bottom(1) side(6) top(1)\n- K1A: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[2.25,2.23,6.28]..[3.92,3.38,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K1B: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[0.05,3.50,6.28]..[1.72,4.65,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K2A: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[-1.72,3.50,6.28]..[-0.05,4.65,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K2B: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[-3.92,2.23,6.28]..[-2.25,3.38,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K3A: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[-4.14,0.41,6.28]..[-3.80,2.14,8.01] size=[0.33,1.73,1.73]\n  tags: bottom(1) side(4) top(1)\n- K3B: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[-4.14,-2.14,6.28]..[-3.80,-0.41,8.01] size=[0.33,1.73,1.73]\n  tags: bottom(1) side(4) top(1)\n- K4A: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[-3.92,-3.38,6.28]..[-2.25,-2.23,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K4B: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[-1.72,-4.65,6.28]..[-0.05,-3.50,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K5A: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[0.05,-4.65,6.28]..[1.72,-3.50,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K5B: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[2.25,-3.38,6.28]..[3.92,-2.23,8.01] size=[1.66,1.15,1.73]\n  tags: bottom(1) side(4) top(1)\n- K6A: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[3.80,-2.14,6.28]..[4.14,-0.41,8.01] size=[0.33,1.73,1.73]\n  tags: bottom(1) side(4) top(1)\n- K6B: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.324 bbox=[3.80,0.41,6.28]..[4.14,2.14,8.01] size=[0.33,1.73,1.73]\n  tags: bottom(1) side(4) top(1)\n- P1: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.333 bbox=[3.51,1.84,0.33]..[4.42,2.75,7.83] size=[0.91,0.91,7.50]\n  tags: bottom(1) side(4) top(1)\n- P2: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.333 bbox=[-0.46,4.13,0.33]..[0.46,5.04,7.83] size=[0.91,0.91,7.50]\n  tags: bottom(1) side(4) top(1)\n- P3: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.333 bbox=[-4.42,1.84,0.33]..[-3.51,2.75,7.83] size=[0.91,0.91,7.50]\n  tags: bottom(1) side(4) top(1)\n- P4: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.333 bbox=[-4.42,-2.75,0.33]..[-3.51,-1.84,7.83] size=[0.91,0.91,7.50]\n  tags: bottom(1) side(4) top(1)\n- P5: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.333 bbox=[-0.46,-5.04,0.33]..[0.46,-4.13,7.83] size=[0.91,0.91,7.50]\n  tags: bottom(1) side(4) top(1)\n- P6: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.333 bbox=[3.51,-2.75,0.33]..[4.42,-1.84,7.83] size=[0.91,0.91,7.50]\n  tags: bottom(1) side(4) top(1)\n- R1: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.674 bbox=[0.48,0.18,7.90]..[4.55,2.72,10.81] size=[4.07,2.54,2.91]\n  tags: bottom(1) side(6) top(1)\n- R2: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.674 bbox=[-0.17,0.65,7.90]..[0.17,5.15,10.81] size=[0.33,4.50,2.91]\n  tags: bottom(1) side(6) top(1)\n- R3: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.674 bbox=[-4.55,0.18,7.90]..[-0.48,2.72,10.81] size=[4.07,2.54,2.91]\n  tags: bottom(1) side(6) top(1)\n- R4: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.674 bbox=[-4.55,-2.72,7.90]..[-0.48,-0.18,10.81] size=[4.07,2.54,2.91]\n  tags: bottom(1) side(6) top(1)\n- R5: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.674 bbox=[-0.17,-5.15,7.90]..[0.17,-0.65,10.81] size=[0.33,4.50,2.91]\n  tags: bottom(1) side(6) top(1)\n- R6: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=0.674 bbox=[0.48,-2.72,7.90]..[4.55,-0.18,10.81] size=[4.07,2.54,2.91]\n  tags: bottom(1) side(6) top(1)\n- Roof1: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=1.203 bbox=[0.00,0.00,8.61]..[4.57,5.29,11.47] size=[4.57,5.29,2.86]\n  tags: bottom(1) side(3) top(1)\n- Roof2: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=1.203 bbox=[-4.57,0.00,8.61]..[0.00,5.29,11.47] size=[4.57,5.29,2.86]\n  tags: bottom(1) side(3) top(1)\n- Roof3: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=1.203 bbox=[-4.59,-2.63,8.61]..[0.00,2.63,11.47] size=[4.59,5.25,2.86]\n  tags: bottom(1) side(3) top(1)\n- Roof4: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=1.203 bbox=[-4.57,-5.29,8.61]..[0.00,0.00,11.47] size=[4.57,5.29,2.86]\n  tags: bottom(1) side(3) top(1)\n- Roof5: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=1.203 bbox=[-0.00,-5.29,8.61]..[4.57,0.00,11.47] size=[4.57,5.29,2.86]\n  tags: bottom(1) side(3) top(1)\n- Roof6: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=1.203 bbox=[0.00,-2.63,8.61]..[4.59,2.63,11.47] size=[4.59,5.25,2.86]\n  tags: bottom(1) side(3) top(1)\ndiff: +B1 (vol=1.866); +B2 (vol=1.866); +B3 (vol=1.866); +B4 (vol=1.866); +B5 (vol=1.866); +B6 (vol=1.866); +Deck1 (vol=2.334); +Deck2 (vol=2.334); +Deck3 (vol=2.334); +Deck4 (vol=2.334); +Deck5 (vol=2.334); +Deck6 (vol=2.334); +FT1 (vol=4.486); +FT2 (vol=4.486); +FT3 (vol=4.486); +FT4 (vol=4.486); +FT5 (vol=4.486); +FT6 (vol=4.486); +HUB (vol=1.559); +K1A (vol=0.324); +K1B (vol=0.324); +K2A (vol=0.324); +K2B (vol=0.324); +K3A (vol=0.324); +K3B (vol=0.324); +K4A (vol=0.324); +K4B (vol=0.324); +K5A (vol=0.324); +K5B (vol=0.324); +K6A (vol=0.324); +K6B (vol=0.324); +P1 (vol=3.333); +P2 (vol=3.333); +P3 (vol=3.333); +P4 (vol=3.333); +P5 (vol=3.333); +P6 (vol=3.333); +R1 (vol=0.674); +R2 (vol=0.674); +R3 (vol=0.674); +R4 (vol=0.674); +R5 (vol=0.674); +R6 (vol=0.674); +Roof1 (vol=1.203); +Roof2 (vol=1.203); +Roof3 (vol=1.203); +Roof4 (vol=1.203); +Roof5 (vol=1.203); +Roof6 (vol=1.203)",
+  "lint": {
+    "clean": false,
+    "contacts": [
+      {
+        "a": "B1",
+        "b": "B2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "B6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "K1A",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "K1B",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "P1",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "P2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "R1",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B1",
+        "b": "R2",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "B3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "K2A",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "K2B",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "P2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "P3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "R2",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B2",
+        "b": "R3",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "B4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "K3A",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "K3B",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "P3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "P4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "R3",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B3",
+        "b": "R4",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "B5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "K4A",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "K4B",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "P4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "P5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "R4",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B4",
+        "b": "R5",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "B6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "K5A",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "K5B",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "P5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "P6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "R5",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B5",
+        "b": "R6",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B6",
+        "b": "K6A",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B6",
+        "b": "K6B",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B6",
+        "b": "P1",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B6",
+        "b": "P6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "B6",
+        "b": "R1",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "B6",
+        "b": "R6",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "Deck2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "Deck3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "Deck4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "Deck5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "Deck6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "HUB",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "R1",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck1",
+        "b": "R2",
+        "kind": "NearGap",
+        "min_distance": 1.237562211407856e-05
+      },
+      {
+        "a": "Deck1",
+        "b": "Roof1",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "Deck3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "Deck4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "Deck5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "Deck6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "HUB",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "R2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck2",
+        "b": "R3",
+        "kind": "NearGap",
+        "min_distance": 1.0100693193587082e-05
+      },
+      {
+        "a": "Deck2",
+        "b": "Roof2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck3",
+        "b": "Deck4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck3",
+        "b": "Deck5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck3",
+        "b": "Deck6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck3",
+        "b": "HUB",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck3",
+        "b": "R3",
+        "kind": "NearGap",
+        "min_distance": 1.031633733721169e-05
+      },
+      {
+        "a": "Deck3",
+        "b": "R4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck3",
+        "b": "Roof3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck4",
+        "b": "Deck5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck4",
+        "b": "Deck6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck4",
+        "b": "HUB",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck4",
+        "b": "R4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck4",
+        "b": "R5",
+        "kind": "NearGap",
+        "min_distance": 1.2375622113927736e-05
+      },
+      {
+        "a": "Deck4",
+        "b": "Roof4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck5",
+        "b": "Deck6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck5",
+        "b": "HUB",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck5",
+        "b": "R5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck5",
+        "b": "R6",
+        "kind": "NearGap",
+        "min_distance": 1.0100693193587082e-05
+      },
+      {
+        "a": "Deck5",
+        "b": "Roof5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck6",
+        "b": "HUB",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck6",
+        "b": "R1",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Deck6",
+        "b": "R6",
+        "kind": "NearGap",
+        "min_distance": 1.031633733721169e-05
+      },
+      {
+        "a": "Deck6",
+        "b": "Roof6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "HUB",
+        "b": "R1",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "HUB",
+        "b": "R2",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "HUB",
+        "b": "R3",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "HUB",
+        "b": "R4",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "HUB",
+        "b": "R5",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "HUB",
+        "b": "R6",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K1A",
+        "b": "P1",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K1B",
+        "b": "P2",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K2A",
+        "b": "P2",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K2B",
+        "b": "P3",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K3A",
+        "b": "P3",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K3B",
+        "b": "P4",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K4A",
+        "b": "P4",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K4B",
+        "b": "P5",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K5A",
+        "b": "P5",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K5B",
+        "b": "P6",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K6A",
+        "b": "P6",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "K6B",
+        "b": "P1",
+        "kind": "Intersecting",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof1",
+        "b": "Roof2",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof1",
+        "b": "Roof3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof1",
+        "b": "Roof4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof1",
+        "b": "Roof5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof1",
+        "b": "Roof6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof2",
+        "b": "Roof3",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof2",
+        "b": "Roof4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof2",
+        "b": "Roof5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof2",
+        "b": "Roof6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof3",
+        "b": "Roof4",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof3",
+        "b": "Roof5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof3",
+        "b": "Roof6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof4",
+        "b": "Roof5",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof4",
+        "b": "Roof6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      },
+      {
+        "a": "Roof5",
+        "b": "Roof6",
+        "kind": "FlushContact",
+        "min_distance": 0
+      }
+    ],
+    "critique": "lint[WARN|PART_INTERSECTION]: B1<->K1A: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B1<->K1B: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B1<->R1: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B1<->R2: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B2<->K2A: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B2<->K2B: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B2<->R2: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B2<->R3: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B3<->K3A: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B3<->K3B: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B3<->R3: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B3<->R4: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B4<->K4A: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B4<->K4B: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B4<->R4: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B4<->R5: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B5<->K5A: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B5<->K5B: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B5<->R5: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B5<->R6: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B6<->K6A: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B6<->K6B: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B6<->R1: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: B6<->R6: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|GRAZING_GAP]: Deck1<->R2: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\nlint[WARN|GRAZING_GAP]: Deck2<->R3: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\nlint[WARN|GRAZING_GAP]: Deck3<->R3: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\nlint[WARN|GRAZING_GAP]: Deck4<->R5: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\nlint[WARN|GRAZING_GAP]: Deck5<->R6: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\nlint[WARN|GRAZING_GAP]: Deck6<->R6: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\nlint[WARN|PART_INTERSECTION]: HUB<->R1: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: HUB<->R2: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: HUB<->R3: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: HUB<->R4: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: HUB<->R5: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: HUB<->R6: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K1A<->P1: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K1B<->P2: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K2A<->P2: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K2B<->P3: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K3A<->P3: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K3B<->P4: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K4A<->P4: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K4B<->P5: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K5A<->P5: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K5B<->P6: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K6A<->P6: parts volumetrically interpenetrate (add clearance or boolean-union)\nlint[WARN|PART_INTERSECTION]: K6B<->P1: parts volumetrically interpenetrate (add clearance or boolean-union)",
+    "findings": [
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B1<->K1A",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B1<->K1B",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B1<->R1",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B1<->R2",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B2<->K2A",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B2<->K2B",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B2<->R2",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B2<->R3",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B3<->K3A",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B3<->K3B",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B3<->R3",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B3<->R4",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B4<->K4A",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B4<->K4B",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B4<->R4",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B4<->R5",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B5<->K5A",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B5<->K5B",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B5<->R5",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B5<->R6",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B6<->K6A",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B6<->K6B",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B6<->R1",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "B6<->R6",
+        "severity": "warn"
+      },
+      {
+        "code": "GRAZING_GAP",
+        "message": "unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance",
+        "part": "Deck1<->R2",
+        "severity": "warn"
+      },
+      {
+        "code": "GRAZING_GAP",
+        "message": "unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance",
+        "part": "Deck2<->R3",
+        "severity": "warn"
+      },
+      {
+        "code": "GRAZING_GAP",
+        "message": "unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance",
+        "part": "Deck3<->R3",
+        "severity": "warn"
+      },
+      {
+        "code": "GRAZING_GAP",
+        "message": "unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance",
+        "part": "Deck4<->R5",
+        "severity": "warn"
+      },
+      {
+        "code": "GRAZING_GAP",
+        "message": "unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance",
+        "part": "Deck5<->R6",
+        "severity": "warn"
+      },
+      {
+        "code": "GRAZING_GAP",
+        "message": "unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance",
+        "part": "Deck6<->R6",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "HUB<->R1",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "HUB<->R2",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "HUB<->R3",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "HUB<->R4",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "HUB<->R5",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "HUB<->R6",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K1A<->P1",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K1B<->P2",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K2A<->P2",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K2B<->P3",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K3A<->P3",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K3B<->P4",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K4A<->P4",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K4B<->P5",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K5A<->P5",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K5B<->P6",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K6A<->P6",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "K6B<->P1",
+        "severity": "warn"
+      }
+    ],
+    "text": "LINT: 48 finding(s)\n- [WARN|PART_INTERSECTION] B1<->K1A: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B1<->K1B: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B1<->R1: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B1<->R2: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B2<->K2A: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B2<->K2B: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B2<->R2: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B2<->R3: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B3<->K3A: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B3<->K3B: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B3<->R3: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B3<->R4: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B4<->K4A: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B4<->K4B: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B4<->R4: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B4<->R5: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B5<->K5A: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B5<->K5B: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B5<->R5: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B5<->R6: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B6<->K6A: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B6<->K6B: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B6<->R1: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] B6<->R6: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|GRAZING_GAP] Deck1<->R2: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\n- [WARN|GRAZING_GAP] Deck2<->R3: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\n- [WARN|GRAZING_GAP] Deck3<->R3: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\n- [WARN|GRAZING_GAP] Deck4<->R5: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\n- [WARN|GRAZING_GAP] Deck5<->R6: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\n- [WARN|GRAZING_GAP] Deck6<->R6: unintended micro-gap (min_dist=0.00001); seat flush with on()/align() or widen clearance\n- [WARN|PART_INTERSECTION] HUB<->R1: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] HUB<->R2: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] HUB<->R3: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] HUB<->R4: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] HUB<->R5: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] HUB<->R6: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K1A<->P1: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K1B<->P2: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K2A<->P2: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K2B<->P3: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K3A<->P3: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K3B<->P4: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K4A<->P4: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K4B<->P5: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K5A<->P5: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K5B<->P6: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K6A<->P6: parts volumetrically interpenetrate (add clearance or boolean-union)\n- [WARN|PART_INTERSECTION] K6B<->P1: parts volumetrically interpenetrate (add clearance or boolean-union)\ncontacts: B1<->B2=CONTACT, B1<->B6=CONTACT, B1<->K1A=INTERSECTING, B1<->K1B=INTERSECTING, B1<->P1=CONTACT, B1<->P2=CONTACT, B1<->R1=INTERSECTING, B1<->R2=INTERSECTING, B2<->B3=CONTACT, B2<->K2A=INTERSECTING, B2<->K2B=INTERSECTING, B2<->P2=CONTACT, B2<->P3=CONTACT, B2<->R2=INTERSECTING, B2<->R3=INTERSECTING, B3<->B4=CONTACT, B3<->K3A=INTERSECTING, B3<->K3B=INTERSECTING, B3<->P3=CONTACT, B3<->P4=CONTACT, B3<->R3=INTERSECTING, B3<->R4=INTERSECTING, B4<->B5=CONTACT, B4<->K4A=INTERSECTING, B4<->K4B=INTERSECTING, B4<->P4=CONTACT, B4<->P5=CONTACT, B4<->R4=INTERSECTING, B4<->R5=INTERSECTING, B5<->B6=CONTACT, B5<->K5A=INTERSECTING, B5<->K5B=INTERSECTING, B5<->P5=CONTACT, B5<->P6=CONTACT, B5<->R5=INTERSECTING, B5<->R6=INTERSECTING, B6<->K6A=INTERSECTING, B6<->K6B=INTERSECTING, B6<->P1=CONTACT, B6<->P6=CONTACT, B6<->R1=INTERSECTING, B6<->R6=INTERSECTING, Deck1<->Deck2=CONTACT, Deck1<->Deck3=CONTACT, Deck1<->Deck4=CONTACT, Deck1<->Deck5=CONTACT, Deck1<->Deck6=CONTACT, Deck1<->HUB=CONTACT, Deck1<->R1=CONTACT, Deck1<->R2=NEAR_GAP(0.0000), Deck1<->Roof1=CONTACT, Deck2<->Deck3=CONTACT, Deck2<->Deck4=CONTACT, Deck2<->Deck5=CONTACT, Deck2<->Deck6=CONTACT, Deck2<->HUB=CONTACT, Deck2<->R2=CONTACT, Deck2<->R3=NEAR_GAP(0.0000), Deck2<->Roof2=CONTACT, Deck3<->Deck4=CONTACT, Deck3<->Deck5=CONTACT, Deck3<->Deck6=CONTACT, Deck3<->HUB=CONTACT, Deck3<->R3=NEAR_GAP(0.0000), Deck3<->R4=CONTACT, Deck3<->Roof3=CONTACT, Deck4<->Deck5=CONTACT, Deck4<->Deck6=CONTACT, Deck4<->HUB=CONTACT, Deck4<->R4=CONTACT, Deck4<->R5=NEAR_GAP(0.0000), Deck4<->Roof4=CONTACT, Deck5<->Deck6=CONTACT, Deck5<->HUB=CONTACT, Deck5<->R5=CONTACT, Deck5<->R6=NEAR_GAP(0.0000), Deck5<->Roof5=CONTACT, Deck6<->HUB=CONTACT, Deck6<->R1=CONTACT, Deck6<->R6=NEAR_GAP(0.0000), Deck6<->Roof6=CONTACT, HUB<->R1=INTERSECTING, HUB<->R2=INTERSECTING, HUB<->R3=INTERSECTING, HUB<->R4=INTERSECTING, HUB<->R5=INTERSECTING, HUB<->R6=INTERSECTING, K1A<->P1=INTERSECTING, K1B<->P2=INTERSECTING, K2A<->P2=INTERSECTING, K2B<->P3=INTERSECTING, K3A<->P3=INTERSECTING, K3B<->P4=INTERSECTING, K4A<->P4=INTERSECTING, K4B<->P5=INTERSECTING, K5A<->P5=INTERSECTING, K5B<->P6=INTERSECTING, K6A<->P6=INTERSECTING, K6B<->P1=INTERSECTING, Roof1<->Roof2=CONTACT, Roof1<->Roof3=CONTACT, Roof1<->Roof4=CONTACT, Roof1<->Roof5=CONTACT, Roof1<->Roof6=CONTACT, Roof2<->Roof3=CONTACT, Roof2<->Roof4=CONTACT, Roof2<->Roof5=CONTACT, Roof2<->Roof6=CONTACT, Roof3<->Roof4=CONTACT, Roof3<->Roof5=CONTACT, Roof3<->Roof6=CONTACT, Roof4<->Roof5=CONTACT, Roof4<->Roof6=CONTACT, Roof5<->Roof6=CONTACT"
+  }
+}

@@ -1,8 +1,0 @@
-[
-  {
-    "id": "shop-blueprint-generator-eval-1",
-    "prompt": "Execute shop-blueprint-generator",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

@@ -1,1 +1,0 @@
-../../../scripts/cad_scene.py

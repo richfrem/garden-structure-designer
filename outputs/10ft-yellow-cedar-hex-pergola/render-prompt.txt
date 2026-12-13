@@ -1,0 +1,28 @@
+PERGOLA TIMBER FRAME — CAD-SPEC RENDER PROMPT (HYBRID WORKFLOW)
+Project: 10ft-yellow-cedar-hex-pergola | Region: BC_SAANICH
+
+=== ABSOLUTE GEOMETRY LOCK (DO NOT MODIFY NUMBERS OR TOPOLOGY) ===
+Topology: RadialHubTopology — regular hexagon (6 sides, 6 vertices)
+Plan footprint: circumscribed radius 4.58 ft (post-to-post span across center ~ 9.17 ft)
+Corner interior angle = 120.0 deg; radial post spacing = 60.0 deg
+TOTAL POSTS = 6 (1 per vertex — NO extra perimeter posts, NO center post)
+PRIMARY BEAM RING = 6 segments forming a closed hexagon
+PRIMARY RAFTERS = 6 at 6:12 pitch, overhang 8.0 in, converging on hub (hexagonal_prism)
+SECONDARY JACK RAFTERS = 2 per roof bay (12 total), beveled into hips
+NEGATIVE GEOMETRY LOCK: NOT an octagon, NOT a pentagon
+Lumber Species: Yellow Cedar
+Posts: 8x8 full-dimension (8.0" x 8.0" actual) on 6x 16" sonotube piers with elevated metal post bases
+Beams: 8x8 full-dimension (8.0" x 8.0" actual)
+Rafters: 4x6 full-dimension (4.0" x 6.0" actual)
+TOTAL KNEE BRACES = 12 (2 per post), 4x6 full-dimension Yellow Cedar, 1.50 ft run at 45 deg
+ROOF ENVELOPE: OPEN TRELLIS — NO ROOFING PANELS, NO SHINGLES, open sky visible between rafters
+
+=== ARCHITECTURAL PHOTOGRAPHY & LIGHTING COMPOSITION ===
+Shot 1 — Hero Exterior 3/4 View (`hero_render`, ready for post-cooldown generation):
+- Camera: Eye-level 35mm architectural perspective rotated 30 deg from ~22 ft out, framing all 6 chunky 8x8 honey-blonde Alaska Yellow Cedar posts atop raised dark galvanized shoes and 16-inch cylindrical concrete piers on a circular stone flagstone patio surrounded by lush Pacific Northwest ferns and cedar fencing in crisp morning coastal daylight.
+- Roof Lattice Detail: Strictly OPEN trellis (zero shingles, zero polycarbonate, blue sky visible through every bay): 6 primary 4x6 hip rafters converging onto the central hexagonal Yellow Cedar hub plus 2 beveled 4x4 jack rafters per side bay (12 total) resting cleanly on the 6-sided 8x8 ring beam with 8-inch cantilevered overhangs, casting radial trellis shadows onto the stone patio.
+
+Shot 2 — Interior Upward Trellis & Hub Detail (`joinery_render`):
+- Camera: 24mm upward angle from inside the hexagon looking straight into the open sky trellis: 6 hip rafters terminating at the central 6-sided prism hub, 2 symmetric jack rafters framing into each hip bay, housed 8x8 beam corners, and 4x6 paired diagonal knee braces.
+
+Disclaimer: Visual concept only — construction geometry is governed by validated JSON/SVG artifacts.

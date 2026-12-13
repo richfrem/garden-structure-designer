@@ -1,8 +1,0 @@
-[
-  {
-    "id": "timber-frame-cad-eval-1",
-    "prompt": "Execute timber-frame-cad",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

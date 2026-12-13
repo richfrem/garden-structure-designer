@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT_PATH = Path(__file__).resolve().parent.parent / "scripts" / "build_cadcraft.py"
+from path_utils import find_script
+SCRIPT_PATH = find_script("build_cadcraft.py")
 
 
 @pytest.fixture(scope="module")

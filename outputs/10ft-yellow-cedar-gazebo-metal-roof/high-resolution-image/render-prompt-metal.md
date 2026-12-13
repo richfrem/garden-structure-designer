@@ -1,3 +1,0 @@
-# Metal roof concept render prompt
-
-A six-sided, open-sided yellow cedar timber gazebo with 10 ft 6 in maximum roof width with an 8 in radial eave projection beyond the 55 in post-center radius, 8 ft 6 in beam bearing, 11 ft 6 in finished peak, full-dimension 8x8 posts/beams, six 4x6 hips, twelve paired 4x6 knee braces, and six concrete pier bases. Use a dark charcoal standing-seam metal roof with six roof facets, seams from eave to peak, and metal hip caps. Show a garden and paved patio in a Pacific Northwest residential yard. Photorealistic and illustrative; keep the solved dimensions and model as the authority.

@@ -1,0 +1,7 @@
+[
+  {"query": "Run cross-artifact DXF parity, visual smoke test, and hardcode guard on outputs", "should_trigger": true},
+  {"query": "Perform adversarial red-team review on all 8 SVG drawings and cut list", "should_trigger": true},
+  {"query": "Check SVG XML validity and semantic data-role tags", "should_trigger": true},
+  {"query": "Generate lumber purchase list and budget estimate", "should_trigger": false},
+  {"query": "Run geometry_engine.py to compute roof pitch", "should_trigger": false}
+]

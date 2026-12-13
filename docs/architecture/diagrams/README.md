@@ -7,30 +7,28 @@ This directory contains formal Mermaid (`.mmd`) architecture diagrams documentin
 ## 1. System Topology & Boundary Map
 - **File**: [`cli_plugin_vendor_architecture.mmd`](cli_plugin_vendor_architecture.mmd)
 - **Description**: High-level block diagram showing the 3 distinct system layers:
-  1. **User & Conversational Agents**: `interactive-designer` and `design-orchestrator`.
-  2. **Plugin Architecture (`plugins/garden-structure-designer/`)**: Python authority over geometry, topology, drafting standards, `ExchangeWriter` port, and stage validators.
+  1. **User & Conversational Skill**: `orchestrating-garden-designs` (main-thread interview + Stages 0–8 orchestration).
+  2. **Plugin Architecture (`plugins/garden-structure-designer/.apm/`)**: 5 consolidated hub skills owning Python authority over geometry, Sculta pre-flight, topology, drafting standards, `ExchangeWriter` port, and stage validators.
   3. **Vendor Submodule (`vendor/cadcraft/`)**: Rust Cargo workspace, cross-platform build tool (`build_cadcraft.py`), and the compiled release binary (`vendor/cadcraft/target/release/cadcraft-cli`).
 
 ```mermaid
 graph TD
-    subgraph UserInterface ["User & Conversational Agents"]
+    subgraph UserInterface ["User & Conversational Skill"]
         User([User / Architect])
-        ID["interactive-designer Agent"]
-        DO["design-orchestrator Agent"]
-        User <-->|"Natural Language Prompt"| ID
-        ID -->|"Writes initial normalized spec"| StagingFile[("context/staging/structure.json<br/>(Sole Canonical Data Bus)")]
-        DO <-->|"Reads spec & coordinates stages"| StagingFile
+        Orch["orchestrating-garden-designs Skill"]
+        User <-->|"Natural Language Prompt"| Orch
+        Orch -->|"Writes normalized spec"| StagingFile[("context/staging/structure.json<br/>(Sole Canonical Data Bus)")]
     end
 
-    subgraph PluginArchitecture ["Plugin: plugins/garden-structure-designer/"]
-        PR["scripts/pipeline_runner.py"]
-        Stages["Stages 0–7 Pipeline Lifecycle"]
+    subgraph PluginArchitecture ["Plugin: plugins/garden-structure-designer/.apm/"]
+        PR["orchestrating-garden-designs/scripts/pipeline_runner.py"]
+        Stages["Stages 0–8 + Stage 3.5 Sculta Pre-Flight"]
         PR --> Stages
         
         subgraph ExchangePort ["ExchangeWriter Port Interface (C3.1)"]
-            EW["scripts/exchange_writer.py (Protocol)"]
-            CA["scripts/cadcraft_adapter.py (CLI Runner)"]
-            EA["scripts/ezdxf_adapter.py (Zero-Binary Fallback)"]
+            EW["modeling-timber-cad/scripts/exchange_writer.py (Protocol)"]
+            CA["modeling-timber-cad/scripts/cadcraft_adapter.py (CLI Runner)"]
+            EA["modeling-timber-cad/scripts/ezdxf_adapter.py (Zero-Binary Fallback)"]
             EW --> CA
             EW --> EA
         end
@@ -38,7 +36,7 @@ graph TD
     end
 
     subgraph VendorLayer ["Vendor Submodule: vendor/cadcraft/ (Rust)"]
-        BUILD["scripts/build_cadcraft.py"]
+        BUILD["modeling-timber-cad/scripts/build_cadcraft.py"]
         CLI_BIN["vendor/cadcraft/target/release/cadcraft-cli"]
         BUILD --> CLI_BIN
     end

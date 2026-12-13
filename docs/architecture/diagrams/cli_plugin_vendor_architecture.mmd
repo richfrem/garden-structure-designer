@@ -2,13 +2,11 @@ graph TD
     %% -------------------------------------------------------------
     %% 1. USER & AGENT WORKSPACE
     %% -------------------------------------------------------------
-    subgraph UserInterface ["User & Conversational Agents"]
+    subgraph UserInterface ["User & Conversational Skill"]
         User([User / Architect])
-        ID["interactive-designer Agent<br/>(Conducts interview, resolves snow/wind loads)"]
-        DO["design-orchestrator Agent<br/>(Supervises pipeline Stages 0 - 8)"]
-        User <-->|"Natural Language Prompt"| ID
-        ID -->|"Writes initial normalized spec"| StagingFile[("context/staging/structure.json<br/>(Sole Canonical Data Bus)")]
-        DO <-->|"Reads spec & coordinates stages"| StagingFile
+        Orch["orchestrating-garden-designs Skill<br/>(Main-Thread Interview + Stages 0 - 8 Controller)"]
+        User <-->|"Natural Language Prompt"| Orch
+        Orch -->|"Writes normalized spec"| StagingFile[("context/staging/structure.json<br/>(Sole Canonical Data Bus)")]
     end
 
     %% -------------------------------------------------------------
@@ -23,6 +21,7 @@ graph TD
             S1["Stage 1: geometry_engine.py<br/>(Deterministic 3D vertex math, seals geometry)"]
             S2["Stage 2: topology_compiler.py<br/>(Graph enricher, in-process seal check)"]
             S3["Stage 3: structural_physics_validator.py<br/>(L/d <= 50, L/240 deflection checks)"]
+            S35["Stage 3.5: sculta_generator.py<br/>(Sculta 3D Manifold & Intersection Pre-Flight)"]
             S4["Stage 4: render_drawings.py<br/>(Option C Dual-Path CAD Projection Engine)"]
             S4_CAD["Stage 4: export_cad.py<br/>(High-level CAD export service)"]
             S4_BREP["cad_backend_build123d.py<br/>(Parametric Solid CAD Kernel)"]
@@ -36,7 +35,7 @@ graph TD
             S5["Stage 5: run_drawing_red_team.py<br/>(Adversarial QA gate: may_claim_success)"]
             S7["Stage 7: compile_package.py<br/>(Master package assembler & PDF generator)"]
             
-            PR --> S05 --> S1 --> S2 --> S3 --> S4
+            PR --> S05 --> S1 --> S2 --> S3 --> S35 --> S4
             S4 --> S4_BREP
             S4_BREP --> S4_HLR --> S4_COMP
             S4_BREP --> S4_GLB
@@ -100,7 +99,7 @@ graph TD
     classDef vendorStyle fill:#18181b,stroke:#f97316,stroke-width:2px,color:#f8fafc;
     classDef fileStyle fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5;
 
-    class ID,DO agentStyle;
-    class S05,S1,S2,S3,S4,S4_CAD,S55,S56,S6,S5,S7,CONST,REV,TXN,EW,CA,EA,PR pluginStyle;
+    class Orch agentStyle;
+    class S05,S1,S2,S3,S35,S4,S4_CAD,S55,S56,S6,S5,S7,CONST,REV,TXN,EW,CA,EA,PR pluginStyle;
     class BUILD,CARGO,CLI_BIN,PROBE vendorStyle;
     class StagingFile,CandidateDXF,FinalPackage fileStyle;

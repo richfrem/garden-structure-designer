@@ -1,1 +1,0 @@
-../../../references/structural-domain-patterns.md

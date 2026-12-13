@@ -1,0 +1,30 @@
+GAZEBO TIMBER FRAME — CAD-SPEC RENDER PROMPT (HYBRID WORKFLOW)
+Project: 10ft-yellow-cedar-hex-gazebo | Region: BC_SAANICH
+
+=== ABSOLUTE GEOMETRY LOCK (DO NOT MODIFY NUMBERS OR TOPOLOGY) ===
+Topology: RadialHubTopology — regular hexagon (6 sides, 6 vertices)
+Plan footprint: circumscribed radius 4.58 ft (post-to-post span across center ~ 9.17 ft)
+Corner interior angle = 120.0 deg; radial post spacing = 60.0 deg
+TOTAL POSTS = 6 (1 per vertex — NO extra perimeter posts, NO center post)
+PRIMARY BEAM RING = 6 segments forming a closed hexagon
+PRIMARY RAFTERS = 6 at 6.37492939065:12 pitch, overhang 6.8 in, converging on hub (hexagonal_prism)
+SECONDARY RAFTERS = NONE — NO intermediate jack-rafter tails along the eaves (smooth soffit/eave between the 6 corner hip rafters)
+NEGATIVE GEOMETRY LOCK: NOT an octagon, NOT a pentagon
+Lumber Species: Yellow Cedar
+Posts: 8x8 full-dimension (8.0" x 8.0" actual) on 6x 16" sonotube piers with elevated metal post bases
+Beams: 8x8 full-dimension (8.0" x 8.0" actual)
+Rafters: 4x6 full-dimension (4.0" x 6.0" actual)
+TOTAL KNEE BRACES = 12 (2 per post), 4x6 full-dimension Yellow Cedar, 1.50 ft run at 45 deg
+ROOF ENVELOPE: Solid enclosed roof clad in cedar_shingles over timber decking — DO NOT omit roof covering
+
+=== ARCHITECTURAL PHOTOGRAPHY & LIGHTING COMPOSITION ===
+Shot 1 — Hero Exterior 3/4 View (`hero_render`):
+- Camera: Eye-level 35mm architectural exterior lens from ~22 ft away, rotated 30 deg so two front hexagonal corner posts frame the entrance cleanly and all 6 corner 8x8 posts on raised dark galvanized steel bases atop exposed 16-inch cylindrical concrete pier caps are clearly countable (no double posts, no center post).
+- Site & Context: Saanich, BC residential backyard; central 98-inch circular stone flagstone patio with 2 front piers seated flush in the paving and 4 rear/side piers surrounded by lush sword ferns, hostas, moss stones, and Pacific Northwest garden beds bordering a weathered cedar fence and mature Douglas fir evergreens in soft morning sunlight.
+- Material & Roof: Pale honey-blonde Alaska Yellow Cedar full-dimension rough-sawn timbers with subtle transparent oil grain and warm bevels; cleanly laid tapered Western/Yellow Cedar roof shingles matching the crisp 6-hip hexagonal pyramid roof profile with 6.8-inch cantilevered eaves.
+
+Shot 2 — Interior Joinery & Upward Apex Detail (`joinery_render`):
+- Camera: Wide 24mm interior upward angle standing near center looking toward the apex king-hub.
+- Framing: Strictly 6 primary 4x6 Yellow Cedar hip rafters radiating symmetrically (every 60 deg) into the central hexagonal prism Yellow Cedar hub block against tongue-and-groove yellow cedar roof decking boards; housed 8x8 ring beam intersections and 4x6 diagonal paired knee braces bathed in gentle coastal BC side light.
+
+Disclaimer: Visual concept only — construction geometry is governed by validated JSON/SVG artifacts.

@@ -1,8 +1,0 @@
-[
-  {
-    "id": "building-code-validator-eval-1",
-    "prompt": "Execute building-code-validator",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

@@ -1,1 +1,0 @@
-../../../scripts/cad_camera.py

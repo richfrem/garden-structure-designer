@@ -1,1 +1,0 @@
-../../../scripts/manifest_utils.py

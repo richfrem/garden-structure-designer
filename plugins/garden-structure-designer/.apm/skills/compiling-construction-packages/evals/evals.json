@@ -1,0 +1,7 @@
+[
+  {"query": "Generate carpenter cut-list.json and builder docs (assembly guide, lumber list, budget)", "should_trigger": true},
+  {"query": "Check package consistency and compile the final construction PDF", "should_trigger": true},
+  {"query": "Run Stage 6 and Stage 7 compilation on approved drawings", "should_trigger": true},
+  {"query": "Run Sculta 3D manifold pre-flight check", "should_trigger": false},
+  {"query": "Interview the user about pergola dimensions", "should_trigger": false}
+]

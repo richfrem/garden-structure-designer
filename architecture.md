@@ -1,21 +1,21 @@
 # Architecture & System Design
 
 ## Overview
-`garden-structure-designer` is an AI-native multi-agent design pipeline that converts colloquial descriptions of garden structures (pergolas, gazebos, pavilions) into professional-grade structural construction PDF packages and precision CAD blueprints.
+`garden-structure-designer` is an AI-native APM plugin (5 consolidated hub skills in `plugins/garden-structure-designer/.apm/skills/`) that converts colloquial descriptions of garden structures (pergolas, gazebos, pavilions) into professional-grade structural construction PDF packages, Sculta 3D previews, and precision CAD blueprints.
 
 The pipeline uses `context/staging/structure.json` as the sole canonical data bus.
 
 ```mermaid
 flowchart TD
-    User(["User Request"]) --> ID["interactive-designer Agent"]
-    ID -->|Normalized Spec| Staging[("context/staging/structure.json")]
-    Staging --> DO["design-orchestrator Agent"]
+    User(["User Request"]) --> DO["orchestrating-garden-designs Skill (Interview + Pipeline)"]
+    DO -->|Normalized Spec| Staging[("context/staging/structure.json")]
     DO --> S0["Stage 0: Lessons & Intent Pre-Gate"]
     S0 --> S05["Stage 0.5: Topology Intent Pre-Gate (Fail-Closed on Unsealed Spec)"]
     S05 --> S1["Stage 1: Code & Geometry Engine (Seals geometry)"]
     S1 --> S2["Stage 2: Topology Compiler & Graph Enricher (Validates & Enriches Sealed Graph)"]
     S2 --> S3["Stage 3: Structural Physics QA (L/d <= 50, L/240)"]
-    S3 --> S4["Stage 4: Option C Dual-Path 3D CAD & Drafting Engine"]
+    S3 --> S35["Stage 3.5: Sculta 3D Pre-Flight (sculta-3d --strict --critique)"]
+    S35 --> S4["Stage 4: Option C Dual-Path 3D CAD & Drafting Engine"]
     S4 --> S55["Stage 5.5: Parsed DXF Validation & Dimension Parity"]
     S55 --> S56["Stage 5.6: Visual Smoke & CV Heuristics"]
     S56 --> S6["Stage 6: Fabrication Cut-Lists & Builder Docs"]
@@ -30,11 +30,8 @@ flowchart TD
 
 ## 1. System Topology & Points of Entry
 
-### Front-Door Conversational UI
-- **`interactive-designer`**: The conversational agent. It uses progressive disclosure to interview users (*"chunky rustic gazebo with steep roof in Victoria, BC"*), resolves location wind/snow loads, translates colloquial inputs into formal constraints, and writes `context/staging/structure.json`.
-
-### Non-Interactive Orchestration Engine
-- **`design-orchestrator`**: The backend orchestrator. Drives sequential fail-closed execution across Stages 0 through 8.
+### Front-Door Conversational & Orchestration Skill
+- **`orchestrating-garden-designs`**: Stateful skill running in the main conversation thread. Conducts the progressive-disclosure intake interview (*"chunky rustic gazebo with steep roof in Victoria, BC"*), resolves location wind/snow loads via `engineering-timber-structures`, seals `context/staging/structure.json`, and drives fail-closed execution across Stages 0 through 8 (including Stage 3.5 Sculta Pre-Flight) across the 5 consolidated hub skills.
 
 ---
 
@@ -47,6 +44,7 @@ flowchart TD
 | **1** | **Building Code & Math Engine** | `building-code-validator`, `geometry_engine.py` | `geometry-calculations.json` | Exact 3D vertices, roof pitches, beam miter angles calculated. Geometry sealed (`geometry._sealed = true`). |
 | **2** | **Connections & Topology Graph Enricher** | `topology_compiler.py`, `joinery-designer` | `geometry.joints.topology` | Post-seal graph enrichment. In-process validation against dangling nodes or duplicate members. Model locked. |
 | **3** | **Physics Validation** | `structural_physics_validator.py` | `physics-validation-report.json` | $L/d \le 50$ (slenderness), $L/240$ (deflection), footing bearing PASS. |
+| **3.5** | **Sculta 3D Pre-Flight** | `sculta_generator.py` (`npx -y sculta-3d`) | `outputs/sculta-preview/{assembly.{sculta,glb,step},blueprint.svg,preview.png,sculta-critique.json}` | Watertight manifold (`ok: true`) and intersection/clearance lint in ~20 ms before Stage 4. |
 | **4** | **3D Solid Kernel & Dual-Path Drafting** | `cad_backend_build123d.py`, `cad_projection_hlr.py`, `presentation_viewer/`, `cad_export_glb.py`, `render_drawings.py` | 8 SVG sheets, `assembly.glb`, candidate DXFs | **Option C Dual-Path Engine**: Solid B-Rep assembly (`build123d`), OpenCASCADE C++ HLR vector blueprints (`blueprint-*.svg`), Three.js WebGL with >=24-bit depth testing for shaded presentations (`drawing-*.svg`), native RH_Z_UP `assembly.glb`. |
 | **5.5** | **Parsed DXF Validation** | `cross_artifact_validator.py` | Parsed DXF report | `ezdxf` parsed entity check: 1:1 member ID xdata parity, 3D bounds for SB01, 2D projected XY for SB02. |
 | **5.6** | **Visual Smoke & Computer Vision** | `visual_svg_smoke_test.py` | Visual raster report | Headless Chromium raster checks; edge/Hough transform topology match. |

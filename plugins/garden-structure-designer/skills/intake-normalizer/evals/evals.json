@@ -1,8 +1,0 @@
-[
-  {
-    "id": "intake-normalizer-eval-1",
-    "prompt": "Execute intake-normalizer",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

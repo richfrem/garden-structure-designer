@@ -261,7 +261,8 @@ def test_whole_assembly_rotation_covariance(tmp_path, gazebo_intent):
 def test_decimal_pitch_schema(filename, properties):
     """Validate decimal/integer slopes and reject invalid denominator/symbols."""
     from jsonschema import Draft7Validator
-    schema = json.loads((Path(__file__).parents[1] / "assets/schemas" / filename).read_text())
+    from path_utils import find_schema
+    schema = json.loads(find_schema(filename).read_text())
     for name in properties:
         schema = schema["properties"][name]
     validator = Draft7Validator(schema["properties"]["pitch"])
@@ -275,10 +276,11 @@ def test_decimal_pitch_schema(filename, properties):
 def test_raised_post_base_strict_schema(tmp_path, gazebo_intent):
     """Full target-generated geometry validates with raised standoff planes."""
     from jsonschema import Draft7Validator
+    from path_utils import find_schema
     path = tmp_path / "structure.json"
     path.write_text(json.dumps(gazebo_intent))
     solved = compute_from_structure(str(path))
-    schema = json.loads((Path(__file__).parents[1] / "assets/schemas/structure.schema.json").read_text())
+    schema = json.loads(find_schema("structure.schema.json").read_text())
     planes = solved["cad_constraints"]["reference_planes"]
     post_bases = [plane for plane in planes if plane["type"] == "post_base"]
     assert len(post_bases) == solved["layout"]["post_count"]
@@ -291,9 +293,22 @@ def test_raised_post_base_strict_schema(tmp_path, gazebo_intent):
 def test_raised_post_base_constraint_schema(tmp_path, gazebo_intent):
     """Raised datums remain valid when CAD constraints are exported as a mirror."""
     from jsonschema import Draft7Validator
+    from path_utils import find_schema
     path = tmp_path / "structure.json"
     path.write_text(json.dumps(gazebo_intent))
     solved = compute_from_structure(str(path))
-    schema = json.loads((Path(__file__).parents[1] / "assets/schemas/cad-constraints.schema.json").read_text())
+    schema = json.loads(find_schema("cad-constraints.schema.json").read_text())
     errors = list(Draft7Validator(schema).iter_errors(solved["cad_constraints"]))
     assert not errors, [error.message for error in errors]
+
+
+# Running Stage 1 translator before geometry_engine must not fail constraint planes under rotation.
+def test_pretranslated_rotated_constraints_recompute_cleanly(tmp_path, gazebo_intent):
+    """Pre-translating constraints with apply_rotation=True must not break compute_from_structure."""
+    from cad_language_translator import translate_to_constraints
+    translate_to_constraints(gazebo_intent, apply_rotation=True)
+    path = tmp_path / "structure.json"
+    path.write_text(json.dumps(gazebo_intent))
+    solved = compute_from_structure(str(path))
+    assert solved["geometry"]["_sealed"] is True
+    assert solved["meta"]["lifecycle"] == "GEOMETRY_SEALED"

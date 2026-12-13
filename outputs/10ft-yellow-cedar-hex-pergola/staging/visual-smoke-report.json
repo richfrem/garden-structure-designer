@@ -1,0 +1,316 @@
+{
+  "schema": "garden-structure-designer/visual-smoke-report/1.1",
+  "generated_at": "2026-12-13T04:43:56.938377+00:00",
+  "source_hash": "7f95408f56f0a5ad",
+  "revision_id": "227854a5-088c-4dd1-87ef-99440f4c28e5",
+  "revision_hash": "45de6cfef5a90de3ea499c34d8a4e36a5cb493637640ebd077867b7666d7dbe6",
+  "structure_path": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/staging/structure.json",
+  "svg_dir": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola",
+  "out_dir": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke",
+  "baseline_dir": null,
+  "status": "PASS",
+  "summary": "All sheets rendered and heuristics passed.",
+  "files": [
+    {
+      "sheet": "drawing-plan-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-plan-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-plan-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.06253020833333334,
+        "bbox_fill_ratio": 0.6945270833333334,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 4,
+          "beams": 37,
+          "rafters": 38
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 1926,
+        "hub_edge_density": 0.04826530612244898
+      },
+      "failures": [],
+      "warnings": [],
+      "hub_crop_png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-plan-view.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          440,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-elevation-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-elevation-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-elevation-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.08952447916666667,
+        "bbox_fill_ratio": 0.7788104166666666,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 15,
+          "beams": 51,
+          "rafters": 16
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 703
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-isometric-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-isometric-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-isometric-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.145640625,
+        "bbox_fill_ratio": 0.6454614583333333,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 18,
+          "beams": 34,
+          "rafters": 24
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 2822,
+        "hub_edge_density": 0.07378826530612245
+      },
+      "failures": [],
+      "warnings": [],
+      "hub_crop_png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-isometric-view.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          406,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-perspective-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-perspective-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-perspective-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.07000416666666667,
+        "bbox_fill_ratio": 0.6144057291666667,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 32,
+          "beams": 83,
+          "rafters": 117
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 3893,
+        "hub_edge_density": 0.10641581632653062
+      },
+      "failures": [],
+      "warnings": [],
+      "hub_crop_png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/drawing-perspective-view.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          406,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-plan",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-plan.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/blueprint-plan.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.0503375,
+        "bbox_fill_ratio": 0.6961479166666666,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 5,
+          "beams": 40,
+          "rafters": 75
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 3881,
+        "hub_edge_density": 0.08808673469387755
+      },
+      "failures": [],
+      "warnings": [],
+      "hub_crop_png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/blueprint-plan.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          440,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-elevation",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-elevation.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/blueprint-elevation.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.05609895833333333,
+        "bbox_fill_ratio": 0.7788104166666666,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 23,
+          "beams": 58,
+          "rafters": 43
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 1288
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-isometric",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-isometric.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/blueprint-isometric.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.06748125,
+        "bbox_fill_ratio": 0.64615625,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 39,
+          "beams": 39,
+          "rafters": 69
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 4704,
+        "hub_edge_density": 0.12420918367346939
+      },
+      "failures": [],
+      "warnings": [],
+      "hub_crop_png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/blueprint-isometric.hub.png",
+      "clip": {
+        "hub_box_px": [
+          660,
+          406,
+          280,
+          280
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-component-isolation",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-component-isolation.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/visual-smoke/blueprint-component-isolation.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.4404296875,
+        "bbox_fill_ratio": 0.9538333333333333,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 6,
+          "hub": 1,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 51,
+          "beams": 193,
+          "rafters": 43
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 697
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    }
+  ],
+  "overall_failures": [],
+  "overall_warnings": [],
+  "may_claim_success": true
+}

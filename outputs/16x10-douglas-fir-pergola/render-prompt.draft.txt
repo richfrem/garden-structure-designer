@@ -1,0 +1,24 @@
+PERGOLA TIMBER FRAME — GEOMETRY-LOCKED RENDER PROMPT DRAFT
+Project: 16x10-douglas-fir-pergola | Region: BC_SAANICH
+
+=== ABSOLUTE GEOMETRY LOCK (DO NOT MODIFY NUMBERS OR TOPOLOGY) ===
+Topology: OrthogonalGridTopology — rectangular open-frame grid (2 rows x 3 cols)
+Plan footprint: 16.0 ft x 10.0 ft outer post centerline frame
+TOTAL POSTS = 6 vertical corner/bay columns in rectangular alignment
+PRIMARY BEAMS = 6 perimeter beam segments supporting overhead framing
+PRIMARY RAFTERS = 7 parallel straight cross-rafters at 0:12 pitch, cantilevered overhang 12.0 in
+APEX HUB = NONE — NO central hub block (parallel open-bay pergola rafters)
+NEGATIVE GEOMETRY LOCK: NOT a hexagon or octagon, NO diagonal hip roof, NO extra intermediate columns
+Lumber Species: Douglas Fir
+Posts: 6x6 (5.5" x 5.5" actual) on 6x 16" sonotube piers with elevated metal post bases
+Beams: 6x12 (5.5" x 11.5" actual)
+Rafters: 4x8 (3.5" x 7.5" actual)
+TOTAL KNEE BRACES = 12 (2 per post), 4x4 Douglas Fir, 1.50 ft run at 45 deg
+ROOF ENVELOPE: OPEN TRELLIS — NO ROOFING PANELS, NO SHINGLES, open sky visible between rafters
+
+=== SCENE / CAMERA / LIGHTING REFINEMENT SLOTS (AGENT POLISH AGAINST sculta-preview/preview.png) ===
+- Shot 1 (Hero Exterior 3/4 View): Specify lens focal length, yard ground surface (pavers/flagstone/garden beds), adjacent fencing/trees, golden-hour or crisp daylight sky.
+- Shot 2 (Interior Joinery & Overhead Detail): Frame upward toward rafters, beam-to-post housing, and knee bracing cleanly showing exact rafter/brace counts.
+- Cross-check generated PNGs against sculta-preview/preview.png before saving to high-resolution-image/*_render_*.png.
+
+Disclaimer: Visual concept only — construction geometry is governed by validated JSON/SVG artifacts.

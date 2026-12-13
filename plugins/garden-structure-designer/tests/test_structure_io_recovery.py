@@ -15,7 +15,8 @@ from test_transaction_gateway import PURGE_FILES, _base_hash, _populate_derived,
 import structure_io  # type: ignore[import]  # noqa: E402
 from revision_identity import compute_revision_hash  # type: ignore[import]  # noqa: E402
 
-SCRIPTS = Path(__file__).parent.parent / "scripts"
+from path_utils import find_script
+SCRIPTS = find_script("structure_io.py").parent
 
 
 def _write_committing_journal(canonical_path: Path, old_hash: str, new_hash: str, inventory=PURGE_FILES) -> Path:
@@ -85,7 +86,7 @@ def test_file_lock_has_windows_implementation_without_fcntl(monkeypatch, tmp_pat
     fake = types.SimpleNamespace(LK_LOCK=1, LK_UNLCK=0, locking=lambda fd, mode, nbytes: calls.append(mode))
     monkeypatch.setitem(sys.modules, "fcntl", None)
     monkeypatch.setitem(sys.modules, "msvcrt", fake)
-    spec = importlib.util.spec_from_file_location("structure_io_win", SCRIPTS / "structure_io.py")
+    spec = importlib.util.spec_from_file_location("structure_io_win", find_script("structure_io.py"))
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, "structure_io_win", module)
     spec.loader.exec_module(module)

@@ -1,8 +1,0 @@
-[
-  {
-    "id": "builder-docs-generator-eval-1",
-    "prompt": "Execute builder-docs-generator",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

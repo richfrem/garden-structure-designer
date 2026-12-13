@@ -1,0 +1,259 @@
+{
+  "version": "1.5",
+  "revision_id": "5dd3341f-df30-440a-bb68-72d5422be700",
+  "revision_hash": "58656c3fb4bd210b87bb92787a055054617a957634b1975c9f3e97c3f554de5f",
+  "schema_version": "2.0",
+  "topology_family": "RadialHubTopology",
+  "artifacts": [
+    {
+      "path": "assembly-guide.md",
+      "sha256": "18eeaa2c8b63e40fb00e665f179a4bbd8867e67d3fed86a296813b16a1d9ec0c",
+      "size_bytes": 3965
+    },
+    {
+      "path": "assembly.glb",
+      "sha256": "b688fa31899a6f4f29d5acab630d03e8ba8b83aff6f3b9716803359383ab8e8c",
+      "size_bytes": 246292
+    },
+    {
+      "path": "assembly.glb.manifest.json",
+      "sha256": "15d073510b73839e12ab493a6efc84ac564270196452e8cec037a9337f7a7bcc",
+      "size_bytes": 27486
+    },
+    {
+      "path": "blueprint-component-isolation.svg",
+      "sha256": "d313aebb3580db9091f2c6f211158bcf8f7591d471fd0e51ee6e9dfcee6fa88d",
+      "size_bytes": 108126
+    },
+    {
+      "path": "blueprint-elevation.svg",
+      "sha256": "4c9e5a278b79b033a2b9bc7b7fedb0b71feeb5b230644851c29f485baaba4e05",
+      "size_bytes": 62100
+    },
+    {
+      "path": "blueprint-isometric.svg",
+      "sha256": "11a043e9fee8148d8e2e2ee165efb479e63f2a849268c36f09126a56188bb2d3",
+      "size_bytes": 88226
+    },
+    {
+      "path": "blueprint-plan.svg",
+      "sha256": "c85afa345d493fa5d736721a06149dc85a0238a7d7ba5a1bf8e19cf00361021b",
+      "size_bytes": 51530
+    },
+    {
+      "path": "budget-estimate.md",
+      "sha256": "b178093ee3005a1093d64fff61be85e9b8a7ae0e7fa2cd06f0a81d5ac4a6b60c",
+      "size_bytes": 2780
+    },
+    {
+      "path": "cad/SB01-structure.dxf",
+      "sha256": "d306006b7e6723ba94b9ad0662daeeb868bd493e9b6872f8df36b468ad0d2082",
+      "size_bytes": 177108
+    },
+    {
+      "path": "cad/SB02-plan.dxf",
+      "sha256": "eec368f25b84fd5f247ab10e2961167ff205ac577426be60ab4493657ce5191f",
+      "size_bytes": 168380
+    },
+    {
+      "path": "design-package.md",
+      "sha256": "8ccc5baced781169b379d423ebd9fb3a95b73672d01acc7b8abaf38c75a18889",
+      "size_bytes": 14437
+    },
+    {
+      "path": "design-package.pdf",
+      "sha256": "1a2e373c26d5c7341df953d7058e7880bfb90e9ae0f798d7b340ba47ae59daa5",
+      "size_bytes": 5945230
+    },
+    {
+      "path": "design-package_embedded.md",
+      "sha256": "5179b2b1e2f8a74077ba31e4a0f739b0f74a4baeea1aa7ab3274ae13dc63b694",
+      "size_bytes": 5907030
+    },
+    {
+      "path": "drawing-elevation-view.svg",
+      "sha256": "211c4f66335a35752106933822ddf640ef439d23234edf5096a293de815d029d",
+      "size_bytes": 55051
+    },
+    {
+      "path": "drawing-isometric-view.svg",
+      "sha256": "da23ecf58ec8468610f626bf0c7e69786681324bd76fb3aa03f28315f859780f",
+      "size_bytes": 96932
+    },
+    {
+      "path": "drawing-perspective-view.svg",
+      "sha256": "26e9205994dd037677f96153569d3e7e2a42701b475db65a5b43c143d7df7da9",
+      "size_bytes": 82350
+    },
+    {
+      "path": "drawing-plan-view.svg",
+      "sha256": "c376a52770ca01996f672c12e442c8cd71886d91736db3851feb584932060b99",
+      "size_bytes": 52326
+    },
+    {
+      "path": "drawing-red-team-report.md",
+      "sha256": "e6175a97360fec9a30706a1d193c2c9c6feeaade0156adcf78c930be85e3d47e",
+      "size_bytes": 4220
+    },
+    {
+      "path": "fabrication/cut-list.json",
+      "sha256": "6e6ad8c567d07c5c56ac80282851e8967140072720cbb69c592d56d009d0e9cb",
+      "size_bytes": 79939
+    },
+    {
+      "path": "high-resolution-image/hero_render_1797135845888.png",
+      "sha256": "209dcb0359b076ec75fb5733cba244aef6edad8fce91df23511ecb6715e14100",
+      "size_bytes": 2134542
+    },
+    {
+      "path": "high-resolution-image/joinery_render_1797134700319.png",
+      "sha256": "adca2fb55e8f77a16be4fb701d54c9d30704e30e9e572a16208aff8495fb3c7c",
+      "size_bytes": 1687165
+    },
+    {
+      "path": "lumber-purchase-list.md",
+      "sha256": "ef2c7e5c50a290fbb3bfa66399862c0a654b444683ee76d176f5f7e67fecc850",
+      "size_bytes": 6612
+    },
+    {
+      "path": "quality-dashboard.md",
+      "sha256": "9efcb772858aa471f46a2e9d28be979997d5539b9cdd8a2bea6da06724c04b97",
+      "size_bytes": 2515
+    },
+    {
+      "path": "render-elev.png",
+      "sha256": "5225071f3e3a5051db40d260bc2321e1c403ee70c51f44d91a897518e1624b76",
+      "size_bytes": 21201
+    },
+    {
+      "path": "render-iso.png",
+      "sha256": "cba060e4f3ce943fe3a269459ffa2ad93271e0373b5a6da149e11042e8a69ffc",
+      "size_bytes": 54211
+    },
+    {
+      "path": "render-persp.png",
+      "sha256": "891cd9f068e84fe1efcdebf05cefacdb28991539d29778a051e5c9d00397b040",
+      "size_bytes": 43279
+    },
+    {
+      "path": "render-plan.png",
+      "sha256": "25cce104091dc1219301bf076e1b2f7cf6ca72f6967ad614d52d0a4078fd171e",
+      "size_bytes": 20325
+    },
+    {
+      "path": "render-prompt.draft.txt",
+      "sha256": "1da0ea126f681f22fbf40be00027e0da8b393e3a32d8d41b727155902591721c",
+      "size_bytes": 1916
+    },
+    {
+      "path": "render-prompt.txt",
+      "sha256": "84f988e44c048d5b57285a3a6374490cae09343454d2fc28b4f8b8188b17d1a7",
+      "size_bytes": 2929
+    },
+    {
+      "path": "run-insights.json",
+      "sha256": "f2731ee844e54eb979318f6968c0f99c18b011694c19280d5192e32c26201b66",
+      "size_bytes": 108
+    },
+    {
+      "path": "sculta-preview/assembly.glb",
+      "sha256": "6c7e338b2db67659b104d15d8136f36fa0db3d3e3cc7835f1c16a530a65f8540",
+      "size_bytes": 21112
+    },
+    {
+      "path": "sculta-preview/assembly.sculta",
+      "sha256": "e64d6a9356721b30a8dc774b5581e2f5c546fc7630ca907b36c425c877df892c",
+      "size_bytes": 10895
+    },
+    {
+      "path": "sculta-preview/assembly.step",
+      "sha256": "98f06273c54050863a03f94bab4b34776246217a66c7f2e74959d4e9a798bf0c",
+      "size_bytes": 310818
+    },
+    {
+      "path": "sculta-preview/blueprint.svg",
+      "sha256": "da511b9a7cf031e29614a8791d3a7d1f421d95fcfd2b8f13f82b2583b1ea3294",
+      "size_bytes": 174398
+    },
+    {
+      "path": "sculta-preview/preview.png",
+      "sha256": "ee149b6d1d4440b92f9d4cbd96a8a3df94a674c5b51c49188c2c2118fbf80c45",
+      "size_bytes": 44227
+    },
+    {
+      "path": "sculta-preview/sculta-critique.json",
+      "sha256": "ea4d0895706e168cf717b077fdc44004547815bad9f6aebb74110caa4948423e",
+      "size_bytes": 86972
+    },
+    {
+      "path": "visual-smoke/blueprint-component-isolation.png",
+      "sha256": "a20e8eaf2c008921e4a565ed234fa4c28f7f5d2bb16fb15de10fce96c8a4fd8a",
+      "size_bytes": 221912
+    },
+    {
+      "path": "visual-smoke/blueprint-elevation.png",
+      "sha256": "246b44c70116c9a60d8e974a2dc346d936dd981b2b795a9fc4060bad67f26814",
+      "size_bytes": 108698
+    },
+    {
+      "path": "visual-smoke/blueprint-isometric.hub.png",
+      "sha256": "dfdd69d1c3827b198bdd0dc25936b7369f3c5ae2d7757035a3da083493284723",
+      "size_bytes": 28755
+    },
+    {
+      "path": "visual-smoke/blueprint-isometric.png",
+      "sha256": "0ed5b63dd3ed495cf2a89e88e600c0a278d21765e39e9d771d6d35daf3a3850a",
+      "size_bytes": 164107
+    },
+    {
+      "path": "visual-smoke/blueprint-plan.hub.png",
+      "sha256": "ff69028988e8746aea7a7bd78760667ddc3ccf72f460d1da04eeff65e5eb532e",
+      "size_bytes": 25428
+    },
+    {
+      "path": "visual-smoke/blueprint-plan.png",
+      "sha256": "85ec4aef2b86fa0f0df40d22e12c5b557223cea0e8de9ab5bc7afeda933e702c",
+      "size_bytes": 140379
+    },
+    {
+      "path": "visual-smoke/drawing-elevation-view.png",
+      "sha256": "5e41b5d5b7b95f51e523f7e62feb19bd505e5b51c0a1bbf7368e3b8e82235352",
+      "size_bytes": 88195
+    },
+    {
+      "path": "visual-smoke/drawing-isometric-view.hub.png",
+      "sha256": "a9bc6be7064190c7f8c5d7c6945949948d915d1644bcadc426f32ae33f69c396",
+      "size_bytes": 14237
+    },
+    {
+      "path": "visual-smoke/drawing-isometric-view.png",
+      "sha256": "4cab361afb86be148422a1278e91095fafc73b8b541b24d2b9697bbe97b6df71",
+      "size_bytes": 113522
+    },
+    {
+      "path": "visual-smoke/drawing-perspective-view.hub.png",
+      "sha256": "e9c592f262571c9084be1dd12c03baeb8931d7caaac41706c20708c094bb0dfa",
+      "size_bytes": 25935
+    },
+    {
+      "path": "visual-smoke/drawing-perspective-view.png",
+      "sha256": "559522287b98d6c747a5ad1ee1c2d2622a68f52e94816582a204e4d19b3b19ad",
+      "size_bytes": 101659
+    },
+    {
+      "path": "visual-smoke/drawing-plan-view.hub.png",
+      "sha256": "6b5e2da5e9341ae0967b809958e41073cd39fc82344d97bea917cf65b3a64f6e",
+      "size_bytes": 12492
+    },
+    {
+      "path": "visual-smoke/drawing-plan-view.png",
+      "sha256": "e56612e5d4fb1bedc7318f44aab821b7267802f27251c460f6cd3e80bd161d38",
+      "size_bytes": 84719
+    },
+    {
+      "path": "visual-smoke-report.md",
+      "sha256": "e318d59b0511c667da9e3bf3cfa2faeaa19d33de2a828e5d6938c5bfc40c558c",
+      "size_bytes": 8862
+    }
+  ]
+}

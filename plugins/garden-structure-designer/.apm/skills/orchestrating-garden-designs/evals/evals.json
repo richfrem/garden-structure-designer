@@ -1,0 +1,38 @@
+[
+  {
+    "query": "Design a 10ft hexagonal yellow cedar gazebo in Victoria, BC from scratch and build the full construction PDF package.",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to build a chunky timber pergola in my backyard — walk me through the design questions and generate the blueprints.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run the full garden-structure-designer pipeline on context/staging/structure.json through Sculta pre-flight, red-team QA, and PDF compilation.",
+    "should_trigger": true
+  },
+  {
+    "query": "Resume my active garden structure session from context/design-dashboard.md.",
+    "should_trigger": true
+  },
+  {
+    "query": "Let's start fresh on a new octagonal pavilion and archive the old design.",
+    "should_trigger": true
+  },
+  {
+    "query": "Only run SVG XML validation on outputs/blueprint-plan.svg without starting an interview or full pipeline.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rename a git branch and open a pull request on GitHub.",
+    "should_trigger": false
+  },
+  {
+    "query": "What time is it in Vancouver?",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit the formatting of rules/git-operations.md.",
+    "should_trigger": false
+  }
+]

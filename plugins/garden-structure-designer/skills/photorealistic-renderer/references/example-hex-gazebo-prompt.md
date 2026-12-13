@@ -1,1 +1,0 @@
-../../../references/example-hex-gazebo-prompt.md

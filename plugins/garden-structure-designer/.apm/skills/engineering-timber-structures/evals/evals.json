@@ -1,0 +1,7 @@
+[
+  {"query": "Run the structural geometry engine and physics validator on context/staging/structure.json", "should_trigger": true},
+  {"query": "Check building code snow and wind load limits for a gazebo in Victoria, BC", "should_trigger": true},
+  {"query": "Design knee bracing and joinery connections for a hexagonal pergola", "should_trigger": true},
+  {"query": "Export DXF CAD files or render SVG drawings", "should_trigger": false},
+  {"query": "Compile the final construction PDF package", "should_trigger": false}
+]

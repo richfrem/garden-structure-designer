@@ -1,0 +1,9 @@
+name: garden-structure-designer
+version: 1.4.0
+license: LicenseRef-Custom
+description: AI-native structural timber framing and garden structure design pipeline (pergolas, gazebos, pavilions) with interactive intake, Sculta 3D pre-flight, OpenCASCADE CAD, DXF/SVG blueprints, and construction PDF compilation.
+author: Richard Fremmerlid
+includes: auto
+dependencies:
+  apm: []
+  mcp: []

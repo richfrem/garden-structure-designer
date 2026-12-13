@@ -1,0 +1,2269 @@
+{
+  "schema": "garden-structure-designer/fabrication-cut-list/1.0",
+  "units": "feet",
+  "angle_units": "deg",
+  "fabrication_release": "CONCEPT_PENDING_ENGINEERED_CONNECTION_AND_FOOTING_RELEASE",
+  "generated_at": "2026-12-13T04:15:35.737313+00:00",
+  "source_hash": "42bdafe4471f9bb1",
+  "revision_id": "efdb7b08-659c-4e7c-859c-68c3ba3ee4ae",
+  "revision_hash": "2c2383ff6231a9bfafa9edab1521f80d41d6071695976e6d6f193e1aadcca04d",
+  "members": [
+    {
+      "id": "P1",
+      "role": "post",
+      "axis": {
+        "start": [
+          8.0,
+          -5.0,
+          0.0
+        ],
+        "end": [
+          8.0,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.5,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 8.5,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 5.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "P1-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              -5.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        },
+        {
+          "cut_id": "P1-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FT1",
+      "role": "footing",
+      "axis": {
+        "start": [
+          8.0,
+          -5.0,
+          -3.0
+        ],
+        "end": [
+          8.0,
+          -5.0,
+          0.33
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 3.33,
+        "order_length_ft": null,
+        "axis_length_ft": 3.33,
+        "blank_width_in": 16.0,
+        "blank_depth_in": 16.0,
+        "procurement_type": "cast_in_place_concrete"
+      },
+      "cuts": []
+    },
+    {
+      "id": "P2",
+      "role": "post",
+      "axis": {
+        "start": [
+          8.0,
+          5.0,
+          0.0
+        ],
+        "end": [
+          8.0,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.5,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 8.5,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 5.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "P2-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              5.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        },
+        {
+          "cut_id": "P2-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FT2",
+      "role": "footing",
+      "axis": {
+        "start": [
+          8.0,
+          5.0,
+          -3.0
+        ],
+        "end": [
+          8.0,
+          5.0,
+          0.33
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 3.33,
+        "order_length_ft": null,
+        "axis_length_ft": 3.33,
+        "blank_width_in": 16.0,
+        "blank_depth_in": 16.0,
+        "procurement_type": "cast_in_place_concrete"
+      },
+      "cuts": []
+    },
+    {
+      "id": "P3",
+      "role": "post",
+      "axis": {
+        "start": [
+          0.0,
+          5.0,
+          0.0
+        ],
+        "end": [
+          0.0,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.5,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 8.5,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 5.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "P3-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              5.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        },
+        {
+          "cut_id": "P3-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FT3",
+      "role": "footing",
+      "axis": {
+        "start": [
+          0.0,
+          5.0,
+          -3.0
+        ],
+        "end": [
+          0.0,
+          5.0,
+          0.33
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 3.33,
+        "order_length_ft": null,
+        "axis_length_ft": 3.33,
+        "blank_width_in": 16.0,
+        "blank_depth_in": 16.0,
+        "procurement_type": "cast_in_place_concrete"
+      },
+      "cuts": []
+    },
+    {
+      "id": "P4",
+      "role": "post",
+      "axis": {
+        "start": [
+          -8.0,
+          5.0,
+          0.0
+        ],
+        "end": [
+          -8.0,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.5,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 8.5,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 5.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "P4-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              5.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        },
+        {
+          "cut_id": "P4-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FT4",
+      "role": "footing",
+      "axis": {
+        "start": [
+          -8.0,
+          5.0,
+          -3.0
+        ],
+        "end": [
+          -8.0,
+          5.0,
+          0.33
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 3.33,
+        "order_length_ft": null,
+        "axis_length_ft": 3.33,
+        "blank_width_in": 16.0,
+        "blank_depth_in": 16.0,
+        "procurement_type": "cast_in_place_concrete"
+      },
+      "cuts": []
+    },
+    {
+      "id": "P5",
+      "role": "post",
+      "axis": {
+        "start": [
+          -8.0,
+          -5.0,
+          0.0
+        ],
+        "end": [
+          -8.0,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.5,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 8.5,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 5.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "P5-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              -5.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        },
+        {
+          "cut_id": "P5-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FT5",
+      "role": "footing",
+      "axis": {
+        "start": [
+          -8.0,
+          -5.0,
+          -3.0
+        ],
+        "end": [
+          -8.0,
+          -5.0,
+          0.33
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 3.33,
+        "order_length_ft": null,
+        "axis_length_ft": 3.33,
+        "blank_width_in": 16.0,
+        "blank_depth_in": 16.0,
+        "procurement_type": "cast_in_place_concrete"
+      },
+      "cuts": []
+    },
+    {
+      "id": "P6",
+      "role": "post",
+      "axis": {
+        "start": [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        "end": [
+          0.0,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.5,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 8.5,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 5.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "P6-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              -5.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          }
+        },
+        {
+          "cut_id": "P6-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FT6",
+      "role": "footing",
+      "axis": {
+        "start": [
+          0.0,
+          -5.0,
+          -3.0
+        ],
+        "end": [
+          0.0,
+          -5.0,
+          0.33
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 3.33,
+        "order_length_ft": null,
+        "axis_length_ft": 3.33,
+        "blank_width_in": 16.0,
+        "blank_depth_in": 16.0,
+        "procurement_type": "cast_in_place_concrete"
+      },
+      "cuts": []
+    },
+    {
+      "id": "B1",
+      "role": "beam",
+      "axis": {
+        "start": [
+          8.0,
+          -5.0,
+          8.979166
+        ],
+        "end": [
+          8.0,
+          5.0,
+          8.979166
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 10.0,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 10.0,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 11.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "B1-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              -5.0,
+              8.979166
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ]
+          },
+          "type": "beam_miter"
+        },
+        {
+          "cut_id": "B1-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              5.0,
+              8.979166
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "beam_miter"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "role": "beam",
+      "axis": {
+        "start": [
+          8.0,
+          5.0,
+          8.979166
+        ],
+        "end": [
+          0.0,
+          5.0,
+          8.979166
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.0,
+        "order_length_ft": 8.0,
+        "axis_length_ft": 8.0,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 11.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "B2-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              5.0,
+              8.979166
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "type": "beam_miter"
+        },
+        {
+          "cut_id": "B2-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              5.0,
+              8.979166
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "type": "beam_miter"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "role": "beam",
+      "axis": {
+        "start": [
+          0.0,
+          5.0,
+          8.979166
+        ],
+        "end": [
+          -8.0,
+          5.0,
+          8.979166
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.0,
+        "order_length_ft": 8.0,
+        "axis_length_ft": 8.0,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 11.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "B3-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              5.0,
+              8.979166
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "type": "beam_miter"
+        },
+        {
+          "cut_id": "B3-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              5.0,
+              8.979166
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "type": "beam_miter"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "role": "beam",
+      "axis": {
+        "start": [
+          -8.0,
+          5.0,
+          8.979166
+        ],
+        "end": [
+          -8.0,
+          -5.0,
+          8.979166
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 10.0,
+        "order_length_ft": 10.0,
+        "axis_length_ft": 10.0,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 11.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "B4-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              5.0,
+              8.979166
+            ],
+            "normal": [
+              -0.0,
+              1.0,
+              -0.0
+            ]
+          },
+          "type": "beam_miter"
+        },
+        {
+          "cut_id": "B4-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              -5.0,
+              8.979166
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "type": "beam_miter"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "role": "beam",
+      "axis": {
+        "start": [
+          -8.0,
+          -5.0,
+          8.979166
+        ],
+        "end": [
+          0.0,
+          -5.0,
+          8.979166
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.0,
+        "order_length_ft": 8.0,
+        "axis_length_ft": 8.0,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 11.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "B5-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              -5.0,
+              8.979166
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "type": "beam_miter"
+        },
+        {
+          "cut_id": "B5-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              -5.0,
+              8.979166
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "type": "beam_miter"
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "role": "beam",
+      "axis": {
+        "start": [
+          0.0,
+          -5.0,
+          8.979166
+        ],
+        "end": [
+          8.0,
+          -5.0,
+          8.979166
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 8.0,
+        "order_length_ft": 8.0,
+        "axis_length_ft": 8.0,
+        "blank_width_in": 5.5,
+        "blank_depth_in": 11.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "B6-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              -5.0,
+              8.979166
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "type": "beam_miter"
+        },
+        {
+          "cut_id": "B6-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 30.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              -5.0,
+              8.979166
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "type": "beam_miter"
+        }
+      ]
+    },
+    {
+      "id": "K1A",
+      "role": "brace",
+      "axis": {
+        "start": [
+          8.0,
+          -4.7708,
+          7.0
+        ],
+        "end": [
+          8.0,
+          -3.2708,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K1A-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              8.0,
+              -4.7708,
+              7.0
+            ],
+            "normal": [
+              0.0,
+              -0.7071067811865477,
+              -0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K1A-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              8.0,
+              -3.2708,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.7071067811865477,
+              0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K1B",
+      "role": "brace",
+      "axis": {
+        "start": [
+          8.0,
+          4.7708,
+          7.0
+        ],
+        "end": [
+          8.0,
+          3.2708,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K1B-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              8.0,
+              4.7708,
+              7.0
+            ],
+            "normal": [
+              -0.0,
+              0.7071067811865477,
+              -0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K1B-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              8.0,
+              3.2708,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              -0.7071067811865477,
+              0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K2A",
+      "role": "brace",
+      "axis": {
+        "start": [
+          7.7708,
+          5.0,
+          7.0
+        ],
+        "end": [
+          6.2708,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K2A-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              7.7708,
+              5.0,
+              7.0
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K2A-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              6.2708,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K2B",
+      "role": "brace",
+      "axis": {
+        "start": [
+          0.2292,
+          5.0,
+          7.0
+        ],
+        "end": [
+          1.7292,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K2B-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              0.2292,
+              5.0,
+              7.0
+            ],
+            "normal": [
+              -0.7071067811865476,
+              -0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K2B-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              1.7292,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K3A",
+      "role": "brace",
+      "axis": {
+        "start": [
+          -0.2292,
+          5.0,
+          7.0
+        ],
+        "end": [
+          -1.7292,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K3A-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              -0.2292,
+              5.0,
+              7.0
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K3A-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              -1.7292,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K3B",
+      "role": "brace",
+      "axis": {
+        "start": [
+          -7.7708,
+          5.0,
+          7.0
+        ],
+        "end": [
+          -6.2708,
+          5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K3B-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              -7.7708,
+              5.0,
+              7.0
+            ],
+            "normal": [
+              -0.7071067811865476,
+              -0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K3B-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              -6.2708,
+              5.0,
+              8.5
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K4A",
+      "role": "brace",
+      "axis": {
+        "start": [
+          -8.0,
+          4.7708,
+          7.0
+        ],
+        "end": [
+          -8.0,
+          3.2708,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K4A-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              -8.0,
+              4.7708,
+              7.0
+            ],
+            "normal": [
+              -0.0,
+              0.7071067811865477,
+              -0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K4A-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              -8.0,
+              3.2708,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              -0.7071067811865477,
+              0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K4B",
+      "role": "brace",
+      "axis": {
+        "start": [
+          -8.0,
+          -4.7708,
+          7.0
+        ],
+        "end": [
+          -8.0,
+          -3.2708,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K4B-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              -8.0,
+              -4.7708,
+              7.0
+            ],
+            "normal": [
+              0.0,
+              -0.7071067811865477,
+              -0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K4B-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              -8.0,
+              -3.2708,
+              8.5
+            ],
+            "normal": [
+              0.0,
+              0.7071067811865477,
+              0.7071067811865475
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K5A",
+      "role": "brace",
+      "axis": {
+        "start": [
+          -7.7708,
+          -5.0,
+          7.0
+        ],
+        "end": [
+          -6.2708,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K5A-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              -7.7708,
+              -5.0,
+              7.0
+            ],
+            "normal": [
+              -0.7071067811865476,
+              -0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K5A-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              -6.2708,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K5B",
+      "role": "brace",
+      "axis": {
+        "start": [
+          -0.2292,
+          -5.0,
+          7.0
+        ],
+        "end": [
+          -1.7292,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K5B-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              -0.2292,
+              -5.0,
+              7.0
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K5B-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              -1.7292,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K6A",
+      "role": "brace",
+      "axis": {
+        "start": [
+          0.2292,
+          -5.0,
+          7.0
+        ],
+        "end": [
+          1.7292,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K6A-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              0.2292,
+              -5.0,
+              7.0
+            ],
+            "normal": [
+              -0.7071067811865476,
+              -0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K6A-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              1.7292,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "K6B",
+      "role": "brace",
+      "axis": {
+        "start": [
+          7.7708,
+          -5.0,
+          7.0
+        ],
+        "end": [
+          6.2708,
+          -5.0,
+          8.5
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 2.12132,
+        "order_length_ft": 4.0,
+        "axis_length_ft": 2.12132,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 3.5,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "K6B-START",
+          "end": "start",
+          "angles": null,
+          "plane": {
+            "point": [
+              7.7708,
+              -5.0,
+              7.0
+            ],
+            "normal": [
+              0.7071067811865476,
+              0.0,
+              -0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "post",
+          "status": "pending_engineered_connection_release"
+        },
+        {
+          "cut_id": "K6B-END",
+          "end": "end",
+          "angles": null,
+          "plane": {
+            "point": [
+              6.2708,
+              -5.0,
+              8.5
+            ],
+            "normal": [
+              -0.7071067811865476,
+              0.0,
+              0.7071067811865476
+            ]
+          },
+          "type": "joint_template_required",
+          "mates_to": "beam",
+          "status": "pending_engineered_connection_release"
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          -8.0,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          -8.0,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R1-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R1-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -8.0,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    },
+    {
+      "id": "R2",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          -5.3333,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          -5.3333,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R2-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -5.3333,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R2-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -5.3333,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    },
+    {
+      "id": "R3",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          -2.6667,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          -2.6667,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R3-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -2.6667,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R3-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              -2.6667,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    },
+    {
+      "id": "R4",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          0.0,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          0.0,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R4-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R4-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              0.0,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    },
+    {
+      "id": "R5",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          2.6667,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          2.6667,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R5-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              2.6667,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R5-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              2.6667,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    },
+    {
+      "id": "R6",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          5.3333,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          5.3333,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R6-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              5.3333,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R6-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              5.3333,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    },
+    {
+      "id": "R7",
+      "role": "rafter_primary",
+      "axis": {
+        "start": [
+          8.0,
+          -6.0,
+          9.875
+        ],
+        "end": [
+          8.0,
+          6.0,
+          9.875
+        ]
+      },
+      "stock": {
+        "cut_length_ft": 12.0,
+        "order_length_ft": 12.0,
+        "axis_length_ft": 12.0,
+        "blank_width_in": 3.5,
+        "blank_depth_in": 5.000004,
+        "procurement_type": "timber_blank"
+      },
+      "cuts": [
+        {
+          "cut_id": "R7-START",
+          "end": "start",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              -6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          },
+          "type": "plumb_cut"
+        },
+        {
+          "cut_id": "R7-END",
+          "end": "end",
+          "angles": {
+            "miter_deg": 0.0,
+            "bevel_deg": 0.0
+          },
+          "plane": {
+            "point": [
+              8.0,
+              6.0,
+              9.875
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "type": "compound_miter"
+        }
+      ],
+      "backing": {
+        "angle_deg": 0.0,
+        "drop_in": 0.0,
+        "instruction": "Back both upper arrises to the adjacent roof-face planes; retain the centre ridge."
+      }
+    }
+  ]
+}

@@ -1,1 +1,0 @@
-../../../references/revision-mode.md

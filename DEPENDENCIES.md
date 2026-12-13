@@ -12,9 +12,9 @@ This document highlights the third-generation language (3GL) toolchains, system 
 |---|---|---|---|---|
 | **Python** | `3.11+` | `3.13+` | Core deterministic math, geometry engine, B-Rep modeling, Stage 0–8 lifecycle | `python3 --version` |
 | **Rust / Cargo** | `1.75+` | `1.80+` | Compiling headless `cadcraft-cli` binary from `vendor/cadcraft` submodule | `cargo --version` |
-| **Node.js** | `18.0+` | `20.0+` / `26.0+` | Headless WebGL capture loopback, `npx md-to-pdf` document compilation | `node -v` |
-| **npm / npx** | `9.0+` | `10.0+` | Package execution for `md-to-pdf` | `npx --version` |
-| **Chromium** (via Playwright) | Stable | Managed by Playwright | Headless Chromium execution for WebGL depth testing & SVG computer-vision checks | `python3 -m playwright install --with-deps chromium` |
+| **Node.js** | `18.0+` | `20.0+` / `26.0+` | `npx -y sculta-3d` (Stage 3.5 3D pre-flight), `npx md-to-pdf` PDF compilation | `node -v` |
+| **npm / npx** | `9.0+` | `10.0+` | Headless `sculta-3d` WASM CLI/MCP & `md-to-pdf` execution | `npx --version` |
+| **Google Chrome / Chromium** | Stable | System Chrome | PDF rendering (`md-to-pdf`) & optional interactive WebGL viewing (`presentation_viewer/`) | `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --version` |
 
 ---
 
@@ -36,7 +36,7 @@ This document highlights the third-generation language (3GL) toolchains, system 
   git submodule update --init --recursive
 
   # Build the release binary
-  python3 scripts/build_cadcraft.py
+  python3 plugins/garden-structure-designer/.apm/skills/modeling-timber-cad/scripts/build_cadcraft.py
   # Or natively via cargo:
   cargo build --locked --release -p cadcraft-cli --manifest-path vendor/cadcraft/Cargo.toml
   ```

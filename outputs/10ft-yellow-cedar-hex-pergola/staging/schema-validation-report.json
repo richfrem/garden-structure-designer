@@ -1,0 +1,16 @@
+{
+  "schema": "garden-structure-designer/schema-validation-report/1.1",
+  "status": "PASS",
+  "source_hash": "7f95408f56f0a5ad",
+  "revision_id": "227854a5-088c-4dd1-87ef-99440f4c28e5",
+  "revision_hash": "780ef77142d7861b5fa251798ff2a4c6bbb537b9d6729855f447ec52a4083ef9",
+  "files": [
+    {
+      "path": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/staging/structure.json",
+      "schema": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/plugins/garden-structure-designer/.apm/skills/orchestrating-garden-designs/assets/schemas/structure.schema.json",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

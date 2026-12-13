@@ -275,3 +275,24 @@ def test_structure_without_braces_does_not_need_post_or_layout_sections():
 
     structure = {"geometry": {"joints": {"resolved_model": {"members": [{"id": "P1", "role": "post"}]}}}}
     assert _structure_warnings(_Scene(), structure) == []
+
+
+def test_rectangular_grid_braces_produce_no_radial_warnings(tmp_path):
+    """Orthogonal rectangular pergola brace feet seated on rectangular posts should not trigger circular radius warnings."""
+    if str(Path(__file__).parent) not in sys.path:
+        sys.path.insert(0, str(Path(__file__).parent))
+    from test_geometry_engine import STRUCTURE_SEED
+    from geometry_engine import compute_from_structure
+    seed = copy.deepcopy(STRUCTURE_SEED)
+    seed["meta"]["topology_family"] = "OrthogonalGridTopology"
+    seed["structure"] = {"type": "pergola", "shape": "rectangle", "sides": 4}
+    seed["layout"].update({"shape": "rectangle", "length_ft": 16.0, "width_ft": 10.0, "post_count": 6})
+    seed["roof"]["pitch"] = "0:12"
+    seed["roof"]["primary_rafters"]["count"] = 7
+    seed["hub"] = {"type": "none", "radius_min_ft": 0.0}
+    p = tmp_path / "pergola.json"
+    p.write_text(json.dumps(seed))
+    solved = compute_from_structure(str(p))
+    errors, warnings = validate_connections(build_structure_scene(solved, False), solved)
+    assert errors == []
+    assert not any("brace_foot" in w for w in warnings), f"Unexpected brace_foot warnings: {warnings}"

@@ -253,3 +253,13 @@ def test_assert_raises_with_multiple_failures():
 
 def test_assert_passes_on_valid_structure():
     assert_connections_valid(VALID_STRUCTURE)   # must not raise
+
+
+def test_hub_none_skips_hub_radius_check():
+    """When hub.type is 'none', hub_radius_within_beam_ring skips instead of failing on hub_radius_ft == 0."""
+    s = copy.deepcopy(VALID_STRUCTURE)
+    s["hub"] = {"type": "none", "radius_min_ft": 0.0}
+    s["geometry"]["hub_radius_ft"] = 0.0
+    results = solve_connections(s)
+    hub_r = next(r for r in results if r["name"] == "hub_radius_within_beam_ring")
+    assert hub_r["status"] == "SKIP"
