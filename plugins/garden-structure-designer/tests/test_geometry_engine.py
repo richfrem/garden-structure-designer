@@ -157,3 +157,24 @@ def test_flat_pitch_0_12(tmp_path):
     assert data["geometry"]["_sealed"] is True
     assert data["geometry"]["roof_rise"]["rise_ft"] == 0.0
 
+
+def test_pitched_rafter_tail_not_inverted(tmp_path):
+    """Pitched rafter tail bottom vertex (v5) must sit below top vertex (v0), never above it."""
+    import copy
+    seed = copy.deepcopy(STRUCTURE_SEED)
+    seed["roof"]["pitch"] = "5:12"
+    seed["roof"]["primary_rafters"]["overhang_ft"] = 1.5
+    p = tmp_path / "structure.json"
+    p.write_text(json.dumps(seed))
+    compute_from_structure(str(p))
+    data = json.loads(p.read_text())
+    rafters = [
+        m for m in data["geometry"]["joints"]["resolved_model"]["members"]
+        if m["role"] == "rafter"
+    ]
+    assert rafters
+    for r in rafters:
+        verts = r["vertices"]
+        assert verts[5][2] < verts[0][2], f"{r['id']} tail bottom {verts[5][2]} >= top {verts[0][2]}"
+
+

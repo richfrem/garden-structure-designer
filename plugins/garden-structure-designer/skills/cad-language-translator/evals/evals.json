@@ -1,8 +1,0 @@
-[
-  {
-    "id": "cad-language-translator-eval-1",
-    "prompt": "Execute cad-language-translator",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

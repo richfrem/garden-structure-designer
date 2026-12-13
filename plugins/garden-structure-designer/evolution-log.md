@@ -33,11 +33,11 @@
 - **Tier**: Tier 2 (Failure / Refactor)
 - **Target**: `builder_docs_compiler.py`, `compile_package.py`, `hardcode_guard.py`, full script suite (46 files)
 - **Outcome**:
-  - Eliminated ad-hoc inline Python scripts by creating first-class CLI utilities: [`builder_docs_compiler.py`](file:///Users/richardfremmerlid/Projects/garden-structure-designer/plugins/garden-structure-designer/scripts/builder_docs_compiler.py) and [`compile_package.py`](file:///Users/richardfremmerlid/Projects/garden-structure-designer/plugins/garden-structure-designer/scripts/compile_package.py) with dedicated unit tests in `tests/test_builder_docs_compiler.py` and `tests/test_compile_package.py`.
-  - Implemented and executed AST static scanner [`hardcode_guard.py`](file:///Users/richardfremmerlid/Projects/garden-structure-designer/plugins/garden-structure-designer/scripts/hardcode_guard.py) across all 46 Python scripts, fixing all 18 AST `.get(..., <literal>)` fallback violations to achieve 100% fail-closed data-driven geometry compliance per `.agent/rules/data-driven-declarative.md`.
+  - Eliminated ad-hoc inline Python scripts by creating first-class CLI utilities: `builder_docs_compiler.py` and `compile_package.py` with dedicated unit tests in `tests/test_builder_docs_compiler.py` and `tests/test_compile_package.py`.
+  - Implemented and executed AST static scanner `hardcode_guard.py` across all 46 Python scripts, fixing all 18 AST `.get(..., <literal>)` fallback violations to achieve 100% fail-closed data-driven geometry compliance per `.agent/rules/data-driven-declarative.md`.
   - Fixed lifecycle section assertion in `cad_language_translator.py`, CLI defaults in `load_applicable_lessons.py`, `cut_list_engine.py`, and `structural_physics_validator.py`, and unified `structure.json` geometry support in `assembly_guide_validator.py`.
   - Full suite of 139 unit/integration tests passing (100% PASS).
-  - Executed full Stages 0–8 pipeline: Physics PASS, Drawing Content PASS, Adversarial Red-Team PASS (`may_claim_success: true`), Assembly Guide PASSED ✓, Master Embedded Document compiled to [`outputs/pergola_plan_embedded.md`](file:///Users/richardfremmerlid/Projects/garden-structure-designer/outputs/pergola_plan_embedded.md), and dynamic [`outputs/quality-dashboard.md`](file:///Users/richardfremmerlid/Projects/garden-structure-designer/outputs/quality-dashboard.md) updated to COMPLETED.---
+  - Executed full Stages 0–8 pipeline: Physics PASS, Drawing Content PASS, Adversarial Red-Team PASS (`may_claim_success: true`), Assembly Guide PASSED ✓, Master Embedded Document compiled to `outputs/pergola_plan_embedded.md`, and dynamic `outputs/quality-dashboard.md` updated to COMPLETED.---
 
 ## [2026-08-16] Multi-Project Archive Isolation & Rectangular Flat Pergola Geometry Evolution
 - **Tier**: Tier 2 (Failure / Refactor)
@@ -61,4 +61,17 @@
   - Aligned builder documents with schema-authoritative `intent.jurisdiction` and declared footing diameter/depth/grade; added regression coverage.
   - Geometry, topology, physics, connection, SVG, DXF, fabrication, builder-doc, and cross-artifact stages passed for the new hex pergola.
   - Visual evidence remained blocked after Quick Look, Playwright, and CairoSVG attempts failed in the managed runtime. The pipeline halted before red-team approval and package compilation; see `references/map-debt.md`.
+
+## [2026-12-12] 5-Hub APM Consolidation, Sculta Pre-Flight, Hybrid Prompt Cover PDFs & Multi-Topology Verification
+
+- **Tier**: Tier 3 (Architecture / Feature / Verification)
+- **Target**: `apm.yml`, 5 consolidated `.apm/skills/` hubs, `geometry_engine.py`, `validate_intent.py`, `structure.schema.json`, `constraint_solver.py`, `validate_connections.py`, `visual_svg_smoke_test.py`, `render_prompt_builder.py`, `compile_package.py`
+- **Outcome**:
+  - Consolidated 16 skills / 66 scripts / 9 references / 10 schemas into 5 symlink-free gerund hubs under `.apm/skills/` with `apm.yml` (`version: 1.4.0`), isolated `.apm/agents/`, and project-scoped `INSTALL.md`.
+  - Integrated `sculta-3d` Stage 3.5 (`sculta_generator.py --strict --critique`), verifying watertight manifolds in ~19–23 ms across all parts before heavy CAD export.
+  - Fixed rotated-constraint ordering in `geometry_engine.py` (`apply_rotation=False` refresh prior to symmetric rotation) and default staging path in `validate_topology_intent.py`.
+  - Fixed `OrthogonalGridTopology` gaps for `hub.type: "none"` (`validate_intent.py`, `structure.schema.json`, `constraint_solver.py`), nearest-post brace-foot checks (`validate_connections.py`), and axis-aligned plan-view rafters (`visual_svg_smoke_test.py`).
+  - Added deterministic geometry-locked `render_prompt_builder.py` (hybrid `.py` draft + agent polish) and Page 1 Front Cover PDF layout in `compile_package.py` (supporting both AI `hero_render_*` concepts and geometry-exact `cad_iso_render_*` CAD covers via `--recompose`).
+  - Verified three contrasting full Stage 0–8 packages in `outputs/`: `10ft-yellow-cedar-hex-gazebo`, `16x10-douglas-fir-pergola`, and `10ft-yellow-cedar-hex-pergola`.
+
 

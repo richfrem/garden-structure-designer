@@ -1,0 +1,266 @@
+{
+  "schema": "garden-structure-designer/visual-smoke-report/1.1",
+  "generated_at": "2026-12-13T04:17:15.576797+00:00",
+  "source_hash": "42bdafe4471f9bb1",
+  "revision_id": "efdb7b08-659c-4e7c-859c-68c3ba3ee4ae",
+  "revision_hash": "2c2383ff6231a9bfafa9edab1521f80d41d6071695976e6d6f193e1aadcca04d",
+  "structure_path": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/staging/structure.json",
+  "svg_dir": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola",
+  "out_dir": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke",
+  "baseline_dir": null,
+  "status": "PASS",
+  "summary": "All sheets rendered and heuristics passed.",
+  "files": [
+    {
+      "sheet": "drawing-plan-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/drawing-plan-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/drawing-plan-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.0507859375,
+        "bbox_fill_ratio": 0.6758875,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 10,
+          "beams": 40,
+          "rafters": 0
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 432
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-elevation-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/drawing-elevation-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/drawing-elevation-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.05242760416666667,
+        "bbox_fill_ratio": 0.709925,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 15,
+          "beams": 46,
+          "rafters": 6
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 516
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-isometric-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/drawing-isometric-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/drawing-isometric-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.1545515625,
+        "bbox_fill_ratio": 0.7650734375,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 11,
+          "beams": 33,
+          "rafters": 59
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 2560
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "drawing-perspective-view",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/drawing-perspective-view.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/drawing-perspective-view.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.07216145833333333,
+        "bbox_fill_ratio": 0.6206755208333333,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 19,
+          "beams": 70,
+          "rafters": 122
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 3551
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-plan",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/blueprint-plan.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/blueprint-plan.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.05270520833333334,
+        "bbox_fill_ratio": 0.6775083333333334,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 20,
+          "beams": 35,
+          "rafters": 0
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 823
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-elevation",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/blueprint-elevation.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/blueprint-elevation.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.045053125,
+        "bbox_fill_ratio": 0.709925,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 19,
+          "beams": 44,
+          "rafters": 7
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 914
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-isometric",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/blueprint-isometric.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/blueprint-isometric.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.07192708333333334,
+        "bbox_fill_ratio": 0.7665348958333333,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 26,
+          "beams": 30,
+          "rafters": 80
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 4396
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    },
+    {
+      "sheet": "blueprint-component-isolation",
+      "svg": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/blueprint-component-isolation.svg",
+      "png": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/visual-smoke/blueprint-component-isolation.png",
+      "metrics": {
+        "viewport_px": [
+          1600,
+          1200
+        ],
+        "non_bg_ratio": 0.4353447916666667,
+        "bbox_fill_ratio": 0.9538333333333333,
+        "top_left_clustered": false,
+        "expected_topology": {
+          "posts": 6,
+          "beams": 6,
+          "rafters": 7,
+          "hub": 0,
+          "braces": 12
+        },
+        "detected_components": {
+          "posts": 30,
+          "beams": 115,
+          "rafters": 69
+        },
+        "cv_content_ratio": 1.0,
+        "cv_hub_density": 1043
+      },
+      "failures": [],
+      "warnings": [],
+      "status": "PASS"
+    }
+  ],
+  "overall_failures": [],
+  "overall_warnings": [],
+  "may_claim_success": true
+}

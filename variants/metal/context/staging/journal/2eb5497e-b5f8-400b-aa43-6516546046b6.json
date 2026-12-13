@@ -1,8 +1,0 @@
-{
-  "txn_id": "2eb5497e-b5f8-400b-aa43-6516546046b6",
-  "state": "COMMITTED",
-  "old_hash": "616255015f8b3896969554ce46c598fcbe0f715fb4d291d5c6650cccbb138371",
-  "new_hash": "e63df689f5f0a1b3df9fd7a8134e3460b37f3fcc8efbb00f92d85b105ddbaa44",
-  "candidate_digest": "4c3a9c40e8f0b6f9b4fd2a00d42121d0f0defa8fa1170cbae24c4f5af807e5c4",
-  "invalidation_inventory": []
-}

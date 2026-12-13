@@ -1,0 +1,16 @@
+{
+  "schema": "garden-structure-designer/schema-validation-report/1.1",
+  "status": "PASS",
+  "source_hash": "42bdafe4471f9bb1",
+  "revision_id": "efdb7b08-659c-4e7c-859c-68c3ba3ee4ae",
+  "revision_hash": "2c2383ff6231a9bfafa9edab1521f80d41d6071695976e6d6f193e1aadcca04d",
+  "files": [
+    {
+      "path": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/16x10-douglas-fir-pergola/staging/structure.json",
+      "schema": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/plugins/garden-structure-designer/.apm/skills/orchestrating-garden-designs/assets/schemas/structure.schema.json",
+      "status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

@@ -1,8 +1,0 @@
-[
-  {
-    "id": "photorealistic-renderer-eval-1",
-    "prompt": "Execute photorealistic-renderer",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

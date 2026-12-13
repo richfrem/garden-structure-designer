@@ -1,1 +1,0 @@
-../../../scripts/evidence_registry.py

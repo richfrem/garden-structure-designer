@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from structural_physics_validator import validate  # type: ignore[import]  # noqa: E402
 
-SCRIPTS = Path(__file__).parent.parent / "scripts"
+from path_utils import find_script, subprocess_env
 
 MODEL = {
     "meta": {"schema_version": "2.0", "source_hash": "src-1", "revision_id": "rev-1", "revision_hash": "hash-1"},
@@ -80,10 +80,10 @@ def test_defaulted_pitch_requires_engineer_review():
 def test_cli_exit_codes_and_report_file(tmp_path):
     path = tmp_path / "structure.json"
     path.write_text(json.dumps(MODEL))
-    ok = subprocess.run([sys.executable, str(SCRIPTS / "structural_physics_validator.py"), str(path)], capture_output=True, text=True)
+    ok = subprocess.run([sys.executable, str(find_script("structural_physics_validator.py")), str(path)], capture_output=True, text=True, env=subprocess_env())
     assert ok.returncode == 0 and json.loads((tmp_path / "physics-validation-report.json").read_text())["status"] == "PASS"
     broken = copy.deepcopy(MODEL)
     del broken["footings"]
     path.write_text(json.dumps(broken))
-    bad = subprocess.run([sys.executable, str(SCRIPTS / "structural_physics_validator.py"), str(path)], capture_output=True, text=True)
+    bad = subprocess.run([sys.executable, str(find_script("structural_physics_validator.py")), str(path)], capture_output=True, text=True, env=subprocess_env())
     assert bad.returncode == 1

@@ -1,8 +1,0 @@
-[
-  {
-    "id": "chrome-verification-eval-1",
-    "prompt": "Execute chrome-verification",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

@@ -12,11 +12,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+from path_utils import find_schema, find_script, schemas_dir, subprocess_env  # type: ignore[import]  # noqa: E402
 from test_geometry_engine import STRUCTURE_SEED  # type: ignore[import]  # noqa: E402
 
-PLUGIN = Path(__file__).parent.parent
-SCHEMA = json.loads((PLUGIN / "assets" / "schemas" / "structure.schema.json").read_text())
-SCRIPT = PLUGIN / "scripts" / "schema_validator.py"
+SCHEMA = json.loads(find_schema("structure.schema.json").read_text())
+SCRIPT = find_script("schema_validator.py")
 
 
 def _seed(**meta):
@@ -51,8 +51,8 @@ def _run(tmp_path, structure, *extra):
     (staging / "structure.json").write_text(json.dumps(structure))
     out = tmp_path / "report.json"
     proc = subprocess.run(
-        [sys.executable, str(SCRIPT), str(staging), str(PLUGIN / "assets" / "schemas"), "--json-output", str(out), *extra],
-        capture_output=True, text=True,
+        [sys.executable, str(SCRIPT), str(staging), str(schemas_dir()), "--json-output", str(out), *extra],
+        capture_output=True, text=True, env=subprocess_env(),
     )
     return proc, json.loads(out.read_text())
 

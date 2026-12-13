@@ -1,0 +1,7 @@
+[
+  {"query": "Run Sculta 3D pre-flight and generate GLB/STEP/PNG/SVG previews", "should_trigger": true},
+  {"query": "Build 3D build123d solids and render Option C blueprints and DXFs", "should_trigger": true},
+  {"query": "Write a geometry-locked photorealistic render prompt for my cedar gazebo", "should_trigger": true},
+  {"query": "Validate snow loads and post slenderness physics", "should_trigger": false},
+  {"query": "Run red-team drawing verification on outputs", "should_trigger": false}
+]

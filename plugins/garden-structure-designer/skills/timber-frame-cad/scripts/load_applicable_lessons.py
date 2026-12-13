@@ -1,1 +1,0 @@
-../../../scripts/load_applicable_lessons.py

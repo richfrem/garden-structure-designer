@@ -116,3 +116,16 @@
 - Severity: S
 - Repeat: NO
 - Status: RESOLVED
+
+## Geometry fidelity in photorealistic renders
+
+- Logged date: 2026-12-12
+- Cycle/Session ID: 10ft-yellow-cedar-hex-pergola-photorealistic-renders
+- Artifact affected: `.apm/skills/modeling-timber-cad/references/modes/photorealistic-prompts.md` in the garden structure designer plugin.
+- Friction observed: Image generation changed timber and joinery details despite the two CAD references and a geometry-locked prompt. The documented CAD-preserving fallback supplies untextured views.
+- Why not fixed now: This request covers two final PNGs. Both use the existing member-indexed GLB for the structure and generated images for the environment and cedar texture.
+- Recommended fix: Add a supported textured GLB render workflow with per-member visibility and source geometry checks.
+- Evidence/repro: Compare the initial image generation shots made from `render-prompt.txt` to the CAD top view and member bounds in `assembly.glb.manifest.json` for the hex pergola.
+- Severity: M
+- Repeat: NO
+- Status: OPEN

@@ -1,12 +1,12 @@
-import os
+from pathlib import Path
 import json
 
-schemas_dir = "/Users/richardfremmerlid/Projects/garden-structure-designer/plugins/garden-structure-designer/assets/schemas"
-os.makedirs(schemas_dir, exist_ok=True)
+schemas_dir = Path(__file__).resolve().parent / ".apm" / "skills" / "engineering-timber-structures" / "assets" / "schemas"
+schemas_dir.mkdir(parents=True, exist_ok=True)
 
 names = [
-    "design-spec", "structural-model", "geometry-calculations", 
-    "bracing-model", "joinery-model", "building-code", 
+    "design-spec", "structural-model", "geometry-calculations",
+    "bracing-model", "joinery-model", "building-code",
     "cut-list", "manifest"
 ]
 
@@ -21,7 +21,6 @@ for name in names:
         },
         "additionalProperties": True
     }
-    with open(os.path.join(schemas_dir, f"{name}.schema.json"), "w") as f:
-        json.dump(schema, f, indent=2)
+    (schemas_dir / f"{name}.schema.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
 
 print("Schemas generated.")

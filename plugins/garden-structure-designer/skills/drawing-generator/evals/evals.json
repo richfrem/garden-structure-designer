@@ -1,8 +1,0 @@
-[
-  {
-    "id": "drawing-generator-eval-1",
-    "prompt": "Execute drawing-generator",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

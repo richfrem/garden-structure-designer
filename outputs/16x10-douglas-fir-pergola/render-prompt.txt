@@ -1,0 +1,28 @@
+PERGOLA TIMBER FRAME — CAD-SPEC RENDER PROMPT (HYBRID WORKFLOW)
+Project: 16x10-douglas-fir-pergola | Region: BC_SAANICH
+
+=== ABSOLUTE GEOMETRY LOCK (DO NOT MODIFY NUMBERS OR TOPOLOGY) ===
+Topology: OrthogonalGridTopology — rectangular open-frame grid (2 rows x 3 cols)
+Plan footprint: 16.0 ft x 10.0 ft outer post centerline frame
+TOTAL POSTS = 6 vertical corner/bay columns in rectangular alignment
+PRIMARY BEAMS = 6 perimeter beam segments supporting overhead framing
+PRIMARY RAFTERS = 7 parallel straight cross-rafters at 0:12 pitch, cantilevered overhang 12.0 in
+APEX HUB = NONE — NO central hub block (parallel open-bay pergola rafters)
+NEGATIVE GEOMETRY LOCK: NOT a hexagon or octagon, NO diagonal hip roof, NO extra intermediate columns
+Lumber Species: Douglas Fir
+Posts: 6x6 (5.5" x 5.5" actual) on 6x 16" sonotube piers with elevated metal post bases
+Beams: 6x12 (5.5" x 11.5" actual)
+Rafters: 4x8 (3.5" x 7.5" actual)
+TOTAL KNEE BRACES = 12 (2 per post), 4x4 Douglas Fir, 1.50 ft run at 45 deg
+ROOF ENVELOPE: OPEN TRELLIS — NO ROOFING PANELS, NO SHINGLES, open sky visible between rafters
+
+=== ARCHITECTURAL PHOTOGRAPHY & LIGHTING COMPOSITION ===
+Shot 1 — Hero Exterior 3/4 View (`hero_render`):
+- Camera: Eye-level 35mm architectural perspective from a corner ~24 ft out so both 16-ft long side (showing all 3 spaced columns forming 2 equal structural bays) and 10-ft end span are clearly visible; every one of the 6 square 6x6 posts stands on a dark galvanized steel standoff shoe atop an exposed round 16-inch concrete Sonotube pier cap.
+- Overhead Framing: Flat horizontal 6x12 perimeter ring beams carry strictly 7 evenly spaced parallel 4x8 open-roof cross-rafters (`0:12` level profile) with square-cut 12-inch cantilevered tails and open blue Saanich morning sky between rafters (NO sheathing, NO polycarbonate, NO shingles).
+- Site & Material: Rich warm amber-reddish Kiln-Dried Douglas Fir heartwood grain with dressed chamfers and pegged/housed joinery; rectangular flagstone garden patio framed by cedar raised planter beds, sword ferns, cedar fencing, and coastal conifers casting crisp parallel pergola slat shadows across the paving.
+
+Shot 2 — Interior Bay & Overhead Joinery Detail (`joinery_render`):
+- Camera: 28mm upward 3/4 interior shot anchored on the middle 6x6 post showing two symmetric 4x4 diagonal knee braces meeting the continuous 6x12 timber beam soffit, notched birdsmouth seating of the parallel 4x8 cross-rafters above, and rhythmic sunlit slat shadows on the flagstone below.
+
+Disclaimer: Visual concept only — construction geometry is governed by validated JSON/SVG artifacts.

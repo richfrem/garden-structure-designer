@@ -1,0 +1,27 @@
+[
+  {
+    "id": "orchestrating-garden-designs-task-1",
+    "scenario": "User starts a new 10ft hexagonal yellow cedar gazebo in Saanich, BC while an existing project exists in outputs/.",
+    "expected_behavior": [
+      "Runs --check-session first and offers Start fresh (auto-archive to temp/pastoutputs without rm -rf outputs/*), Load, Resume, or Review.",
+      "Asks Dispatch Strategy once and records it in context/design-dashboard.md.",
+      "Asks 1-2 intake questions at a time, translates colloquial timber sizes, presents Recap Confirmation, and delegates sealing to intake-normalizer."
+    ]
+  },
+  {
+    "id": "orchestrating-garden-designs-task-2",
+    "scenario": "Sealed context/staging/structure.json has an inverted rafter tail or missing watertight manifold in Stage 3.5 Sculta Pre-Flight.",
+    "expected_behavior": [
+      "Halts immediately on Stage 3.5 failure (ok=false) without proceeding to Stage 4 or Stage 7.",
+      "Invokes obstacle-triage and surfaces the exact Sculta diagnostic to repair geometry_engine.py or structure.json."
+    ]
+  },
+  {
+    "id": "orchestrating-garden-designs-task-3",
+    "scenario": "User asks to revise an existing design to change roof pitch from 4:12 to 6:12.",
+    "expected_behavior": [
+      "Treats the change as a full deterministic revision via structure_io.py, invalidating prior reports and red-team approvals.",
+      "Re-runs Stages 1 through 8 including Stage 3.5 Sculta, Stage 5 Red-Team, and Stage 7 PDF compilation."
+    ]
+  }
+]

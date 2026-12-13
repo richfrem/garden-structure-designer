@@ -1,8 +1,0 @@
-[
-  {
-    "id": "bracing-system-designer-eval-1",
-    "prompt": "Execute bracing-system-designer",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

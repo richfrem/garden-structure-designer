@@ -95,3 +95,26 @@ def test_sheet_markdown_has_no_trailing_whitespace():
 
     assert all(line == line.rstrip() for line in lines)
     assert any("<br>" in line for line in lines)
+
+
+def test_orthogonal_plan_view_counts_axis_aligned_rafters():
+    """Axis-aligned parallel rafters in orthogonal plan view must not trigger diagonal COUNT_MISMATCH_RAFTERS."""
+    import numpy as np
+    import cv2
+
+    img = np.full((600, 800, 3), 255, dtype=np.uint8)
+    # Draw horizontal beams (top and bottom) and 7 vertical parallel rafters
+    cv2.rectangle(img, (120, 140), (680, 155), (90, 70, 50), -1)
+    cv2.rectangle(img, (120, 445), (680, 460), (90, 70, 50), -1)
+    for x in np.linspace(140, 660, 7, dtype=int):
+        cv2.rectangle(img, (int(x) - 5, 110), (int(x) + 5, 490), (80, 60, 40), -1)
+
+    structure = {
+        "meta": {"topology_family": "OrthogonalGridTopology"},
+        "layout": {"shape": "rectangle", "post_count": 6},
+        "roof": {"primary_rafters": {"count": 7}},
+        "hub": {"type": "none"},
+        "bracing": {"enabled": False},
+    }
+    failures = smoke.full_visual_validation(img, structure, sheet_key="drawing-plan-view")
+    assert "COUNT_MISMATCH_RAFTERS" not in failures, f"Unexpected failures: {failures}"

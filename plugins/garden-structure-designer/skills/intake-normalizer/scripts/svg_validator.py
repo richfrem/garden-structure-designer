@@ -1,1 +1,0 @@
-../../../scripts/svg_validator.py

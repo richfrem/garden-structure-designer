@@ -1,8 +1,0 @@
-[
-  {
-    "id": "structural-engine-eval-1",
-    "prompt": "Execute structural-engine",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

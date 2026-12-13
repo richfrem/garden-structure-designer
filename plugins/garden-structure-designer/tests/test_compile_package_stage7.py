@@ -124,3 +124,35 @@ def test_missing_markdown_asset_fails_packaging(mock_package_env):
     plan.write_text(plan.read_text() + "\n![Gone](missing-sheet.svg)\n")
     result = _run(mock_package_env)
     assert result["status"] == "FAIL" and "missing-sheet.svg" in result["reason"]
+
+
+def test_default_package_places_hero_render_on_dedicated_front_cover(mock_package_env):
+    """When auto-composing design-package.md, the hero concept render sits on a dedicated Page 1 cover before drawings."""
+    _stage4_export(mock_package_env)
+    _approval(mock_package_env)
+    o_dir = mock_package_env / "outputs"
+    (o_dir / "pergola_plan.md").unlink()
+    (o_dir / "assembly-guide.md").write_text("# Assembly Guide\nStep 1.\n", encoding="utf-8")
+    img_dir = o_dir / "high-resolution-image"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    # Valid tiny 1x1 PNG header bytes
+    png_stub = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82"
+    (img_dir / "hero_render_1.png").write_bytes(png_stub)
+    (img_dir / "joinery_render_2.png").write_bytes(png_stub)
+    # Provide stub SVGs required by _compose_default_package_markdown
+    for svg_name in (
+        "drawing-plan-view.svg", "drawing-elevation-view.svg", "drawing-isometric-view.svg", "drawing-perspective-view.svg",
+        "blueprint-plan.svg", "blueprint-elevation.svg", "blueprint-isometric.svg", "blueprint-component-isolation.svg",
+    ):
+        (o_dir / svg_name).write_text('<svg xmlns="http://www.w3.org/2000/svg"></svg>', encoding="utf-8")
+
+    result = _run(mock_package_env)
+    assert result["status"] in ("COMPLETE", "FALLBACK")
+    md_text = (o_dir / "design-package.md").read_text(encoding="utf-8")
+    assert '<div style="page-break-after: always;"></div>' in md_text
+    cover, body = md_text.split('<div style="page-break-after: always;"></div>', 1)
+    assert "hero_render_1.png" in cover
+    assert "Visual concept only — construction geometry is governed by validated JSON/SVG artifacts." in cover
+    assert "drawing-plan-view.svg" not in cover
+    assert "joinery_render_2.png" in body
+    assert "drawing-plan-view.svg" in body

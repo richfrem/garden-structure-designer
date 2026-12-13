@@ -1,8 +1,0 @@
-[
-  {
-    "id": "adversarial-drawing-reviewer-eval-1",
-    "prompt": "Execute adversarial-drawing-reviewer",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

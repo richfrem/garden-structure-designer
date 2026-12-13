@@ -305,3 +305,27 @@ def test_assert_error_message_includes_count():
 
 def test_assert_passes_on_valid_structure():
     assert_intent_valid(VALID_STRUCTURE)   # must not raise
+
+
+def test_hub_none_allows_zero_radius_and_passes_strict_schema():
+    """Orthogonal pergolas with hub.type='none' allow hub.radius_min_ft == 0.0."""
+    import json
+    from jsonschema import Draft7Validator
+    from path_utils import find_schema
+    s = copy.deepcopy(VALID_STRUCTURE)
+    s["meta"] = {"schema_version": "2.0", "lifecycle": "INTENT", "source_hash": "test", "topology_family": "OrthogonalGridTopology"}
+    s["materials"] = {"primary": "Douglas Fir"}
+    s["structure"] = {"type": "pergola", "shape": "rectangle", "sides": 4}
+    s["footings"]["type"] = "sonotube"
+    s["layout"].update({"shape": "rectangle", "length_ft": 16.0, "width_ft": 10.0, "post_count": 6, "post_spacing_ft": 8.0})
+    s["members"]["posts"]["nominal_size"] = "6x6"
+    s["members"]["beams"].update({"nominal_size": "6x12", "cut_length_ft": 8.0})
+    s["roof"]["type"] = "flat_open_trellis"
+    s["roof"]["pitch"] = "0:12"
+    s["roof"]["primary_rafters"]["count"] = 7
+    s["roof"]["primary_rafters"]["nominal_size"] = "4x8"
+    s["hub"] = {"type": "none", "radius_min_ft": 0.0}
+    assert validate_intent(s) == []
+    schema = json.loads(find_schema("structure.schema.json").read_text())
+    schema_errors = list(Draft7Validator(schema).iter_errors(s))
+    assert not schema_errors, [e.message for e in schema_errors]

@@ -1,8 +1,0 @@
-[
-  {
-    "id": "joinery-designer-eval-1",
-    "prompt": "Execute joinery-designer",
-    "expected_output": "Success",
-    "should_trigger": true
-  }
-]

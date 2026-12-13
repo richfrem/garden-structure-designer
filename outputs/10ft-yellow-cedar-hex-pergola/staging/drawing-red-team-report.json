@@ -1,0 +1,158 @@
+{
+  "schema": "garden-structure-designer/drawing-red-team-report/1.0",
+  "generated": "2026-12-13T04:44:01.742337+00:00",
+  "status": "PASS",
+  "reviewer": "run_drawing_red_team.py",
+  "revision_id": "227854a5-088c-4dd1-87ef-99440f4c28e5",
+  "revision_hash": "45de6cfef5a90de3ea499c34d8a4e36a5cb493637640ebd077867b7666d7dbe6",
+  "hash_algorithm": "gsd-json-v1",
+  "summary": "All SVG sheets passed deterministic machine validation, sheet-specific content-quality checks, and headless browser visual smoke heuristics, and the parsed DXF sheets and fabrication cut list match the reviewed revision. This executable red-team gate approves may_claim_success. Optional human or LLM qualitative review may still be performed for additional assurance.",
+  "files": [
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-component-isolation.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 58,
+        "beam": 62,
+        "rafter": 171,
+        "brace": 57,
+        "footing": 61,
+        "dimension": 10,
+        "component": 6,
+        "title-block": 1
+      },
+      "text_label_count": 95,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-elevation.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 30,
+        "beam": 21,
+        "rafter": 124,
+        "brace": 58,
+        "footing": 22,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 64,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-isometric.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 49,
+        "beam": 53,
+        "rafter": 159,
+        "brace": 48,
+        "footing": 54,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 60,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/blueprint-plan.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 18,
+        "beam": 42,
+        "rafter": 116,
+        "brace": 12,
+        "footing": 34,
+        "dimension": 2,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 60,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-elevation-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 18,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 64,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-isometric-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 18,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 60,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-perspective-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 18,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 3,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 60,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    },
+    {
+      "file": "/Users/richardfremmerlid/Projects/hobby-projects/garden-structure-designer/outputs/10ft-yellow-cedar-hex-pergola/drawing-plan-view.svg",
+      "status": "PASS",
+      "failure_codes": [],
+      "semantic_counts": {
+        "post": 6,
+        "beam": 6,
+        "rafter": 18,
+        "brace": 12,
+        "footing": 6,
+        "dimension": 2,
+        "component": 0,
+        "title-block": 1
+      },
+      "text_label_count": 60,
+      "assessment": "Passed all deterministic checks \u2014 qualitative review still required.",
+      "required_fixes": []
+    }
+  ],
+  "overall_required_fixes": [],
+  "may_claim_success": true
+}

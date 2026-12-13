@@ -1,7 +1,11 @@
 {
   "pythonVersion": "3.11",
   "extraPaths": [
-    "plugins/garden-structure-designer/scripts",
+    "plugins/garden-structure-designer/.apm/skills/orchestrating-garden-designs/scripts",
+    "plugins/garden-structure-designer/.apm/skills/engineering-timber-structures/scripts",
+    "plugins/garden-structure-designer/.apm/skills/modeling-timber-cad/scripts",
+    "plugins/garden-structure-designer/.apm/skills/verifying-construction-drawings/scripts",
+    "plugins/garden-structure-designer/.apm/skills/compiling-construction-packages/scripts",
     "plugins/garden-structure-designer/tests"
   ],
   "reportMissingImports": "warning"

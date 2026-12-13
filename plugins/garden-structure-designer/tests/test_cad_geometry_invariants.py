@@ -191,7 +191,7 @@ def test_projected_labels_do_not_overlap_major_faces():
     import os
 
     # Render to temp file
-    scripts_dir = Path(__file__).parent.parent / "scripts"
+    from path_utils import find_script, subprocess_env
     model_path  = Path(__file__).parent.parent.parent.parent / "context" / "staging" / "structure.json"
 
     if not model_path.exists():
@@ -200,9 +200,9 @@ def test_projected_labels_do_not_overlap_major_faces():
     with tempfile.TemporaryDirectory() as tmp:
         env = os.environ.copy()
         result = subprocess.run(
-            ["python3", str(scripts_dir / "render_drawings.py"), str(model_path)],
+            ["python3", str(find_script("render_drawings.py")), str(model_path)],
             cwd=str(model_path.parent.parent.parent),
-            capture_output=True, text=True, timeout=30,
+            capture_output=True, text=True, timeout=30, env=subprocess_env(),
         )
         if result.returncode != 0:
             pytest.skip(f"Renderer failed: {result.stderr[:200]}")
@@ -266,7 +266,7 @@ def test_isometric_has_expected_semantic_counts():
     import re
     import subprocess
 
-    scripts_dir = Path(__file__).parent.parent / "scripts"
+    from path_utils import find_script, subprocess_env
     model_path  = Path(__file__).parent.parent.parent.parent / "context" / "staging" / "structure.json"
 
     if not model_path.exists():

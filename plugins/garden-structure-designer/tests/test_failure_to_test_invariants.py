@@ -11,5 +11,6 @@ def test_failure_generation(tmp_path):
     drift_path.write_text(json.dumps(drift))
     # We would call main() here, but testing the generator script directly is complex.
     # The requirement is that the script outputs imports for geometry_engine.
-    content = open(str(Path(__file__).parent.parent / "scripts" / "failure_to_test.py")).read()
+    from path_utils import find_script
+    content = find_script("failure_to_test.py").read_text(encoding="utf-8")
     assert "geometry_engine import compute" in content
