@@ -11,9 +11,9 @@
     "adversarial-drawing-reviewer": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "c60625d21b4622a833c0cd2810ffac470c392b71aa122a3ccb7e07aa38c1950a",
+      "computedHash": "cc17f09cb04e3a81b770d1e0e6126d6d515411c39061d71e66707a02d0a71313",
       "installedAt": "2026-05-10T23:33:26.671166Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "agent-file-synchronization": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -39,9 +39,9 @@
     "agy-cli-agent": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "fb1d5fb8c24b9b0fa6fc8456daaa64a09f9d32df9c4a35c51f4996db2f0872b0",
+      "computedHash": "118999bfcc472bfa197ccbc44ee37cfc23c27ce64cb184e7a251ca5ca1e611c3",
       "installedAt": "2026-08-15T15:10:43.367047Z",
-      "updatedAt": "2026-10-11T17:56:25.805555Z"
+      "updatedAt": "2026-10-15T04:44:55.715965Z"
     },
     "analyze-plugin": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -67,9 +67,9 @@
     "audit-plugin": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "ccfcac14c7031b8e7ee39419c9a5e082af6b2dd4b82e059c9265bd1723b0f4b8",
+      "computedHash": "7501d8b8ee60376256d1cb9d318bce459fbdffbf43547772312a31b7934bb0fc",
       "installedAt": "2026-04-14T15:00:10.311182Z",
-      "updatedAt": "2026-10-11T17:56:25.658546Z"
+      "updatedAt": "2026-10-15T04:44:55.588263Z"
     },
     "audit-plugin-l5": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -102,23 +102,23 @@
     "bracing-system-designer": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "3f8d1794c3af4e3a32728f2c5ed888441d5424c20e743d359f9f65f15ab87b0b",
+      "computedHash": "bf7f9ebb445f74dde91bb3dba32f31c6d61c2ad5a2b9fd7d694bc6520aed33be",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "builder-docs-generator": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "9cee239d647e884d293440e563455b7e5a03813cfc7a76350b343dd3d1e9d110",
+      "computedHash": "dbd495e93b2c9273f45e052c730160c8d3661f86edd5d750c797e2f453eb64a2",
       "installedAt": "2026-05-10T17:08:28.658429Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "building-code-validator": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "51c3158e317fcf781910587407b9d68fddbe5509093766209775836396b0164d",
+      "computedHash": "d95bfd3d6dbdbb051ecf23465682c97d1082c603dc6daf4266eec9bbd9946235",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "business-requirements-capture": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -137,23 +137,23 @@
     "cad-language-translator": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "df8da2eb672e0f353edaf91a78db02a5721fb29520e622cc826fd0ff44287786",
+      "computedHash": "fa68e98056dca39ce261b8df5710a11c395b391e40807eeb3c227974e2f49654",
       "installedAt": "2026-05-24T20:59:09.769626Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "chrome-verification": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "fc5505e0cc44b0bc2a4e092c757fc349ff960b7cac192560a4a9d97f92b91433",
+      "computedHash": "b1220b73f6433eac87a6d39b7d1813bf412d219b062b4d21cb2d33e931317da9",
       "installedAt": "2026-05-24T15:40:50.439411Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "claude-cli-agent": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "c030d79999132749170096a61feccb25c16cb34a8424416d6fcad324ab87c1ab",
+      "computedHash": "279b0d4d6529d2c3c3c8343d034cdf1b43b59ddab4b8cd9208009d060bfe8398",
       "installedAt": "2026-04-19T16:06:04.834060Z",
-      "updatedAt": "2026-10-11T17:56:25.805555Z"
+      "updatedAt": "2026-10-15T04:44:55.715965Z"
     },
     "claude-project-setup": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -165,9 +165,9 @@
     "codex-cli-agent": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "0a40cfe212b0669e1705ddc48e4716b10c79a45fec4a6c5b65640abc07f7993b",
+      "computedHash": "25568990b9d980dc261d3b4b8c4fb8c40d474bfb7228ecfa34febe35e62c9840",
       "installedAt": "2026-08-15T15:10:43.367047Z",
-      "updatedAt": "2026-10-11T17:56:25.805555Z"
+      "updatedAt": "2026-10-15T04:44:55.715965Z"
     },
     "coding-conventions-agent": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -207,9 +207,9 @@
     "copilot-cli-agent": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "e9b62b5469effc3e97d1300a0caf539734f5bbbd94eebe67feb3c0f3017ac2f0",
+      "computedHash": "31a92a9d3c08830355ef645eb5a6cdcec4b152e214aaa0c3b67e17956f187f5f",
       "installedAt": "2026-04-19T16:06:04.974518Z",
-      "updatedAt": "2026-10-11T17:56:25.805555Z"
+      "updatedAt": "2026-10-15T04:44:55.715965Z"
     },
     "create-agentic-workflow": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -326,16 +326,16 @@
     "document-compiler": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "b5ceb86d9a8a2617270acec24af5a60d878486c1d4c0d1abef0c8c771ddba8b7",
+      "computedHash": "9389689126b9126be93e2b281e926a2f5248345ef3611d0a42c4578c2cd71e1f",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "drawing-generator": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "4f9e8858fe4f87ad42c58973f7155b77e12a95569fcd9e2bb4ead95487c046c5",
+      "computedHash": "e73f6172209a98e18adbcf3a9b44e1ffd41dc9a2f153d9cbf779f460aa6ae87c",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "dual-loop": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -452,9 +452,9 @@
     "graph-execution": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "bd46d494be7de83c26f2f2eb92a21e1b6b562535ad7f99e1d74872ee0f37b400",
+      "computedHash": "412c8341fe8b0d21a67c76922d00d24f26ed5bc5b8bf4a4750e6332b3fe62e71",
       "installedAt": "2026-10-11T17:56:25.331643Z",
-      "updatedAt": "2026-10-11T17:56:25.331643Z"
+      "updatedAt": "2026-10-15T04:44:55.381716Z"
     },
     "graph-planner": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -501,9 +501,9 @@
     "intake-normalizer": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "f4cd06605705786f3331a563e03e8d4340398ad4d969d6a2357cc9f94dbb5035",
+      "computedHash": "4987a3c00a345a2ee58b98125a349d2e3dd985dcd155531ddb8a8335780d1d27",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "issue-pr-lifecycle-agent": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -522,9 +522,9 @@
     "joinery-designer": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "ab0d316c68afb0df53008f317a0f2c9e169a006fc7b26011b2f447392929fa4a",
+      "computedHash": "6831ad26fe0bdde8ed4db567326d0e4b8230507bab9f2dbc54cda87f092fe10c",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "l5-red-team-auditor": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -669,9 +669,9 @@
     "obstacle-triage": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "85fa1e4150551186cf6c95ec4aefc880ebf7f1c321dd3e5a026d366e53b6c0a5",
+      "computedHash": "59903ef97dbf7eb98462d9515c608d05eb9f7c94ffe5e8f3dfbb1a2b220e3ac6",
       "installedAt": "2026-05-23T20:29:14.415286Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "optimize-agent-instructions": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -708,12 +708,40 @@
       "installedAt": "2026-04-14T15:00:10.185440Z",
       "updatedAt": "2026-08-15T15:10:42.727869Z"
     },
+    "os-control-health": {
+      "source": "https://github.com/richfrem/agent-plugins-skills",
+      "sourceType": "local",
+      "computedHash": "5c9e0c6b933f79570af0498086c57e8d6d5e54a86d4f2b2699f9d438c29336bf",
+      "installedAt": "2026-10-15T04:44:55.246165Z",
+      "updatedAt": "2026-10-15T04:44:55.246165Z"
+    },
+    "os-control-init": {
+      "source": "https://github.com/richfrem/agent-plugins-skills",
+      "sourceType": "local",
+      "computedHash": "5e9886e4666cbb3be90829805bc41821e69f2ed00b67bc8cb846c203fabfe64d",
+      "installedAt": "2026-10-15T04:44:55.246165Z",
+      "updatedAt": "2026-10-15T04:44:55.246165Z"
+    },
+    "os-control-mode": {
+      "source": "https://github.com/richfrem/agent-plugins-skills",
+      "sourceType": "local",
+      "computedHash": "01586043e1260adac6d8ae54406e5c6110030bf711c4245456f975ce5313a75f",
+      "installedAt": "2026-10-15T04:44:55.246165Z",
+      "updatedAt": "2026-10-15T04:44:55.246165Z"
+    },
     "os-control-plane-mode": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
       "computedHash": "554b77e10b1a17c7c18f17e4535458492243a50fa8c08a57ad5aa6d842d33d98",
       "installedAt": "2026-10-11T17:56:24.802461Z",
       "updatedAt": "2026-10-11T17:56:24.802461Z"
+    },
+    "os-control-worktree": {
+      "source": "https://github.com/richfrem/agent-plugins-skills",
+      "sourceType": "local",
+      "computedHash": "605e4010c8320a7acc5c7362e9d92e0e17cdb2838aa1ca5d38377cf09685ac26",
+      "installedAt": "2026-10-15T04:44:55.246165Z",
+      "updatedAt": "2026-10-15T04:44:55.246165Z"
     },
     "os-environment-probe": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -830,16 +858,16 @@
     "photorealistic-renderer": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "a6a866c3b7d3e749a26309d71ab66a5d0e70abaa3ac1585dad6a69bd97deacbd",
+      "computedHash": "3e52bb00bde3cbcea7f70491bd3d04413be353174c261855e211e9af1d0c5ac1",
       "installedAt": "2026-05-10T17:08:28.658429Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "plugin-installer": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "52f739f09f76f263b4d9490e0e7385dd5508e67f29791e49c734b453f8772441",
+      "computedHash": "4179fd0193aa6ee63b017bc7d3be7ee957790429f8f582a4a935bd0ce5fe6d01",
       "installedAt": "2026-05-10T17:08:15.856940Z",
-      "updatedAt": "2026-10-11T17:56:26.521592Z"
+      "updatedAt": "2026-10-15T04:44:56.068091Z"
     },
     "plugin-remover": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -858,9 +886,9 @@
     "project-setup": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "8f196eb744f44f0030c618270286142b350287f57c53984ff3cf8c479425ceb7",
+      "computedHash": "431903af6fb620d4825a22ab013f56fa5b4433009187fe89f98b27cfeea3caf1",
       "installedAt": "2026-08-15T15:10:43.367047Z",
-      "updatedAt": "2026-10-11T17:56:25.805555Z"
+      "updatedAt": "2026-10-15T04:44:55.715965Z"
     },
     "prototype-builder": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -949,16 +977,16 @@
     "shop-blueprint-generator": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "46b62d8706405fd85070a4705a48ef57c13e77ceca8343ad91bcb06410d6ceee",
+      "computedHash": "65b8a4c7815dc0c8b4e64d4aadff829007a26f5c51f84e57e4517a1df3eb406c",
       "installedAt": "2026-05-10T17:08:28.658429Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "structural-engine": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "e918c33ad951675431b0839ae937c7c581e2987918e3e91023e34eb36f6dd603",
+      "computedHash": "37a6171bdb7b6ebc1a51a9de7c5dbe7c6205051135e8f738d254d56ca604118b",
       "installedAt": "2026-04-19T16:06:19.337986Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "subagent-driven-prototyping": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -991,9 +1019,9 @@
     "timber-frame-cad": {
       "source": "garden-structure-designer",
       "sourceType": "local",
-      "computedHash": "572ea78eed91bc98a756402475de675955f10c3ff1db2431dd13349b89fd5f12",
+      "computedHash": "32c43d75c547dc586809bcaec820e0663c3b2ddaf47656a3fca6cd435c4cc38d",
       "installedAt": "2026-05-24T03:16:07.902336Z",
-      "updatedAt": "2026-10-12T01:55:40.350455Z"
+      "updatedAt": "2026-10-15T04:44:56.763628Z"
     },
     "todo-check": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
@@ -1019,9 +1047,9 @@
     "update-cli-models": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
       "sourceType": "local",
-      "computedHash": "fe4237fa1dd479f1b89f4243c8073888783daf8f27735cf25d6488c01dc81863",
+      "computedHash": "c59e5d1f9f6a591a23b2f048792362604081ca51abdedb50f6d1d4588de48ffd",
       "installedAt": "2026-08-15T15:10:43.367047Z",
-      "updatedAt": "2026-10-11T18:00:24.731789Z"
+      "updatedAt": "2026-10-15T04:44:55.715965Z"
     },
     "update-ecosystem-index": {
       "source": "https://github.com/richfrem/agent-plugins-skills",
